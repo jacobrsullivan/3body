@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3body — Newtonian Three-Body Lift-Integrability &amp; Differential Galois Obstruction Map</title>
+  <meta name="description" content="Reproducible C++/Python extended-precision (dd_real/qd_real) integrators, multi-chart Kustaanheimo-Stiefel (KS) collision lifts, and differential Galois obstruction proofs across Work Packages WP1–WP6.">
+  <meta property="og:title" content="3body — Three-Body Lift-Integrability Research (WP1–WP6)">
+  <meta property="og:description" content="Cryptographically locked numerical & symbolic qualification records mapping hidden-integrability obstructions under geometric lifting.">
+  <meta property="og:url" content="https://jacobrsullivan.github.io/3body/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Google Analytics 4 (3Body Lift-Integrability Research: G-K02P6L816L) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K02P6L816L"></script>
+  <script>
+    (function () {
+      var MEASUREMENT_ID = 'G-K02P6L816L';
+      var SITE_SURFACE = 'github_pages_3body';
+      var params = new URLSearchParams(window.location.search);
+      var SHORT_SOURCE_MAP = {
+        b:  { source: 'bluesky',    medium: 'social' },
+        th: { source: 'threads',    medium: 'social' },
+        yt: { source: 'youtube',    medium: 'social' },
+        ig: { source: 'instagram',  medium: 'social' },
+        tt: { source: 'tiktok',     medium: 'social' },
+        li: { source: 'linkedin',   medium: 'social' },
+        x:  { source: 'x',          medium: 'social' },
+        gh: { source: 'github',     medium: 'repo_homepage' },
+        hn: { source: 'hackernews', medium: 'community' },
+        rd: { source: 'reddit',     medium: 'community' },
+        lb: { source: 'lobsters',   medium: 'community' }
+      };
+      var shortCode = (params.get('s') || '').toLowerCase();
+      var mapped = SHORT_SOURCE_MAP[shortCode] || null;
+      var campaignSource = params.get('utm_source') || (mapped ? mapped.source : '');
+      var campaignMedium = params.get('utm_medium') || (mapped ? mapped.medium : '');
+      var campaignName = params.get('utm_campaign') || (mapped || params.get('ep') ? '3body_showcase' : '');
+      var dispatchEp = params.get('ep') || params.get('utm_content') || (shortCode ? 'bio_' + shortCode : 'direct');
+
+      window.GA_MEASUREMENT_ID = MEASUREMENT_ID;
+      window.SITE_SURFACE = SITE_SURFACE;
+      window.DISPATCH_EPISODE = dispatchEp;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      gtag('js', new Date());
+      gtag('set', {
+        site_surface: SITE_SURFACE,
+        dispatch_episode: dispatchEp
+      });
+
+      var configPayload = {
+        send_page_view: false,
+        app_name: '3Body Lift-Integrability Research',
+        site_surface: SITE_SURFACE,
+        dispatch_episode: dispatchEp
+      };
+      if (campaignSource) {
+        configPayload.campaign_source = campaignSource;
+        configPayload.campaign_medium = campaignMedium || 'social';
+        configPayload.campaign_name = campaignName || '3body_showcase';
+      }
+      gtag('config', MEASUREMENT_ID, configPayload);
+
+      gtag('event', 'page_view', {
+        site_surface: SITE_SURFACE,
+        dispatch_episode: dispatchEp,
+        page_title: document.title,
+        page_location: window.location.href
+      });
+      gtag('event', 'pages_showcase_view', {
+        site_surface: SITE_SURFACE,
+        dispatch_episode: dispatchEp
+      });
+
+      window.showcaseTrack = function (eventName, extra) {
+        try {
+          var payload = Object.assign({
+            site_surface: SITE_SURFACE,
+            dispatch_episode: dispatchEp
+          }, extra || {});
+          gtag('event', eventName, payload);
+        } catch (_err) {}
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-track]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var ev = el.getAttribute('data-track');
+            var extra = {
+              action_label: el.getAttribute('data-label') || ''
+            };
+            ['paper_id', 'repro_tier', 'work_package', 'domain_module', 'gate_id'].forEach(function (attr) {
+              var val = el.getAttribute('data-' + attr.replace('_', '-'));
+              if (val) extra[attr] = val;
+            });
+            window.showcaseTrack(ev, extra);
+          });
+        });
+        document.querySelectorAll('[data-copy-cmd]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cmd = btn.getAttribute('data-copy-cmd') || '';
+            var label = btn.getAttribute('data-label') || 'copy_cmd';
+            var tier = btn.getAttribute('data-repro-tier') || '';
+            if (navigator.clipboard && cmd) {
+              navigator.clipboard.writeText(cmd);
+            }
+            var orig = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+            var payload = { action_label: label };
+            if (tier) payload.repro_tier = tier;
+            window.showcaseTrack('verify_cmd_copy', payload);
+          });
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-0: #070b14;
+      --bg-1: #0d1424;
+      --bg-card: #121c31;
+      --bg-card-hover: #182542;
+      --border: #223254;
+      --text-0: #f1f5f9;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% 0%, #11203d 0%, var(--bg-0) 55%);
+      color: var(--text-0);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 80px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 6px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .badge.teal { background: rgba(45, 212, 191, 0.12); color: var(--accent-2); border-color: rgba(45, 212, 191, 0.35); }
+    .badge.amber { background: rgba(251, 191, 36, 0.12); color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
+    .hero { padding: 44px 0 32px; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 16px 0; letter-spacing: -0.02em; }
+    .lead { font-size: 1.15rem; color: var(--text-1); max-width: 880px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.15s ease; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-0);
+    }
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #0d9488); border-color: #38bdf8; color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin: 28px 0 40px;
+    }
+    .stat-card {
+      background: rgba(18, 28, 49, 0.85); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .stat-val { font-family: 'Space Mono', monospace; font-size: 1.65rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.88rem; color: var(--text-2); margin-top: 4px; }
+    h2 { font-size: 1.55rem; margin: 44px 0 16px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.55); }
+    .card h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0 0 14px; color: var(--text-1); font-size: 0.94rem; }
+    .mono { font-family: 'Space Mono', monospace; font-size: 0.84rem; color: var(--accent-2); }
+    pre {
+      background: #060a12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-family: 'Space Mono', monospace;
+      font-size: 0.83rem; color: #e2e8f0; margin: 10px 0;
+    }
+    .cmd-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .copy-btn {
+      font-family: 'Space Mono', monospace; font-size: 0.76rem; padding: 5px 10px;
+      border-radius: 6px; border: 1px solid var(--border); background: var(--bg-1);
+      color: var(--accent); cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+    .boundary-box {
+      background: rgba(15, 23, 42, 0.9); border-left: 4px solid var(--amber);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); border-radius: 10px; padding: 18px 22px;
+      margin-top: 24px; color: var(--text-1); font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--text-2); font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">CELESTIAL MECHANICS · DIFFERENTIAL GALOIS OBSTRUCTIONS</span>
+      <span class="mono">github.com/jacobrsullivan/3body</span>
+    </div>
+
+    <section class="hero">
+      <span class="badge amber">WP5-PUB-v1 · READY_FOR_EXTERNAL_REVIEW · MIT LICENSE</span>
+      <h1>Three-Body Lift-Integrability Research</h1>
+      <p class="lead">
+        A cryptographically locked, sequential six-work-package (<code>WP1</code>–<code>WP6</code>) investigation testing whether
+        geometric lifting and Kustaanheimo–Stiefel (KS) regularization reveal additional conserved quantities in the Newtonian
+        three-body problem—and establishing exact differential-Galois and finite-library boundaries where integrability is obstructed.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/jacobrsullivan/3body" data-track="github_repo_click" data-label="hero_repo">Explore Repository →</a>
+        <a class="btn" href="https://github.com/jacobrsullivan/3body/tree/main/publication/wp5-pub-v1" data-track="wp_card_inspect" data-work-package="WP5" data-label="hero_wp5_manuscript">WP5 9-Page Manuscript Package</a>
+        <a class="btn" href="https://github.com/jacobrsullivan/3body/releases/tag/v1.1.0-wp6" data-track="release_tag_click" data-work-package="WP6" data-label="hero_wp6_release">Release v1.1.0-wp6</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-val">WP1 – WP6</div>
+        <div class="stat-lbl">Sequential milestone tags with fail-closed SHA-256 predecessor locks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">169 Orbits</div>
+        <div class="stat-lbl">Qualified planar N3BP periodic family in extended dd_real / qd_real precision</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">285-Fn Null</div>
+        <div class="stat-lbl">Exact known-quotient invariant search across 3-chart KS binary-collision atlas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Morales–Ramis</div>
+        <div class="stat-lbl">Transferred to shell-regular meromorphic Liouville families &amp; finite (H,C)≠(0,0) levels</div>
+      </div>
+    </div>
+
+    <h2>Sequential Work-Package Evidence Chain</h2>
+    <div class="grid">
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP1" data-label="card_wp1">
+        <span class="badge">v0.1.0-wp1 · da91937</span>
+        <h3>WP1 — Extended-Precision Foundations</h3>
+        <p><code>dd_real</code> / <code>qd_real</code> C++ &amp; Python integrators, JPL CR3BP benchmark qualification, and a qualified 169-member native planar N3BP periodic orbit family.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v0.1.0-wp1" data-track="release_tag_click" data-work-package="WP1" data-label="tag_wp1">Inspect v0.1.0-wp1 →</a>
+      </div>
+
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP2" data-label="card_wp2">
+        <span class="badge">v0.2.0-wp2 · dc09eee</span>
+        <h3>WP2 — Symplectic Reductions &amp; 3-Chart KS Atlas</h3>
+        <p>Jacobi/canonical reductions and a fixed-energy three-chart Kustaanheimo–Stiefel regularization atlas qualified smoothly across isolated binary collisions.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v0.2.0-wp2" data-track="release_tag_click" data-work-package="WP2" data-label="tag_wp2">Inspect v0.2.0-wp2 →</a>
+      </div>
+
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP3" data-label="card_wp3">
+        <span class="badge">v0.3.0-wp3 · 33d3e26</span>
+        <h3>WP3 — Multi-Chart Invariant Discovery Null</h3>
+        <p>Exact quotienting of classical represented integrals over the frozen 285-function physical library yields a complete bounded finite-library null.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v0.3.0-wp3" data-track="release_tag_click" data-work-package="WP3" data-label="tag_wp3">Inspect v0.3.0-wp3 →</a>
+      </div>
+
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP4" data-label="card_wp4">
+        <span class="badge">v0.4.0-wp4 · fad73c5</span>
+        <h3>WP4 — Morales–Ramis &amp; KS Lift Transfer</h3>
+        <p>Independently reproduces the scoped planar Morales–Ramis differential Galois obstruction and transfers it to admissible meromorphic Liouville families on the KS atlas.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v0.4.0-wp4" data-track="release_tag_click" data-work-package="WP4" data-label="tag_wp4">Inspect v0.4.0-wp4 →</a>
+      </div>
+
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP5" data-label="card_wp5">
+        <span class="badge teal">v1.0.0-wp5 · e043906</span>
+        <h3>WP5 — Deterministic 9-Page Manuscript Package</h3>
+        <p>Internally qualified reproducible publication bundle (<code>WP5-PUB-v1-5c0fb6c94077</code>) in <code>READY_FOR_EXTERNAL_REVIEW</code> for clean-room external replay.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v1.0.0-wp5" data-track="release_tag_click" data-work-package="WP5" data-label="tag_wp5">Inspect v1.0.0-wp5 →</a>
+      </div>
+
+      <div class="card" data-track="wp_card_inspect" data-work-package="WP6" data-label="card_wp6">
+        <span class="badge amber">v1.1.0-wp6 · HEAD</span>
+        <h3>WP6 — Common-Level &amp; Double-Zero Boundaries</h3>
+        <p>Excludes an additional global meromorphic integral, proves rational nonintegrability on every finite planar level <code>(H,C) ≠ (0,0)</code>, and closes <code>WP6-DZ-FEAS-v3</code>.</p>
+        <a class="mono" href="https://github.com/jacobrsullivan/3body/releases/tag/v1.1.0-wp6" data-track="release_tag_click" data-work-package="WP6" data-label="tag_wp6">Inspect v1.1.0-wp6 →</a>
+      </div>
+    </div>
+
+    <h2>Clean-Room Clone &amp; Lock Verification</h2>
+    <div class="card">
+      <div class="cmd-header">
+        <span class="badge teal">Deterministic Qualification Lock Check</span>
+        <button class="copy-btn" data-copy-cmd="git clone https://github.com/jacobrsullivan/3body.git && cd 3body && git tag -l" data-label="copy_3body_clone">Copy Command</button>
+      </div>
+      <pre>git clone https://github.com/jacobrsullivan/3body.git
+cd 3body
+# Inspect sequential WP1-WP6 milestone tags and validation-external/*_lock.json records
+ls validation-external/*/reports/*_lock.json</pre>
+    </div>
+
+    <div class="boundary-box">
+      <strong>Strict Mathematical Claim Boundary:</strong> The qualified evidence chain establishes scoped meromorphic/rational obstructions and a bounded finite-library null ending at <code>WP6-DZ-FEAS-v3-d1b87638e369</code>. It does <em>not</em> claim unrestricted global nonintegrability across arbitrary smooth regularity classes, triple-collision global regularization, or orbit-catalogue completeness.
+    </div>
+
+    <footer>
+      <span>Jacob Sullivan — Newtonian Three-Body Lift-Integrability Program</span>
+      <span><a href="https://github.com/jacobrsullivan/3body" data-track="github_repo_click" data-label="footer_repo">GitHub Repository</a> · <a href="https://github.com/jacobrsullivan/3body/releases" data-track="release_tag_click" data-label="footer_releases">All 6 WP Releases</a></span>
+    </footer>
+  </div>
+</body>
+</html>
