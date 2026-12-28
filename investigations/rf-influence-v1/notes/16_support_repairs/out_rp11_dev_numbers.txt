@@ -1,0 +1,6 @@
+R3 (stand-in for D): 26 in scope; abs(median x) 0.085; half width of x 0.085; half width of log10 rho_50 of the same orbits 0.155; ratio 0.546; near pairs right P 0.851, C0 0.806, P minus C0 pooled +0.045, every orbit weighted alike +0.003
+hier114 (stand-in for H): 53 in scope; abs(median x) 0.118; half width of x 0.234; half width of log10 rho_50 of the same orbits 0.194; ratio 1.208; near pairs right P 0.805, C0 0.828, P minus C0 pooled -0.022, every orbit weighted alike -0.008
+    rules that know X, refitted on the outcomes: power law 0.882 (b = +0.71), one radius per band 0.909, C0 0.828, P 0.805 (406 near pairs)
+opened family (stand-in for A): 117 in scope; abs(median x) 0.024; half width of x 0.164; half width of log10 rho_50 of the same orbits 0.580; ratio 0.283; near pairs right P 0.850, C0 0.671, P minus C0 pooled +0.179, every orbit weighted alike +0.179
+R4 (stand-in for set C2): 42 in scope; abs(median x) 0.129; half width of x 0.120; half width of log10 rho_50 of the same orbits 0.297; ratio 0.404; near pairs right P 0.857, C0 0.726, P minus C0 pooled +0.131, every orbit weighted alike +0.131
+Lagrange (stand-in for L): 55 in scope; abs(median x) 0.018; half width of x 0.195; half width of log10 rho_50 of the same orbits 0.524; ratio 0.373; near pairs right P 0.814, C0 0.705, P minus C0 pooled +0.109, every orbit weighted alike +0.109

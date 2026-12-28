@@ -1,0 +1,11 @@
+{
+ "written_by": "validate.py",
+ "ic_strings": {
+  "convention": "q1 = (x1, y1), q2 = -q1, q3 = (0, 0); v3 = (v3x, v3y), v1 = v2 = -v3/2; m1 = m2 = m3 = 1; Newton-refined with the period held fixed at T (double precision, heyoka tol 1e-18)",
+  "x1": "0.9700043566471243",
+  "y1": "-0.24308753046758408",
+  "v3x": "-0.9324073706993297",
+  "v3y": "-0.8647314620091359",
+  "T": "6.32591398"
+ }
+}

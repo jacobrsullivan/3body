@@ -1,0 +1,5 @@
+DEVELOPMENT PHASE: one record of 4224 removed: 1 of the 32 neighbours of rung index 3 of one in-scope orbit (31 of 32 = 0.97 of the rung remain)
+table: n_neighbours_expected 704 found 703 complete 0 | rho50_v2_final nan | share columns of this orbit that hold a number: 0
+tables_meta: n_orbits 6 n_complete 5
+analysis counts: {'in_scope': 5, 'in_scope_scored': 4, 'technical_failures_in_scope': 1, 'technical_failures_all': 1}
+analysis share_technical_failures: 0.2 | registered limit of the protocol: a rung with fewer than 0.75 of its neighbours

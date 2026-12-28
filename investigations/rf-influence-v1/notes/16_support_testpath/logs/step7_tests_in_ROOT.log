@@ -1,0 +1,16 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze): output of the pre-freeze trial of the test-run path; development orbits only; nothing here is a test result.
+Sat 26 Dec 2026 12:24:03 GMT
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 51.97s
+real 52.18
+user 53.65
+sys 21.19
+EXIT1=0
+.......................................                                  [100%]
+39 passed in 1.64s
+real 1.79
+user 1.65
+sys 0.13
+EXIT2=0
+Sat 26 Dec 2026 12:24:57 GMT

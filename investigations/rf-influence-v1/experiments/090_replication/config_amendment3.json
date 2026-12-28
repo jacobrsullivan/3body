@@ -1,0 +1,117 @@
+{
+  "config_name": "replication_amendment3_v1",
+  "comment": "Every number of notes/08_amendment_3_replication_extension.md (Amendment 3, plan; written 25 December 2026 10:05 GMT) and of the task that implements it. Thresholds, stops, tolerances and the refinement and score settings are NOT repeated here: they are read at run time from the frozen file named in 'frozen_config' (checked against its SHA-256). The sets R1, R2, R3 of Amendment 1 stay in config_replication.json; their folders are not reopened with this file.",
+  "specification": {
+    "file": "notes/08_amendment_3_replication_extension.md",
+    "sha256": "21b21309238e556a825d50986f4a3d98fcfdecea4925e0a227770dc68a0d483d"
+  },
+  "frozen_config": {
+    "file": "experiments/080_lockbox/config_lockbox.json",
+    "sha256": "ca2bcb71238e4f7229af1fdd873e8f8b5671f0801e2685abe0547d90c7442c92",
+    "sections_used": ["labels", "refine", "scores", "o3.run", "o3.thresholds", "o3.labels", "o3.y_rho", "o3.y_share_level", "o3.regular_radius_level", "analysis.censor_factor"]
+  },
+  "seed": 20261226,
+  "workers": 8,
+  "max_workers": 8,
+  "nice": 5,
+  "out_root": "results/090_replication",
+  "o3": {
+    "rho_ladder": [1e-05, 3e-05, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1],
+    "n_neighbours": 16,
+    "extra_neighbours_at_y_rho": 0,
+    "labels_reported": ["primary", "departure_off"]
+  },
+  "sets": {
+    "R2b": {
+      "text": "hristov/stab971 (validation tier): all records with a rung-0 verdict 'stable' and twist status 'ok' in experiment 061 (160 expected), reduced to distinct orbits with data/derived/orbit_index.parquet (first record by id of each orbit_id)",
+      "kind": "stored_twist_distinct",
+      "source": "hristov",
+      "subset": "stab971",
+      "twist_file": "results/061_twist_stab971/stab971.jsonl",
+      "twist_file_sha256": "9af407f70f46b92b804963a6de5b627f1b66ebce9e67ff90fb03ff971c354f40",
+      "expected_eligible": 160,
+      "orbit_index": "data/derived/orbit_index.parquet",
+      "orbit_index_sha256": "529e938a75106f4abd05816efa7a4d6cd7a5b2a72cdde889d0d59de58644c666",
+      "representative": "first record by id (string order) of each orbit_id",
+      "order_by": "given.T_star of the representative, then id (the order in which the orbits are run)",
+      "closure_refine_above": null,
+      "closure_exclude_above": 1e-06,
+      "registry_marker": "R2b",
+      "earlier_set": "results/090_replication/R2/set.json",
+      "horizon": {"rule": "scale_free", "numerator": 9238, "min_periods": 300, "mid": "half (floor for an odd number of periods)"},
+      "budget": {"cpu_hours": 60.0, "applies_when": "the cost estimate exceeds cpu_hours", "order": "increasing T* (the set order)", "max_orbits_per_batch": 8}
+    },
+    "R4": {
+      "text": "liliao_large/roadmap_case2 (development tier): 48 linearly stable orbits with a computable twist, drawn with seed 20261226 from the sorted ids, excluding every orbit sampled by the pilot (experiment 070) or the smoke test (experiment 080)",
+      "kind": "catalogue_stable_fresh",
+      "source": "liliao_large",
+      "subset": "roadmap_case2",
+      "labels_file": "results/labels_rung0/liliao_large__roadmap_case2.jsonl",
+      "labels_file_sha256": "1dec8142882c373c5d68b4b8e845a275b37884e04225560bca688391c3b3cfb4",
+      "exclude_samples": [
+        "results/070_regular_pilot/liliao_large__roadmap_case2/sample.json",
+        "results/080_lockbox_smoke/liliao_large__roadmap_case2/sample.json"
+      ],
+      "expected_relative_rotation": 0.0105056462558377,
+      "n_orbits": 48,
+      "pool_initial": 64,
+      "pool_step": 16,
+      "horizon": {"rule": "fixed", "n_periods": 2000, "mid": 1000}
+    }
+  },
+  "descriptive_checks": {
+    "comment": "files of earlier experiments that hold neighbourhood measurements of open-tier orbits; a selected orbit found there is REPORTED, never removed (the specification fixes the exclusions)",
+    "earlier_neighbour_files": [
+      "results/050_o3_dev/runs.jsonl",
+      "results/050_o3_dev/runs_long.jsonl",
+      "results/071_regular_pilot_verify/recompute_neighbours.jsonl",
+      "results/071_regular_pilot_verify/long_neighbours.jsonl",
+      "results/071_regular_pilot_verify/long_y1_neighbours.jsonl"
+    ]
+  },
+  "cost_model": {
+    "comment": "read in experiments/050_o3_dev/README.md section 10; used only for the cost estimate printed by prepare_sets.py and for the size of the batches of a budget-limited run, never for a result",
+    "k_step_seconds": 6.0e-06,
+    "k_sample_seconds": 4.9e-06,
+    "neighbour_steps_over_reference_steps": 1.15,
+    "budget_cpu_hours": 60.0,
+    "first_batch_if_over_budget": null
+  },
+  "analysis": {
+    "out_dir": "analysis_amendment3",
+    "bootstrap_n": 2000,
+    "bootstrap_seed": 20261224,
+    "interval": 0.95,
+    "censor_factor": 3.0,
+    "graded_scores": ["S0_margin", "S1_resdist", "S2_twist_reach", "S3_nf_radius", "S4_combined", "S5_twist_cond"],
+    "graded_differences": [["S2_twist_reach", "S0_margin"], ["S4_combined", "S0_margin"], ["S3_nf_radius", "S0_margin"]],
+    "bar": {
+      "score": "S4_combined",
+      "baseline": "S0_margin",
+      "label": "primary",
+      "min_difference": 0.1,
+      "lower_bound_above": 0.0,
+      "min_orbits": 30,
+      "max_censored_share": 0.3333333333333333
+    },
+    "amendment3": {
+      "registered_scores": ["S2_twist_reach", "S4_combined"],
+      "baseline": "S0_margin",
+      "label": "primary",
+      "horizon": "final",
+      "condition_a": {"text": "Spearman(score, rho_50) minus Spearman(S0, rho_50) at least 0.10 with its 95% bootstrap lower bound above 0", "min_difference": 0.1, "lower_bound_above": 0.0},
+      "condition_b": {"text": "the 95% bootstrap lower bound of Spearman(score, rho_50) itself above 0", "lower_bound_above": 0.0},
+      "uninformative": {"min_orbits": 30, "max_censored_share": 0.3333333333333333},
+      "rule_sets": ["R2b", "R4"],
+      "reference_sets": ["R2", "R3"],
+      "reference_config": "config_replication.json",
+      "rule": {
+        "text": "H-graded is called replicated for a score when (a) and (b) hold for that score on both R2b and R4. If they hold on one of the two, it is 'replicated on one further family set'. Otherwise 'not replicated'.",
+        "both": "replicated",
+        "one": "replicated on one further family set",
+        "none": "not replicated"
+      },
+      "amendment1_rule_verdict": "not replicated under the rule of Amendment 1 (R1 uninformative)"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+ "source": "benchmarks",
+ "kind": "analytic constructions and literature values; no catalogue is downloaded",
+ "note": "The files below were fetched (User-Agent research-client/1.0) only to READ literature values; they are not stored in this repository. bytes/sha256 identify the exact version read.",
+ "generated_files": [
+  "benchmarks.json (written by validate.py)",
+  "validation.json (written by validate.py)",
+  "validation_stdout.txt (console log of the last full run)",
+  "figure8_refined.json (written by validate.py)"
+ ],
+ "code": [
+  "generators.py",
+  "flow.py",
+  "validate.py"
+ ],
+ "literature_read": [
+  {
+   "bytes": 511824,
+   "sha256": "8c0d55dde7bb762ae971a10d2df3f1ae083e851bf00cb8aa99218dfd84cd4579",
+   "retrieved_utc": "2026-12-24T15:18:45Z",
+   "key": "hu_long_sun_2014",
+   "url": "https://arxiv.org/pdf/1206.6162",
+   "citation": "X. Hu, Y. Long, S. Sun, Linear stability of elliptic Lagrangian solutions of the planar three-body problem via index theory, Arch. Rational Mech. Anal. 213 (2014) 993-1045; arXiv:1206.6162v2",
+   "evidence": "FT",
+   "used_for": "Lagrange: definition of beta, Routh summary, Thm 1.2 (three curves), Prop. 7.4 (slopes sqrt(33)/4), eq. (2.19) essential system, section 10 (four-domain point), reference list",
+   "stored_locally": false
+  },
+  {
+   "bytes": 413820,
+   "sha256": "7be8b7769c104f0811f84d3f0263f1772f0aa81f69e4ecf92781a7e0db5fcd1c",
+   "retrieved_utc": "2026-12-24T15:18:49Z",
+   "key": "zhou_long_2017",
+   "url": "https://arxiv.org/pdf/1510.06822",
+   "citation": "Q. Zhou, Y. Long, Maslov-type indices and linear stability of elliptic Euler solutions of the three-body problem; arXiv:1510.06822v3",
+   "evidence": "FT",
+   "used_for": "Euler: quintic (2.1), beta (1.4), essential system (2.35), Thm 1.5 (always a hyperbolic pair)",
+   "stored_locally": false
+  },
+  {
+   "bytes": 1073238,
+   "sha256": "480374a3dfce42e77f70231ccde31abce1db327b2e911fa743e66564ec157e65",
+   "retrieved_utc": "2026-12-24T15:23:30Z",
+   "key": "martinez_sama_simo_2005a_preprint",
+   "url": "https://zeus.maia.ub.edu/dsg/2005/0501martinez.pdf",
+   "citation": "R. Martinez, A. Sama, C. Simo, Stability diagram for 4D linear periodic systems with applications to homographic solutions, preprint May 2005 (published J. Differential Equations 226 (2006) 619-651)",
+   "evidence": "FT-preprint",
+   "used_for": "Lagrange: Table 2/3, eq. (60) tongue at beta = 3/4 with d = 0.4903894921666 (conflicts with sqrt(33)/4, see PROVENANCE), Fig. 5 chart",
+   "stored_locally": false
+  },
+  {
+   "bytes": 865973,
+   "sha256": "7c5cec71af82ac24fee640b74439ad58b1aab80a28459638a79de5bb85886d19",
+   "retrieved_utc": "2026-12-24T15:23:31Z",
+   "key": "martinez_sama_simo_2005b_preprint",
+   "url": "https://zeus.maia.ub.edu/dsg/2005/0502martinez.pdf",
+   "citation": "R. Martinez, A. Sama, C. Simo, Analysis of the stability of a family of singular-limit linear periodic systems in R^4. Applications, preprint May 2005 (published J. Differential Equations 226 (2006) 652-686)",
+   "evidence": "FT-preprint",
+   "used_for": "Lagrange: four-domain contact point (1.2091, 0.3145); only the closing remarks were read",
+   "stored_locally": false
+  },
+  {
+   "bytes": 489706,
+   "sha256": "d1036de8843306268b71c5b7d43f6e4a5f0819d339af273cafccb5957c6e5c9e",
+   "retrieved_utc": "2026-12-24T15:23:15Z",
+   "key": "wang_zhou_2026_preprint",
+   "url": "https://arxiv.org/pdf/2611.21172",
+   "citation": "J. Wang, Q. Zhou, Precise Analytic Boundaries and Positive Symplectic Paths in the Stability Diagrams of Elliptic Relative Equilibria; arXiv:2611.21172v1 (16 Nov 2026), not refereed",
+   "evidence": "FT-partial",
+   "used_for": "Lagrange: Thm 1.1 closed-form collision locus; Thm 1.5 (lower bound for beta_m, formula not transcribed). Abstract, introduction and theorem statements read; proofs not read",
+   "stored_locally": false
+  },
+  {
+   "bytes": 1645025,
+   "sha256": "0c43bb900f656cc301b6983eb93627b4a7595f573dbd1c26e441fe5678beadff",
+   "retrieved_utc": "2026-12-24T15:21:27Z",
+   "key": "simo_2001_preprint",
+   "url": "https://zeus.maia.ub.edu/dsg/2001/0104simo.ps.gz",
+   "citation": "C. Simo, Dynamical properties of the figure eight solution of the three-body problem, preprint (TeX output 2 May 2001); published in Contemporary Mathematics 292 (AMS, 2002) 209-228",
+   "evidence": "FT-preprint",
+   "used_for": "figure-eight: rotation numbers nu1, nu2 (section 4); stability triangle in the masses (section 5). Text recovered from the PostScript strings (no PostScript interpreter available): numbers legible, prose crude",
+   "stored_locally": false
+  },
+  {
+   "bytes": 239107,
+   "sha256": "e80d5483d9108e2f8434038de636257d4ab79af3caf8a3b08a6ae5f37df5576d",
+   "retrieved_utc": "2026-12-24T15:37:00Z",
+   "key": "chenciner_montgomery_2000",
+   "url": "https://arxiv.org/pdf/math/0011268",
+   "citation": "A. Chenciner, R. Montgomery, A remarkable periodic solution of the three-body problem in the case of equal masses, Annals of Mathematics 152 (2000) 881-901; arXiv:math/0011268",
+   "evidence": "FT",
+   "used_for": "figure-eight: Simo's starting values and period (figure caption)",
+   "stored_locally": false
+  },
+  {
+   "bytes": 2936200,
+   "sha256": "0edc4593c366d4aaeb5185218e29c22ebd8e8447d394c0aaa4f6d6cf6f34e5f8",
+   "retrieved_utc": "2026-12-24T15:22:15Z",
+   "key": "kapela_simo_kam",
+   "url": "https://arxiv.org/pdf/1105.3235",
+   "citation": "T. Kapela, C. Simo, Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems; arXiv:1105.3235",
+   "evidence": "FT",
+   "used_for": "figure-eight: rigorous multiplier enclosures, torsion, KAM stability; rotating eights lose stability at M ~ 0.4467",
+   "stored_locally": false
+  },
+  {
+   "bytes": 8194116,
+   "sha256": "9b2df74cb2aaabcf2347c3b3c65c402a7caba76d0acaba5ca0ca35dfb7ef4d1c",
+   "retrieved_utc": "2026-12-24T15:23:20Z",
+   "key": "li_li_liao_2021",
+   "url": "https://arxiv.org/pdf/2007.10184",
+   "citation": "X. Li, X. Li, S. Liao, One family of 13315 stable periodic orbits of non-hierarchical unequal-mass triple systems; arXiv:2007.10184",
+   "evidence": "FT-partial",
+   "used_for": "only the sentence quoting the 1e-5 stable mass region of the figure-eight (citing Galan et al. 2002) was read",
+   "stored_locally": false
+  },
+  {
+   "bytes": 2212,
+   "sha256": "26e7ad273e6e6082cb5b8dd0f3376c9691cd87a0400eeaf2fdedce94fd90e138",
+   "retrieved_utc": "2026-12-24T15:25:51Z",
+   "key": "suvakov_gallery_broucke_a1",
+   "url": "http://three-body.ipb.ac.rs/bsol.php?id=0",
+   "citation": "M. Suvakov, V. Dmitrasinovic, Three-body Gallery (web site), entry Broucke A 1",
+   "evidence": "FT",
+   "used_for": "Broucke orbits: starting values are listed, stability is NOT stated; not used for any record",
+   "stored_locally": false
+  },
+  {
+   "bytes": 150773,
+   "sha256": "1cd0fdeb367d6905a951d8f077bf2f6156214f6bc8acab2e5c547054bb462e15",
+   "retrieved_utc": "2026-12-24T15:25:43Z",
+   "key": "jankovic_dmitrasinovic_2016",
+   "url": "https://arxiv.org/pdf/1604.08358",
+   "citation": "M. R. Jankovic, V. Dmitrasinovic, Angular momentum and topological dependence of Kepler's third law in the Broucke-Hadjidemetriou-Henon family of periodic three-body orbits; arXiv:1604.08358",
+   "evidence": "FT-partial",
+   "used_for": "context only (BHH family, Henon's stability conjecture); not used for any number",
+   "stored_locally": false
+  }
+ ],
+ "literature_cited_not_read_in_full": [
+  {
+   "key": "galan_2002",
+   "citation": "J. Galan, F. J. Munoz-Almaraz, E. Freire, E. Doedel, A. Vanderbauwhede, Stability and bifurcations of the figure-8 solution of the three-body problem, Phys. Rev. Lett. 88 (2002) 241101, doi:10.1103/PhysRevLett.88.241101",
+   "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.88.241101",
+   "evidence": "ABS",
+   "used_for": "figure-eight: qualitative statement only (stable only in a narrow mass interval); the paper's numbers were NOT obtained"
+  },
+  {
+   "key": "roberts_2007",
+   "citation": "G. E. Roberts, Linear stability analysis of the figure-eight orbit in the three-body problem, Ergodic Theory Dynam. Systems 27 (2007) 1947-1963, doi:10.1017/S0143385707000284",
+   "url": "https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/linear-stability-analysis-of-the-figureeight-orbit-in-the-threebody-problem/F4DC5D2D836D780BBEB9FDA9E03D2F58",
+   "evidence": "ABS",
+   "used_for": "figure-eight: linear stability (multipliers distinct, on the unit circle); no numbers on the abstract page"
+  },
+  {
+   "key": "roberts_2002",
+   "citation": "G. E. Roberts, Linear stability of the elliptic Lagrangian triangle solutions in the three-body problem, J. Differential Equations 182 (2002) 191-218, doi:10.1006/jdeq.2001.4089",
+   "evidence": "REC",
+   "used_for": "Lagrange: cited through Hu-Long-Sun and Martinez-Sama-Simo; full text not obtained (author's site unreachable: connection timeout)"
+  },
+  {
+   "key": "kapela_simo_2007",
+   "citation": "T. Kapela, C. Simo, Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight, Nonlinearity 20 (2007) 1241-1255",
+   "evidence": "REC",
+   "used_for": "figure-eight: rigorous linear stability, as described in arXiv:1105.3235 (ref. [10] there); not read"
+  },
+  {
+   "key": "danby_1964",
+   "citation": "J. M. A. Danby, The stability of the triangular Lagrangian point in the general problem of three bodies, Astron. J. 69 (1964) 294-296",
+   "evidence": "REC",
+   "used_for": "Lagrange elliptic: first numerical study, as described by Hu-Long-Sun; not read"
+  },
+  {
+   "key": "gascheau_1843",
+   "citation": "M. Gascheau, Examen d'une classe d'equations differentielles et application a un cas particulier du probleme des trois corps, C. R. Acad. Sci. 16 (1843) 393-394",
+   "evidence": "REC",
+   "used_for": "circular Lagrange criterion; cited through Hu-Long-Sun; not read"
+  },
+  {
+   "key": "routh_1875",
+   "citation": "E. J. Routh, On Laplace's three particles with a supplement on the stability or their motion, Proc. London Math. Soc. 6 (1875) 86-97",
+   "evidence": "REC",
+   "used_for": "circular Lagrange criterion; cited through Hu-Long-Sun; not read"
+  },
+  {
+   "key": "meyer_schmidt_2005",
+   "citation": "K. R. Meyer, D. S. Schmidt, Elliptic relative equilibria in the N-body problem, J. Differential Equations 214 (2005) 256-298",
+   "evidence": "REC",
+   "used_for": "origin of the essential 4-D system; cited through Hu-Long-Sun; not read"
+  },
+  {
+   "key": "mardling_aarseth_2001",
+   "citation": "R. A. Mardling, S. J. Aarseth, Tidal interactions in star cluster simulations, Mon. Not. R. Astron. Soc. 321 (2001) 398-420",
+   "evidence": "MEM",
+   "used_for": "hierarchical triples: empirical stability threshold, formula and reference recalled from memory, NOT checked"
+  }
+ ]
+}

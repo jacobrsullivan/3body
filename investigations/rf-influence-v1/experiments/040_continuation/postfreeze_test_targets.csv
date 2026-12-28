@@ -1,0 +1,39 @@
+m1,m2
+# roadmap_case2 test targets. Beyond the catalogue edge at fixed m1 = 10.9 (catalogue ends at m2 = 12.8)
+10.9,13.5
+10.9,16.0
+10.9,20.0
+10.9,30.0
+10.9,45.0
+10.9,60.0
+10.9,80.0
+10.9,95.0
+# beyond the largest m2 of the catalogue (37.9)
+2.5,40.0
+2.5,60.0
+2.5,90.0
+5.0,45.0
+# beyond the largest m1 of the catalogue (27.4)
+28.0,3.8
+30.0,3.8
+33.0,3.8
+36.0,3.8
+30.0,5.0
+# beyond the edge on the diagonal and elsewhere
+12.0,12.0
+14.0,14.0
+16.0,10.0
+20.0,8.0
+# below the smallest m2 at this m1 (0.5), towards the restricted problem
+10.9,0.3
+10.9,0.05
+10.9,0.001
+# off-grid points INSIDE the covered region (must be refused: a catalogue row is closer than the coverage radius)
+10.05,5.05
+3.25,20.05
+20.05,3.05
+# deliberately invalid requests: a catalogue row (must be refused), and points where the
+# family does not exist according to experiment c (must come back not_reached)
+10.0,6.0
+10.9,99.0
+40.0,3.8

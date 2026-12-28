@@ -1,0 +1,902 @@
+[
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/fam_n1_horseshoe.py",
+  "exists": true,
+  "sha": "0663ca3cf2c1ef1b9a9a6605266ebb585eb44a7a9db72be2097fa3f957359963",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/fam_n2_quasisatellite.py",
+  "exists": true,
+  "sha": "331314992f41578071707ec4e05b052e0d09862a08036ba8e361480243cb9965",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/fam_n3_resonant.py",
+  "exists": true,
+  "sha": "b1dae8965c7ebe73f7caa693baabf505fcb00612ce25f2d2df1034b89877777f",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/fam_k_lagrange.py",
+  "exists": true,
+  "sha": "f76350210785c544c6af14f2359273e32fc0489b032f896e184e3fe62e9c37c6",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/fam_u4_prograde.py",
+  "exists": true,
+  "sha": "55c47d44fd4359b3fa4b2bf143ff9b958146155eee93af9a824a6f59556657c3",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/r4f_kepler.py",
+  "exists": true,
+  "sha": "fc343d778fd13f45334cf49efbe40a227fa9123de195a4735cfe37c376e22b88",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/r4f_shoot.py",
+  "exists": true,
+  "sha": "f77a7f69160288e8658feaff92896ebf6b21aa8d0d91c689422684025463a1bb",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/build_lists.py",
+  "exists": true,
+  "sha": "9f449fac48351d4ccb3762c91d49635be2cd87fbb89a425ee86a649ce2bcf559",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/131_round4_families/label_lists.py",
+  "exists": true,
+  "sha": "aa02d6fb5837cb66559a918d21fa315d9628f10f9ef24528dff1a6df30f8a2f4",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/111_lagrange_rehearsal/lagrange_family.py",
+  "exists": true,
+  "sha": "b5d1757c9823716d012d14b6750ef1ea3f0f67bb8312288c3f0994d31440bf86",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": true,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/114_unseen_family/unseen_family_pro.py",
+  "exists": true,
+  "sha": "c6afdf24dd83c3087869a2abedd4ab0473624f7cc0a3eed00cbfe3e9c493e410",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": true,
+  "f1": false
+ },
+ {
+  "group": "Generators of the lists and the code they share",
+  "path": "experiments/114_unseen_family/u_lib.py",
+  "exists": true,
+  "sha": "802a2e2b8fccf92e684b1122269f87220d8a29955ad4d9736deda9191aafdcd0",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Scripts and outputs of the two fixed readings",
+  "path": "experiments/139_round4_freeze/one_radius.py",
+  "exists": true,
+  "sha": "2d7f0c5428060a2316a0e5bee537a887762d40e33be6877c80f53acd8aca9e9a",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Scripts and outputs of the two fixed readings",
+  "path": "results/139_round4_freeze/one_radius.json",
+  "exists": true,
+  "sha": "4b1d82746ee7ca240ecadbf65f94f46ad249a6278d357e15b6406b0440662a7c",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Scripts and outputs of the two fixed readings",
+  "path": "experiments/139_round4_freeze/label_rule_fit.py",
+  "exists": true,
+  "sha": "e402ec3243b6d7077dc32754347f4ee84bf56052413d37f40dfc9ca910f13150",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Scripts and outputs of the two fixed readings",
+  "path": "results/139_round4_freeze/label_rule.json",
+  "exists": true,
+  "sha": "8fc73807506bfa1f2f7993ae2c652c6fb77531ab8ac1e64651dc660039349b20",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s1_t2_order.py",
+  "exists": true,
+  "sha": "4db0bbd9d9d043c60bd0d24e1712d699cfd9358641a3601603cead7875ee06ed",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s2_labels_only.py",
+  "exists": true,
+  "sha": "1796eda8fc2e87dad267f0bea9154e12fe5ac8c660486d84df27804d0546b73d",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s3_cases_a_b.py",
+  "exists": true,
+  "sha": "65552fd0e0bbffc1f17a980f438bca4b29ceb1133ecb051ab13a0bb9f491762c",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s4_t1_censored.py",
+  "exists": true,
+  "sha": "35af8047592a3f587dafaa52214fa13e0acd744b6691feaf1ea05fef785031b5",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s5_controls.py",
+  "exists": true,
+  "sha": "445154fd090ceb002cb0ef1b28d82d162e2d1bea703b3596cae73c39b7425c3d",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s6_not_decided.py",
+  "exists": true,
+  "sha": "691413334a33872782847801d60271948e38341832cdc8034ff17127992722d5",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s7_list_lengths.py",
+  "exists": true,
+  "sha": "ee901e404c07be0395b5d86d05b42d502a28769549c58e2b1d7454a5ffcc469a",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s8_horizon.py",
+  "exists": true,
+  "sha": "c2d30ce335a448a07d987440d4d265fcb279ac55585830c1c731344c6f4ca279",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/sims_common.py",
+  "exists": true,
+  "sha": "ec964656c48ddc99d31c969ab5a3a7e22b532216dc4747ef52cffff11af4a54e",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/check_summary_s8.py",
+  "exists": true,
+  "sha": "84fdf9ba8a81fb4002347100f4a3ce9d80fcd9940341a89e88bfedb72072d336",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation scripts",
+  "path": "experiments/134_round4_sims/s9_w_development.py",
+  "exists": true,
+  "sha": "b92c4911853a5fbc1e1698ce493d2962cb8c33fd0150ec0bf225dc4fb2f778b0",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/SUMMARY.md",
+  "exists": true,
+  "sha": "74982ef200d2f6503177753b48137018c5d4454f75f6989f4c1da3418a75aa7f",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/SIMS_SHA256.txt",
+  "exists": true,
+  "sha": "f6a5f68ccdd6177bbcd883cb9c4f3ce5e24e4a61c3b5cb7cc3a81ac7188c4ad1",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S1/REPORT.md",
+  "exists": true,
+  "sha": "da3914dfa3a6adcdf6bdbdbace17cb829bfb9283a77b84e7cba7bf1f91ca5694",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S1/s1_summary.json",
+  "exists": true,
+  "sha": "1057b0352e09a0a1b8cb460534ac4e8df23aa1b757aa8e3b3a47a1b5959f421d",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S2/REPORT.md",
+  "exists": true,
+  "sha": "eb66577e4502ea7b1b4b47af7ca09054c134471406f456358b0d6270dbbbb5dd",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S2/s2_summary.json",
+  "exists": true,
+  "sha": "662e43850fcdd89e2c29bbf27ed5771c5fc7629ad6ba1fa367fb946bfeb5ce35",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S3/REPORT.md",
+  "exists": true,
+  "sha": "e2ed666c3491d46ea160b9750a81f8de03a15f9598ab962a7791e259dd0100bb",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S3/s3_tables.md",
+  "exists": true,
+  "sha": "cc594adb9564776a6f0642082e4d0cdbbbdaef24fddd1e47db8106c63eff704d",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S3/s3_cases_a_b.json",
+  "exists": true,
+  "sha": "24c19b91796d69cdac53be5fc70387c91eba2c0a6e4ec429027bf6cc298b09bd",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S3/s3_cases_a_b.md",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S4/REPORT.md",
+  "exists": true,
+  "sha": "a14b0b666047098bf28d8051dd9c2516299ac9f6c3878df57a268945bf2f63ed",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S4/s4_summary.json",
+  "exists": true,
+  "sha": "5e0640daf48e645e4559f7d3e16b90352fbad97bb83373e392abbeb7188b9fb9",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S5/REPORT.md",
+  "exists": true,
+  "sha": "83045aef7d0840f090122a8179d375ecd8b1c2d4b6b7922a3d1ea8b7a4c2f8a1",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S5/s5_summary.json",
+  "exists": true,
+  "sha": "9411ecf3a7c2a291ae1b0b0128f597a471432eaf8b843d1dd1f02f827ab7d6ca",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S6/REPORT.md",
+  "exists": true,
+  "sha": "ca1d5637d932367da06d6e6eba5c8d9255ede515700ee2a016d57e91b619c4e4",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S6/s6_summary.json",
+  "exists": true,
+  "sha": "9be3ee66c4806941b36f2e47ceae31b3fbeb57a5ca1e636e55480756f67f9a1b",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S7/REPORT.md",
+  "exists": true,
+  "sha": "e37253cdb779bc8b4945d6199bced090cf76776eb5ee2d330106da31b9dfd271",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S7/s7_summary.json",
+  "exists": true,
+  "sha": "05cbc80d4920b77b2d4faa2c0f2d46a191cda1450b70a2554be5d92f6c8f8e71",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S8/REPORT.md",
+  "exists": true,
+  "sha": "b6bb235e7c11e7bc3d02cea0eebb04b46f6a26409f4a67068c9bb2e7068103ae",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S8/s8_summary.json",
+  "exists": true,
+  "sha": "5449ce3d1dddb2dd91f4218c58c0b339b9962ff96129abdb900acc85f554e00e",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Simulation reports and outputs",
+  "path": "results/134_round4_sims/S9_W_development/REPORT.md",
+  "exists": true,
+  "sha": "621e90c1e87cd3ffe0434dcf93037e25ba5db169b23de010fce66a17b33f5258",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The comparison of the second code",
+  "path": "results/136_round4_second_code/compare/REPORT_round3.md",
+  "exists": true,
+  "sha": "09a990836aabd6522a12526c761398c48d5d3f4d336aca14e7815fa4beda54ef",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The comparison of the second code",
+  "path": "results/136_round4_second_code/compare/summary_round3.json",
+  "exists": true,
+  "sha": "900d3da64d2eac3178460916567d0edf72b4f4335d2f6539986be2f7150517e0",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The comparison of the second code",
+  "path": "results/136_round4_second_code/compare/SHA256_round3.txt",
+  "exists": true,
+  "sha": "4610fc5b67aad313f4e522ffa21796ce17ba5c4186cb530a5e62f642e3ce0c25",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The comparison of the second code",
+  "path": "experiments/136_round4_second_code/code/README.md",
+  "exists": true,
+  "sha": "4479fd73aa2a77e709b0551b6bb660eaba1302c487358f29b817e082fc4772f1",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/N1/gate_result.json",
+  "exists": true,
+  "sha": "b6233551954337a996bba9ea064bc125a1b889dc5fb79d6d3da6ef34a15a00ae",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/N1/GATE_RESULT.md",
+  "exists": true,
+  "sha": "2d3a30b71657fbcf9b2b521ee2d3a3012dbed2ba5b54511682a961775c6368c3",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/ladder_result.json",
+  "exists": true,
+  "sha": "19187c76ad20de42ad5b93f4fdf57f2d6b06d4f159562c2df3c5fa26cd59facb",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/LADDER_RESULT.md",
+  "exists": true,
+  "sha": "f3a1a6401a5e0db5a5e708a6d3b09d4eb70252cee3f18f83b25303dee5f6f82f",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/cost_result.json",
+  "exists": true,
+  "sha": "d06d5fc6b06a07e51c28fb5c874f9d00cf743e57ab713c7824f95896a8a19cec",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Pilot result files",
+  "path": "results/133_round4_pilot/pilot/COST_RESULT.md",
+  "exists": true,
+  "sha": "40cea8305083e3ee012eb351fc8165eb2accd867661b69b244566ab230f1c4d8",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/r4_drive.sh",
+  "exists": true,
+  "sha": "86ba3767f5285cd6bc410c5e8509ff418ab61b0ce565d814fcff482a9631ec78",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/README.md",
+  "exists": true,
+  "sha": "7ca34af1728fedd093a519f5c7472ebbd3f83dbf6a0fb7fae14549070691536c",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/README_stages.md",
+  "exists": true,
+  "sha": "441acfbc81deadcb9eefd14cb45091fdb7a376e44d11718c0999846456b7c774",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/README_analysis.md",
+  "exists": true,
+  "sha": "1bd1dca2a4806b22a41ea2f09840246d472f81822b8c39d009d379168f6e8c1e",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/test_r4_stages.py",
+  "exists": true,
+  "sha": "204fddcacaea288f67b36d706489a6373d85c70ebf136432969fd7a101b0f640",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/test_r4_analysis.py",
+  "exists": true,
+  "sha": "9815e86fcfdad1beca21be1cf8a6fbed56dddb335ceed7d6195509ccddd01a0e",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/test_r4_join.py",
+  "exists": true,
+  "sha": "d47f8a1ae4807362f0b57964930ac00189b3a5d1d03fedc494551adf434c1b00",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/rehearse_guards.py",
+  "exists": true,
+  "sha": "ce23bac629dbc929a3a34ea3a4f31e716b1cd436487bf581e8a466191682073b",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/rehearse_test_path.py",
+  "exists": true,
+  "sha": "676b40d4b565a044ef88d34cbedc7c2ca979adc0ffa59ab4fc61e78d93789378",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/rehearse_made_up.py",
+  "exists": true,
+  "sha": "af04232b3f3117ea9a185b6e699c2838d1b9a96ad66eff5325e14983ac6f3e87",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/config_rehearsal.json",
+  "exists": true,
+  "sha": "542174e48379f61230d9fd2e599b5ae770adaec19938fe7e55cbc98677ebb310",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The rest of the pipeline folder",
+  "path": "experiments/137_round4_test/SHA256.txt",
+  "exists": true,
+  "sha": "995c5798d41a788eee1cbd715c0d914031ec5326835187a9f4a70ad441fa847d",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Records of the lock and of the earlier freeze",
+  "path": "PREPILOT_LOCK_ROUND4.sha256",
+  "exists": true,
+  "sha": "3d83c96bccc58ed83c59fa2287bf910ff6334d7743163b7e2ae7959c7c32a9b8",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "Records of the lock and of the earlier freeze",
+  "path": "ROUND3_FREEZE_MANIFEST.txt",
+  "exists": true,
+  "sha": "d388f8ac7f0cc9db6387a89bd208d27f954ffbad6b743522338d4f98ad9930eb",
+  "in_freeze_files": false,
+  "lock": true,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "The start script of the pilots",
+  "path": "experiments/138_round4_pilot_runs/start.sh",
+  "exists": true,
+  "sha": "add945ca52de401fd549856efe2eae076b75f4be183ecee0e6d43b0f23db88ad",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "experiments/139_round4_freeze/prefreeze_config_check.py",
+  "exists": true,
+  "sha": "44f8b62ace4ddb1a531a6791ef1db81aa90a74b66c780bef0b6ff87d88661f1f",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/prefreeze_config_check.out",
+  "exists": true,
+  "sha": "1389a88660dc3fa45f33e7b64f3fdc0fa2dc6df2a359a7930f2708495c5161fb",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "experiments/139_round4_freeze/README.md",
+  "exists": true,
+  "sha": "49c6e1bb5c20d24aace9971425727d6953b2395c8869bd862d515ca3d03f398f",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/config_round4.before_fill.json",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/second_computations/my_one_radius.py",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/second_computations/my_one_radius.out",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/second_computations/my_label_rule.py",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/second_computations/my_label_rule.json",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/139_round4_freeze/second_computations/my_label_rule.out",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "results/134_round4_sims/S9_W_development/MIX_for_the_walks.md",
+  "exists": true,
+  "sha": "0b6650c7b71fcd6c4113c4aa86ba072f9dca509764b6cac148a0d8ef8732e5b6",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "results/134_round4_sims/S9_W_development/MIX_for_the_walks.json",
+  "exists": true,
+  "sha": "d9a299ff009c68176e4c3362a3cea8268d1dd0ce4e60090cf541743852a5eb68",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "notes/20_round4_audit_seen.md",
+  "exists": true,
+  "sha": "4ea3d96775f2798dc8c84b7467be0876283d7a393b33c26a19b8a30096646595",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "notes/21_round4_lock_vs_pipeline.md",
+  "exists": true,
+  "sha": "8c1df96b1e81668bd2bb9259dac1de1a735dc9a345eb2ad9d9182c0ff9d5aed5",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "notes/21_support_freeze_prep/returns_wf_6ac95d99-46b.json",
+  "exists": true,
+  "sha": "f7c9fa13127896382c2d0ee430bcc686db0dcb7c8cce73840bc69482cad270e5",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "notes/21_support_freeze_prep/returns_wf_a931615a-650.json",
+  "exists": true,
+  "sha": null,
+  "in_freeze_files": null,
+  "lock": null,
+  "r3": null,
+  "f1": null
+ },
+ {
+  "group": "OPEN",
+  "path": "REPORT_round4_status_pilots.md",
+  "exists": true,
+  "sha": "31335b59491b630d2abdc39c055875b3669ad0a3d630705e86860cd98d95d663",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ },
+ {
+  "group": "OPEN",
+  "path": "LOGBOOK.md",
+  "exists": true,
+  "sha": "1143a371cd1a2b048254c8f3d2d0682c13cd7803b54110bedce57ce814ea82c0",
+  "in_freeze_files": false,
+  "lock": false,
+  "r3": false,
+  "f1": false
+ }
+]

@@ -1,0 +1,5 @@
+DEVELOPMENT PHASE: development orbits only (set R3); a repair option for bar D2 is scored, nothing is decided here.
+experiment-112 model | plain: ratio hw_x(P)/hw(log rho50) median 0.61; P(ratio<=0.80): P 0.992, shuffled 0.000; P(ratio<=0.85): P 0.997, shuffled 0.000; P(diff<=-0.02): P 0.999, shuffled 0.000
+experiment-112 model | two-stage: ratio hw_x(P)/hw(log rho50) median 0.61; P(ratio<=0.80): P 0.872, shuffled 0.000; P(ratio<=0.85): P 0.916, shuffled 0.001; P(diff<=-0.02): P 0.936, shuffled 0.001
+centre refitted, exponent 5.25 | plain: ratio hw_x(P)/hw(log rho50) median 0.65; P(ratio<=0.80): P 0.967, shuffled 0.000; P(ratio<=0.85): P 0.986, shuffled 0.000; P(diff<=-0.02): P 0.985, shuffled 0.000
+centre refitted, exponent 5.25 | two-stage: ratio hw_x(P)/hw(log rho50) median 0.63; P(ratio<=0.80): P 0.839, shuffled 0.002; P(ratio<=0.85): P 0.887, shuffled 0.003; P(diff<=-0.02): P 0.879, shuffled 0.005

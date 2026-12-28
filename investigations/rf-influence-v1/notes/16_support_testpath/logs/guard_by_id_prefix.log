@@ -1,0 +1,31 @@
+DEVELOPMENT PHASE: the second lock through r3_run.main(), mirror with NO manifest, rehearsal config with a MADE-UP id that carries the prefix of a test list (no such orbit exists); a fresh output folder for each id
+
+$ r3_run.py --config <rehearsal config, dev_L.orbit_ids = [lag111-T999999]> --set dev_L --stage predict --workers 1
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_L, stage predict, config config_guard.json (140d63feeb3c), workers 1 -> results/110_round3_test/trial_guard1/dev_L
+REFUSED: 1 rehearsal ids belong to a test list or to the blind family hpro114. Nothing was read.
+[exit=1]
+
+$ r3_run.py --config <rehearsal config, dev_L.orbit_ids = [hier114-T999999]> --set dev_L --stage predict --workers 1
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_L, stage predict, config config_guard.json (514280557543), workers 1 -> results/110_round3_test/trial_guard2/dev_L
+REFUSED: 1 rehearsal ids belong to a test list or to the blind family hpro114. Nothing was read.
+[exit=1]
+
+$ r3_run.py --config <rehearsal config, dev_L.orbit_ids = [hpro114-T999999]> --set dev_L --stage predict --workers 1
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_L, stage predict, config config_guard.json (bfcbfb2322a2), workers 1 -> results/110_round3_test/trial_guard3/dev_L
+REFUSED: 1 rehearsal ids belong to a test list or to the blind family hpro114. Nothing was read.
+[exit=1]
+
+$ r3_run.py --config <rehearsal config, dev_L.orbit_ids = [hpro114-P0]> --set dev_L --stage predict --workers 1
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_L, stage predict, config config_guard.json (4db2a59c7559), workers 1 -> results/110_round3_test/trial_guard4/dev_L
+REFUSED: 1 rehearsal ids belong to a test list or to the blind family hpro114. Nothing was read.
+[exit=1]
+
+files written under the output folders:
+  /trial_guard1/dev_L/stage_starts.jsonl
+  /trial_guard1/dev_L/config_used.json
+  /trial_guard2/dev_L/stage_starts.jsonl
+  /trial_guard2/dev_L/config_used.json
+  /trial_guard3/dev_L/stage_starts.jsonl
+  /trial_guard3/dev_L/config_used.json
+  /trial_guard4/dev_L/stage_starts.jsonl
+  /trial_guard4/dev_L/config_used.json

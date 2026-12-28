@@ -1,0 +1,18 @@
+2026-12-28 01:17:49 GMT | from the campaign folder, with PYTHONDONTWRITEBYTECODE=1 and RFI_UNSEAL_LOCKBOX not set: (1) .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_stages.py -q -p no:cacheprovider ; (2) .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_analysis.py -q -p no:cacheprovider ; (3) .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_join.py -q -p no:cacheprovider
+
+===== command (1), started 01:17:49 GMT: .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_stages.py -q -p no:cacheprovider
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 50.34s
+===== command (1) ended 01:18:39 GMT with exit code 0
+
+===== command (2), started 01:18:39 GMT: .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_analysis.py -q -p no:cacheprovider
+........................................................................ [ 70%]
+..............................                                           [100%]
+102 passed in 9.60s
+===== command (2) ended 01:18:49 GMT with exit code 0
+
+===== command (3), started 01:18:49 GMT: .env/bin/python -B -m pytest experiments/137_round4_test/test_r4_join.py -q -p no:cacheprovider
+.......                                                                  [100%]
+7 passed in 10.32s
+===== command (3) ended 01:19:00 GMT with exit code 0

@@ -1,0 +1,43 @@
+{
+ "name": "P1",
+ "status": "recommended by experiment 030; frozen only when the coordinator records its checksum",
+ "applies_to": "one continuation family of planar periodic orbits with two non-trivial multiplier pairs, indexed by distinct mass points",
+ "variables": {
+  "u": "ln(m1/m3)",
+  "v": "ln(m2/m3)",
+  "frame": "centre = centre of bounding box of the family's (u, v); scale = half the longer side; x = ((u, v) - centre) / scale"
+ },
+ "anchor_rule": {
+  "type": "farthest-point ordering in x over the family's mass points",
+  "sort_before": "(m1, m2, m3) ascending",
+  "first": "point nearest x = (0, 0)",
+  "ties": "earlier row in sorted order",
+  "rounding": "x rounded to 9 decimals for the ordering only",
+  "uses_labels": false,
+  "n": 1000,
+  "secondary_sizes_nested": [
+   30,
+   100,
+   300
+  ],
+  "usable_anchor": "finite (a, b); closure <= 1e-06; last two labeller runs agree to 1e-07 (1 + |value|); otherwise skip and continue the ordering"
+ },
+ "target": "reduced characteristic coefficients (a, b) at the anchors, untransformed",
+ "function_class": {
+  "type": "polyharmonic spline interpolant",
+  "kernel": "r^5",
+  "tail": "polynomial of total degree 2 (6 terms) with matching side conditions",
+  "terms_per_coefficient": "n + 6",
+  "fitted_numbers": "2 (n + 6)",
+  "smoothing": 0
+ },
+ "decision_rule": "margin = rfi.labels.margin_two_pairs(a_hat, b_hat); linearly stable iff margin > 0",
+ "scored_on": "non-anchor orbits only",
+ "diagnostics": "leave-one-out residuals at anchors (reported, not used)",
+ "code": "experiments/030_boundary_surrogate/p1_procedure.py",
+ "optional_compact_variant_P1C": {
+  "function_class": "polynomial of total degree 12 in x, least squares",
+  "terms_per_coefficient": 91,
+  "status": "secondary, not recommended as primary"
+ }
+}

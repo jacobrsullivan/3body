@@ -1,0 +1,12 @@
+DEVELOPMENT PHASE: development orbits only; nothing here is a test result.
+plain {'A1': 0.997, 'A2': 1.0, 'ba': 0.951, 'A3': 1.0, 'ba_in': 0.924, 'ba_allyes': 0.789, 'ba_c3': 0.789, 'sA1': 0.0, 'sA2': 0.944, 'sba': 0.679, 'sA3': 0.0, 'cA2': 0.963, 'n_in': 137.808, 'n_no_in': 55.239, 'n_yes_in': 82.568, 'n_u_yes': 1.013, 'ba_noise0.3': 0.88, 'ba_in_noise0.3': 0.829, 'ba_noise0.5': 0.831, 'ba_in_noise0.5': 0.763}
+   ba P pct 5/50/95 [0.925 0.952 0.974]  in-scope-only ba 5/50/95 [0.886 0.925 0.961]
+   all three P 0.997  A1&A2 0.997  shuffled all 0.0
+   P x lognormal noise 0.3 dex: BA with controls median 0.881, P(>=0.88) 0.508; in-scope-only BA median 0.830
+   P x lognormal noise 0.5 dex: BA with controls median 0.831, P(>=0.88) 0.026; in-scope-only BA median 0.763
+two-stage {'A1': 0.96, 'A2': 1.0, 'ba': 0.951, 'A3': 0.996, 'ba_in': 0.924, 'ba_allyes': 0.79, 'ba_c3': 0.79, 'sA1': 0.0, 'sA2': 0.937, 'sba': 0.68, 'sA3': 0.0, 'cA2': 0.845, 'n_in': 137.844, 'n_no_in': 55.173, 'n_yes_in': 82.67, 'n_u_yes': 1.002, 'ba_noise0.3': 0.88, 'ba_in_noise0.3': 0.829, 'ba_noise0.5': 0.831, 'ba_in_noise0.5': 0.763}
+   ba P pct 5/50/95 [0.912 0.953 0.983]  in-scope-only ba 5/50/95 [0.86  0.927 0.979]
+   all three P 0.957  A1&A2 0.96  shuffled all 0.0
+   P x lognormal noise 0.3 dex: BA with controls median 0.882, P(>=0.88) 0.527; in-scope-only BA median 0.830
+   P x lognormal noise 0.5 dex: BA with controls median 0.832, P(>=0.88) 0.043; in-scope-only BA median 0.765
+dev point: BA with all 276 unstable 0.8792 in-scope only 0.9332 in-scope yes/no 74 43 unstable measured yes by stratum {'un1': 1, 'un2': 13, 'un3': 4, 'un4': 0, 'un5': 0}

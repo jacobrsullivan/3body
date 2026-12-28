@@ -1,0 +1,254 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060; workers 7
+Sat 26 Dec 2026 12:56:26 GMT
+
+################ G2a  FAULT = error: rung 4, neighbour 1 of orbit 1 of the set returns {status: error}
+# start 1 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:56:27] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 576, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 367, "error": 1, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 619.5848820000001, "cpu_seconds_linear_excursions": 10.490730000000003, "wall_seconds_now": 91.882817029953, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 576 of 576 records; with status error: 1; orbit 1: 288 of 288, orbit 2: 288 of 288
+# start 2 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:58:00] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "retried_errors": 1, "status_counts": {"completed": 367, "close": 106, "escape": 102, "error": 1}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 619.5848820000001, "cpu_seconds_linear_excursions": 10.490730000000003, "wall_seconds_now": 0.12736082077026367, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 576 of 576 records; with status error: 1; orbit 1: 288 of 288, orbit 2: 288 of 288
+# start 3 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:58:01] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "retried_errors": 1, "status_counts": {"completed": 367, "close": 106, "escape": 102, "error": 1}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 619.5848820000001, "cpu_seconds_linear_excursions": 10.490730000000003, "wall_seconds_now": 0.1459052562713623, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 576 of 576 records; with status error: 1; orbit 1: 288 of 288, orbit 2: 288 of 288
+# after three starts the later stages go on (protocol 8.4)
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:58:02] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+re-check at another tolerance DONE, set C2: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 48, "close": 15, "escape": 9}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 63.355043, "cpu_seconds_linear_excursions": 1.3087319999999965, "wall_seconds_now": 10.111671924591064, "workers": 7}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 1, "rho50_code_counts_v2_final": {"0.0": 1}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "a58ee64a5d6d211bbcec7e78f3dd971543232f1e8d4c9c4cf15b79e50225ade7", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.md
+[exit=0]
+report: technical_failures_in_scope 1 ; technical_failures_all 1 ; share 0.5 ; verdict uninformative
+report sentence: Set C2 is uninformative (1 in-scope orbits scored, fewer than 64; 0.50 of the in-scope orbits failed technically, more than 0.10); no statement about transfer to roadmap_case2 is made.
+orbit_table.csv: complete = ['0', '1'] ; rho50_v2_final = ['', '0.0032507220545294007']
+-- stage_starts.jsonl
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:26:15"}
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:44"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:56:27"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:57:59"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:58:00"}
+{"script": "r3_run.py", "stage": "recheck", "started": "2026-12-26 12:58:01"}
+{"script": "r3_run.py", "stage": "tables", "started": "2026-12-26 12:58:12"}
+{"script": "r3_run.py", "stage": "analyse", "started": "2026-12-26 12:58:13"}
+-- stages.jsonl (stage, wall seconds, start, the opening 160 characters of info)
+predict 5.5 2026-12-26 12:26:15 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+predict 1.1 2026-12-26 12:27:44 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+recheck 10.8 2026-12-26 12:58:01 {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 
+tables 0.6 2026-12-26 12:58:12 {"n_orbits": 2, "n_complete": 1, "rho50_code_counts_v2_final": {"0.0": 1}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_
+analyse 0.4 2026-12-26 12:58:13 {"ran": true, "returncode": 0}
+# a FOURTH start, the fault gone: does the pipeline stop it?
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:58:14] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "retried_errors": 1, "status_counts": {"completed": 368, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 620.9880340000001, "cpu_seconds_linear_excursions": 10.542094000000004, "wall_seconds_now": 1.9893579483032227, "workers": 7}
+[exit=0]
+-> neighbours.jsonl holds 576 of 576 records; with status error: 0; orbit 1: 288 of 288, orbit 2: 288 of 288
+
+################ G2b  FAULT = raise: the worker function raises for rung 0, neighbour 5 of orbit 1 of the set
+# start 1 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:58:17] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 575, "skipped_done": 0, "failed": 1, "retried_errors": 0, "status_counts": {"completed": 367, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 568.1482460000001, "cpu_seconds_linear_excursions": 9.570964000000224, "wall_seconds_now": 84.42034196853638, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 575 of 576 records; with status error: 0; orbit 1: 287 of 288, orbit 2: 288 of 288
+# start 2 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:59:43] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 575, "failed": 1, "retried_errors": 0, "status_counts": {"completed": 367, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 568.1482460000001, "cpu_seconds_linear_excursions": 9.570964000000224, "wall_seconds_now": 0.19953203201293945, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 575 of 576 records; with status error: 0; orbit 1: 287 of 288, orbit 2: 288 of 288
+# start 3 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:59:44] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 575, "failed": 1, "retried_errors": 0, "status_counts": {"completed": 367, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 568.1482460000001, "cpu_seconds_linear_excursions": 9.570964000000224, "wall_seconds_now": 0.1993110179901123, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 575 of 576 records; with status error: 0; orbit 1: 287 of 288, orbit 2: 288 of 288
+-- stage_starts.jsonl
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:26:15"}
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:44"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:58:17"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:59:42"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:59:43"}
+-- stages.jsonl (stage, wall seconds, start, the opening 160 characters of info)
+predict 5.5 2026-12-26 12:26:15 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+predict 1.1 2026-12-26 12:27:44 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+
+################ G2c  FAULT = die: the worker PROCESS ends for rung 4, neighbour 1 of orbit 2 of the set (job 418 of 576 in the order of submission)
+# start 1 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[12:59:45] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 411, "skipped_done": 0, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.1831540000001, "cpu_seconds_linear_excursions": 7.476604999999973, "wall_seconds_now": 65.46732211112976, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 411 of 576 records; with status error: 0; orbit 1: 288 of 288, orbit 2: 123 of 288
+# start 2 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:00:51] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 411, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.1831540000001, "cpu_seconds_linear_excursions": 7.476604999999973, "wall_seconds_now": 0.22574901580810547, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 411 of 576 records; with status error: 0; orbit 1: 288 of 288, orbit 2: 123 of 288
+# start 3 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:00:52] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 411, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.1831540000001, "cpu_seconds_linear_excursions": 7.476604999999973, "wall_seconds_now": 0.2252669334411621, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 411 of 576 records; with status error: 0; orbit 1: 288 of 288, orbit 2: 123 of 288
+# after three starts the later stages go on
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 1, "rho50_code_counts_v2_final": {"0.0": 1}, "recheck": null, "orbit_table_sha256": "eefb08b515eb37f884b4eab04e39e7216fb129cde76bd9158fa00f1620d7bd61", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+orbit_table.csv: complete = ['1', '0']
+-- stage_starts.jsonl
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:26:15"}
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:44"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:59:44"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:00:50"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:00:51"}
+{"script": "r3_run.py", "stage": "tables", "started": "2026-12-26 13:00:52"}
+-- stages.jsonl (stage, wall seconds, start, the opening 160 characters of info)
+predict 5.5 2026-12-26 12:26:15 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+predict 1.1 2026-12-26 12:27:44 {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": t
+tables 0.6 2026-12-26 13:00:52 {"n_orbits": 2, "n_complete": 1, "rho50_code_counts_v2_final": {"0.0": 1}, "recheck": null, "orbit_table_sha256": "eefb08b515eb37f884b4eab04e39e7216fb129cde76bd
+
+################ G2d  FAULT = die: the worker PROCESS ends for rung 0, neighbour 5 of orbit 1 of the set (job 6 of 576)
+# start 1 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:00:54] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 0, "failed": 576, "retried_errors": 0, "status_counts": {}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 0.0, "cpu_seconds_linear_excursions": 0.0, "wall_seconds_now": 0.20652008056640625, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-> neighbours.jsonl holds 0 of 576 records; with status error: 0; orbit 1: 0 of 288, orbit 2: 0 of 288
+# start 2 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:00:55] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/trial_main_fault.py", line 72, in <module>
+    sys.exit(RUN.main())
+             ^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 830, in main
+    info = stage_neighbours(ctx, "main")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 722, in stage_neighbours
+    s = _run_jobs(ctx, todo, path, what, expect)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 612, in _run_jobs
+    old = pd.read_csv(tf)
+          ^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 425, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 735, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+-> neighbours.jsonl holds 0 of 576 records; with status error: 0; orbit 1: 0 of 288, orbit 2: 0 of 288
+# start 3 of 3
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:00:56] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/trial_main_fault.py", line 72, in <module>
+    sys.exit(RUN.main())
+             ^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 830, in main
+    info = stage_neighbours(ctx, "main")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 722, in stage_neighbours
+    s = _run_jobs(ctx, todo, path, what, expect)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_run.py", line 612, in _run_jobs
+    old = pd.read_csv(tf)
+          ^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 425, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 735, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+-> neighbours.jsonl holds 0 of 576 records; with status error: 0; orbit 1: 0 of 288, orbit 2: 0 of 288
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 0, "rho50_code_counts_v2_final": {}, "recheck": null, "orbit_table_sha256": "e9546f418f6010143128f15356acb213b583f64d2c1d43898aa8e2ac46efb94c", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+orbit_table.csv: complete = ['0', '0']
+Sat 26 Dec 2026 13:00:56 GMT

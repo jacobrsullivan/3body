@@ -1,0 +1,351 @@
+{
+ "A_lists_sha256_131": {
+  "lines": 54,
+  "ok": 54,
+  "not_ok": []
+ },
+ "A_sha256_132": {
+  "lines": 28,
+  "ok": 28,
+  "not_ok": []
+ },
+ "A_sha256_133": {
+  "lines": 23,
+  "ok": 23,
+  "not_ok": []
+ },
+ "B_round3_freeze_manifest": {
+  "lines": 93,
+  "ok": 93,
+  "not_ok": []
+ },
+ "B_freeze_manifest_080": {
+  "lines": 36,
+  "ok": 35,
+  "not_ok": [
+   "PROTOCOL.md"
+  ]
+ },
+ "C_exclusions_run_again_without_writing": {
+  "all_checks_hold": true,
+  "equal_to_stored_exclusions_json": true,
+  "keys_of_the_stand_in_block": [
+   "consequence",
+   "draws_by_class",
+   "file",
+   "file_sha256",
+   "lists",
+   "n_draws",
+   "n_kept",
+   "set_K_by_beta_q_e"
+  ]
+ },
+ "D_files_read": {
+  "json_jsonl_csv_files_under_131_to_137": 409,
+  "of_them_naming_a_round4_test_family_orbit": 20
+ },
+ "D_key_names_with_a_search_word_that_are_no_radius_like_quantity": {
+  "experiments/135_round4_lock/indep_check.json": [
+   "nearest_by_mass_shares"
+  ],
+  "results/131_round4_families/counts.json": [
+   "estimated_cpu_s_per_neighbour_run_of_2000_periods_at_the_median",
+   "share_deciding_of_candidates",
+   "share_deciding_wilson95"
+  ],
+  "results/131_round4_families/exclusions.json": [
+   "candidates_with_the_mass_shares_of_a_standin_draw",
+   "nearest_relative_distance_of_mass_shares",
+   "shared_light_mass_pairs",
+   "shared_mass_triples",
+   "shared_single_light_masses"
+  ]
+ },
+ "D_radius_like_field_in_a_file_that_names_a_test_family_orbit": {},
+ "E_files_naming_a_round4_orbit": {
+  "campaign_folder_without_data_and_env": 39,
+  "scratch_folder": 129
+ },
+ "E_texts_and_code_that_name_a_round4_orbit_and_a_word_of_a_neighbour_record": {
+  "campaign_folder": [
+   "experiments/135_round4_lock/consistency_checks.py",
+   "experiments/137_round4_test/test_r4_analysis.py",
+   "experiments/137_round4_test/test_r4_stages.py"
+  ],
+  "scratch_folder": [
+   "r4build1b/lock-repair/before/135_round4_lock/consistency_checks.py",
+   "r4build1c/lock-final-repair/before/135_round4_lock/consistency_checks.py",
+   "r4build1c/lock-final-repair/dry/experiments/135_round4_lock/consistency_checks.py",
+   "r4build1c/lock-final/before/135/consistency_checks.py",
+   "r4build1d/lock-g/before/135_round4_lock/consistency_checks.py",
+   "r4pipeline/rehearsal/before/test_r4_analysis.py",
+   "r4pipeline/rehearsal/before/test_r4_stages.py"
+  ]
+ },
+ "E_data_files_with_a_neighbour_record_of_a_round4_orbit": {
+  "campaign_folder": [],
+  "scratch_folder": []
+ },
+ "E_pilot_output_folder_exists": false,
+ "E_rehearsal_133_orbit_ids": {
+  "records_read": 2668,
+  "orbit_ids": [
+   "hier116-D000",
+   "lag113-D000",
+   "lag113-D033",
+   "liliao_large:roadmap_case1:0.6200_1.9100",
+   "liliao_large:roadmap_case2:12.5000_7.9000"
+  ],
+  "ids_that_begin_with_r4": [],
+  "ids_not_in_rehearsal_dev_selection_json": []
+ },
+ "E_neighbour_record_files_of_round4_work_read": [
+  "results/130_round4_design/horizon/long_neighbours.jsonl",
+  "results/130_round4_design/horizon/long_recheck_tol.jsonl",
+  "results/130_round4_design/horizon/long_shrink.json",
+  "results/133_round4_pilot/rehearsal_dev/DEV/rehearsal_on_development_orbits__identity_frozen_only.jsonl",
+  "results/133_round4_pilot/rehearsal_dev/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "results/133_round4_pilot/rehearsal_dev/DEV/rehearsal_on_development_orbits__plan.json",
+  "results/133_round4_pilot/rehearsal_dev/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl",
+  "results/137_round4_test/rehearsal_dev/Kdev/fresh_check.jsonl",
+  "results/137_round4_test/rehearsal_dev/Kdev/neighbours.jsonl",
+  "results/137_round4_test/rehearsal_dev/Kdev/recheck_tol.jsonl",
+  "results/137_round4_test/rehearsal_dev/N1dev/fresh_check.jsonl",
+  "results/137_round4_test/rehearsal_dev/N1dev/neighbours.jsonl",
+  "results/137_round4_test/rehearsal_dev/N1dev/neighbours_long.jsonl",
+  "results/137_round4_test/rehearsal_dev/N1dev/recheck_tol.jsonl",
+  "results/137_round4_test/rehearsal_dev/N2dev/fresh_check.jsonl",
+  "results/137_round4_test/rehearsal_dev/N2dev/neighbours.jsonl",
+  "results/137_round4_test/rehearsal_dev/N2dev/neighbours_long.jsonl",
+  "results/137_round4_test/rehearsal_dev/N2dev/recheck_long.jsonl",
+  "results/137_round4_test/rehearsal_dev/N2dev/recheck_tol.jsonl",
+  "results/137_round4_test/rehearsal_dev/N3dev/fresh_check.jsonl",
+  "results/137_round4_test/rehearsal_dev/N3dev/neighbours.jsonl",
+  "results/137_round4_test/rehearsal_dev/N3dev/neighbours_long.jsonl",
+  "results/137_round4_test/rehearsal_dev/N3dev/recheck_long.jsonl",
+  "results/137_round4_test/rehearsal_dev/N3dev/recheck_tol.jsonl",
+  "results/137_round4_test/rehearsal_dev/U4dev/fresh_check.jsonl",
+  "results/137_round4_test/rehearsal_dev/U4dev/neighbours.jsonl",
+  "results/137_round4_test/rehearsal_dev/U4dev/recheck_tol.jsonl",
+  "scratch: r4build1b/lock-rebuild/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "scratch: r4build1b/lock-rebuild/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__plan.json",
+  "scratch: r4build1b/lock-rebuild/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl",
+  "scratch: r4build1b/lock-repair/pytest_133_final/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "scratch: r4build1b/lock-repair/pytest_133_final/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__plan.json",
+  "scratch: r4build1b/lock-repair/pytest_133_final/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl",
+  "scratch: r4build1b/lock-repair/pytest_133_pass1/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "scratch: r4build1b/lock-repair/pytest_133_pass1/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__plan.json",
+  "scratch: r4build1b/lock-repair/pytest_133_pass1/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl",
+  "scratch: r4build1b/lock-verify/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "scratch: r4build1b/lock-verify/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__plan.json",
+  "scratch: r4build1b/lock-verify/pt133/test_reduced_rehearsal_end_to_0/reh/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl",
+  "scratch: r4build1b/pilot-code/reh1/DEV/rehearsal_on_development_orbits__identity_frozen_only.jsonl",
+  "scratch: r4build1b/pilot-code/reh1/DEV/rehearsal_on_development_orbits__neighbours.jsonl",
+  "scratch: r4build1b/pilot-code/reh1/DEV/rehearsal_on_development_orbits__plan.json",
+  "scratch: r4build1b/pilot-code/reh1/DEV/rehearsal_on_development_orbits__recheck_tol.jsonl"
+ ],
+ "E_neighbour_record_files_that_name_a_scout_probe_orbit": [],
+ "F1_constants_lock_rule_text_library": {
+  "constants_compared": 22,
+  "differences": []
+ },
+ "F1_checksums_quoted_in_the_text_of_the_lock": {
+  "missing": []
+ },
+ "F2_limits_of_gate_ladder_cost_scripts_equal_the_lock": {
+  "differences": [],
+  "projection_on_made_up_numbers": [
+   194.39697333333334,
+   194.39697333333334
+  ]
+ },
+ "F3_pilot_selection_and_gate_orbits_of_the_lock_equal_pilot_selection_json": {
+  "differences": []
+ },
+ "F4_counts_and_walks_of_the_lock_equal_indep_check_json": {
+  "differences": []
+ },
+ "F5_files_covered": {
+  "lines": 136,
+  "ok": 136,
+  "not_ok": [],
+  "table_of_the_lock_equals_the_sha256_file": true,
+  "number_stated_in_the_lock": 136,
+  "lock_or_its_list_in_the_list": []
+ },
+ "F5_what_the_lock_guard_of_the_pilot_code_says_now": "REFUSED: the SHA-256 of PREPILOT_LOCK_ROUND4.md as it is now (dfea75e3eefc (the first 12 digits)) does not stand in LOGBOOK.md. The coordinator enters the checksum of the",
+ "F5_lock_guard_with_a_copy_of_the_logbook_that_holds_the_checksum": {
+  "accepted": true,
+  "files_covered": 7,
+  "covered_by": [
+   "the lock"
+  ]
+ },
+ "F5_this_lock_is_not_the_first_lock": true,
+ "F6_texts_and_figures_of_the_repair": {
+  "differences": [],
+  "figures": {
+   "records_above_the_bound_N1_lists": 140,
+   "largest_closure_error_of_the_stored_state_N1": 3.866351683257108e-12,
+   "records_above_the_bound_other_lists": 15,
+   "largest_other_closed_by_preparation": [
+    1.0340381328965975e-11,
+    "r4n3-T0155"
+   ],
+   "largest_other_not_closed": [
+    1.1881879594805023e-10,
+    "r4n3-E077"
+   ],
+   "standins_with_predictions": 24,
+   "of_them_inside_the_region_of_K": [
+    "r4standin-medium-08",
+    "r4standin-medium-38",
+    "r4standin-medium-51",
+    "r4standin-medium-52",
+    "r4standin-medium-109",
+    "r4standin-medium-121"
+   ],
+   "of_them_in_scope": 6,
+   "draws_inside_the_region_of_K": 66,
+   "test_functions_of_experiment_133": 27
+  }
+ },
+ "F7_texts_of_the_lock_built_after_entry_27": {
+  "differences": [],
+  "replaced_sentences_searched": 41,
+  "sentences_of_entry_27_searched": 22,
+  "files_of_experiment_136_covered": [
+   "results/136_round4_second_code/inputs/README.md",
+   "results/136_round4_second_code/inputs/dev_prep.jsonl",
+   "results/136_round4_second_code/inputs/standin_prep.jsonl"
+  ],
+  "files_covered": 136,
+  "wording_hits_listed": {
+   "lock (?<!linearly )(?<!un)\\bstable\\b": [
+    "t of the campaign bears on all time. - **Linearly stable; linearly unstable.** No smal",
+    "+ 3) | 300 (300 + 0) | 200 (200 + 0) | | Linearly stable; in scope | 183; 146 | 302; 1",
+    "6 | 328; 5.12 | 55; 1.72 | 182; 5.69 | | Linearly stable and out of scope (the rule is",
+    "); none of the excluded words is found (the word \"stable\" stands only in \"linearly sta"
+   ],
+   "design (?<!linearly )(?<!un)\\bstable\\b": [
+    "orbit as its linearised motion does. - **Linearly stable; linearly unstable.** No smal",
+    "page of the report (E25-12; JO-16)  1. **Linearly stable orbits out of scope,** with t"
+   ]
+  }
+ },
+ "F8_texts_and_figures_of_the_repair_after_the_check_of_the_lock_of_16_55": {
+  "differences": [],
+  "replaced_sentences_searched": 13,
+  "sentences_of_the_repair_searched_in_the_lock": 14,
+  "sentences_searched_in_the_design": 1,
+  "projection_at_the_inputs_of_the_budget_table": [
+   192.47697333333335,
+   196.18001333333333
+  ],
+  "under_the_ceiling_of_200_cost_per_run_of_N1_from_which_cuts_1_to_5_are_applied": [
+   7.5094743778085045,
+   9.155039770332914,
+   9.880486198904343,
+   11.98415244416351,
+   15.408195999638796
+  ],
+  "under_the_ceiling_of_200_cost_per_run_of_N2_N3_from_which_cuts_1_and_2_are_applied_with_N1_at_7.2": [
+   1.2500587661097187,
+   1.4593942489586345
+  ],
+  "room_under_the_ceiling_of_200_percent": [
+   1.9471844260587678,
+   3.908533335901021
+  ],
+  "made_up_case_of_reading_vi": [
+   -0.04,
+   "at most",
+   "beyond"
+  ],
+  "code_that_names_horizon_reading_orbits": [
+   "experiments/131_round4_families/counts.py"
+  ],
+  "full_checksums_of_lock_files_in_LOGBOOK": {
+   "first": true,
+   "second": false,
+   "third": true,
+   "this_file": false
+  }
+ },
+ "F9_texts_and_figures_of_the_rebuild_after_entry_28": {
+  "differences": [],
+  "replaced_sentences_searched": 61,
+  "sentences_of_entry_28_searched_in_the_lock": 39,
+  "sentences_searched_in_the_design": 13,
+  "ceiling_of_the_cost_script": 240.0,
+  "entry_of_p4_lib_COST_that_no_code_reads": 200.0,
+  "code_of_experiment_133_that_reads_a_ceiling": [
+   "p4_cost.py"
+  ],
+  "projection_at_the_inputs_of_the_budget_table": [
+   192.47697333333335,
+   196.18001333333333
+  ],
+  "room_under_the_ceiling_of_240_percent": [
+   22.33662131127052,
+   24.69024000308122
+  ],
+  "under_the_ceiling_of_240_cost_per_run_of_N1_from_which_cuts_1_to_5_are_applied": [
+   10.750055089872108,
+   13.105735092709653,
+   13.831181521281081,
+   15.934847766540248,
+   20.487661414123178
+  ],
+  "under_the_ceiling_of_240_cost_per_run_of_N2_N3_from_which_cuts_1_and_2_are_applied_with_N1_at_7.2": [
+   1.7742361570575247,
+   1.9835716399064405
+  ],
+  "projection_with_15_rungs_for_N1": [
+   197.46705333333333,
+   201.38705333333334
+  ],
+  "projection_with_24_rungs_for_N2_then_N3_at_6.9_and_7.2": [
+   202.60177333333334,
+   206.30481333333333,
+   202.11964,
+   205.82268
+  ],
+  "under_the_ceiling_of_200_percent_by_which_a_run_may_be_dearer": {
+   "cut_1_N1_alone": 4.298255247340332,
+   "cut_2_N1_alone": 27.15333014351269,
+   "cut_2_all_three_by_one_factor": 12.035211801970558
+  },
+  "guard_on_a_copy_of_the_lock_of_17_55": [
+   "LOGBOOK.md as it is: REFUSED",
+   "the copy of LOGBOOK.md with the checksum of this lock: REFUSED"
+  ],
+  "what_the_files_of_the_pipeline_name_as_the_ceiling": {
+   "README_stages.md": [
+    "200"
+   ],
+   "config_rehearsal.json": [
+    "240"
+   ],
+   "config_round4.json": [
+    "240"
+   ],
+   "r4_sentences.py": [
+    "240"
+   ],
+   "rehearse_made_up.py": [
+    "240"
+   ],
+   "test_r4_analysis.py": [
+    "200",
+    "240"
+   ],
+   "test_r4_stages.py": [
+    "200",
+    "240"
+   ]
+  },
+  "this_lock_first_12_digits": "dfea75e3eefc"
+ },
+ "failed": []
+}

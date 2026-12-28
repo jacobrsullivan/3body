@@ -1,0 +1,1849 @@
+[
+ {
+  "id": "bench-lagrange-e0-m1_0.01_0.001",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.01,
+   0.001
+  ],
+  "q0": [
+   [
+    -0.010385756676557865,
+    -0.0008566027732783765
+   ],
+   [
+    0.9896142433234422,
+    -0.0008566027732783765
+   ],
+   [
+    0.4896142433234421,
+    0.8651688010111602
+   ]
+  ],
+  "v0": [
+   [
+    0.0008613012031869432,
+    -0.010442722111779934
+   ],
+   [
+    0.0008613012031869432,
+    0.9950422355081737
+   ],
+   [
+    -0.8699142152188125,
+    0.49229975669819687
+   ]
+  ],
+  "period": 6.248910299018578,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.0,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.0054849576199536,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 0.29083640782255726,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": true,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": true,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0,
+      0.28096395291029297
+     ],
+     [
+      -0.0,
+      -0.28096395291029297
+     ],
+     [
+      0.0,
+      0.9597183217825024
+     ],
+     [
+      -0.0,
+      -0.9597183217825024
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "relative_equilibrium": true,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "closed_form"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0-m1_0.02_0.01",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.02,
+   0.01
+  ],
+  "q0": [
+   [
+    -0.024271844660194174,
+    -0.008408013628975131
+   ],
+   [
+    0.9757281553398058,
+    -0.008408013628975131
+   ],
+   [
+    0.47572815533980584,
+    0.8576173901554635
+   ]
+  ],
+  "v0": [
+   [
+    0.008533201859828613,
+    -0.02463323195410733
+   ],
+   [
+    0.008533201859828613,
+    0.9902559245551147
+   ],
+   [
+    -0.8703865897025186,
+    0.48281134630050365
+   ]
+  ],
+  "period": 6.191006443295755,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.0,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.014889156509222,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 0.7685927043076632,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": true,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": true,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0,
+      0.5093878080533992
+     ],
+     [
+      -0.0,
+      -0.5093878080533992
+     ],
+     [
+      0.0,
+      0.8605370770667312
+     ],
+     [
+      -0.0,
+      -0.8605370770667312
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "relative_equilibrium": true,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "closed_form"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0-m1_0.03_0.01",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.03,
+   0.01
+  ],
+  "q0": [
+   [
+    -0.03365384615384615,
+    -0.008327167344081142
+   ],
+   [
+    0.9663461538461539,
+    -0.008327167344081142
+   ],
+   [
+    0.46634615384615385,
+    0.8576982364403575
+   ]
+  ],
+  "v0": [
+   [
+    0.008492077756084468,
+    -0.03432032364918221
+   ],
+   [
+    0.008492077756084468,
+    0.9854835790693748
+   ],
+   [
+    -0.8746840088767003,
+    0.4755816277100963
+   ]
+  ],
+  "period": 6.16117009400542,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.0,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.019803902718557,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 1.0060096153846154,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": true,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": false,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.027387528055416124,
+      0.7076369667371725
+     ],
+     [
+      -0.027387528055416124,
+      -0.7076369667371725
+     ],
+     [
+      0.027387528055416124,
+      -0.7076369667371725
+     ],
+     [
+      -0.027387528055416124,
+      0.7076369667371725
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "relative_equilibrium": true,
+   "linearly_stable_expected": false,
+   "stability_class_expected": "CS",
+   "verdict_evidence": "closed_form"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0-m1_1_1",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    -0.5,
+    -0.28867513459481287
+   ],
+   [
+    0.5,
+    -0.28867513459481287
+   ],
+   [
+    0.0,
+    0.5773502691896257
+   ]
+  ],
+  "v0": [
+   [
+    0.49999999999999994,
+    -0.8660254037844386
+   ],
+   [
+    0.49999999999999994,
+    0.8660254037844386
+   ],
+   [
+    -0.9999999999999999,
+    0.0
+   ]
+  ],
+  "period": 3.6275987284684352,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.0,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.7320508075688772,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 9.0,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": true,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": false,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.7071067811865476,
+      1.0
+     ],
+     [
+      -0.7071067811865476,
+      -1.0
+     ],
+     [
+      0.7071067811865476,
+      -1.0
+     ],
+     [
+      -0.7071067811865476,
+      1.0
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "relative_equilibrium": true,
+   "linearly_stable_expected": false,
+   "stability_class_expected": "CS/HH edge",
+   "verdict_evidence": "closed_form"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0-m3_4_5",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "q0": [
+   [
+    -0.5416666666666666,
+    -0.3608439182435161
+   ],
+   [
+    0.45833333333333337,
+    -0.3608439182435161
+   ],
+   [
+    -0.04166666666666666,
+    0.5051814855409225
+   ]
+  ],
+  "v0": [
+   [
+    1.2499999999999998,
+    -1.8763883748662835
+   ],
+   [
+    1.2499999999999998,
+    1.5877132402714709
+   ],
+   [
+    -1.7499999999999996,
+    -0.1443375672974064
+   ]
+  ],
+  "period": 1.8137993642342176,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.0,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 3.4641016151377544,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 8.8125,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": true,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": false,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.7015314536354517,
+      0.996065449877602
+     ],
+     [
+      -0.7015314536354517,
+      -0.996065449877602
+     ],
+     [
+      0.7015314536354517,
+      -0.996065449877602
+     ],
+     [
+      -0.7015314536354517,
+      0.996065449877602
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "relative_equilibrium": true,
+   "linearly_stable_expected": false,
+   "stability_class_expected": "CS",
+   "verdict_evidence": "closed_form"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0.3-m1_0.01_0.001",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.01,
+   0.001
+  ],
+  "q0": [
+   [
+    -0.0072700296735905045,
+    -0.0005996219412948636
+   ],
+   [
+    0.6927299703264095,
+    -0.0005996219412948636
+   ],
+   [
+    0.34272997032640945,
+    0.6056181607078122
+   ]
+  ],
+  "v0": [
+   [
+    0.0011737556884965814,
+    -0.014231031417043473
+   ],
+   [
+    0.0011737556884965814,
+    1.356013993595428
+   ],
+   [
+    -1.1854932453815472,
+    0.6708914810891922
+   ]
+  ],
+  "period": 6.248910299018578,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.3,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.0054849576199536,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 0.29083640782255726,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": false,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": true,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0,
+      0.28096395291029297
+     ],
+     [
+      -0.0,
+      -0.28096395291029297
+     ],
+     [
+      0.0,
+      0.9597183217825024
+     ],
+     [
+      -0.0,
+      -0.9597183217825024
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "stability_class_details": {
+    "stability_indices_rho": [
+     "-1.3677736974112347",
+     "1.939081028495722"
+    ],
+    "discriminant": 10.935288178253174,
+    "margin": 0.06091897150427794,
+    "near_boundary": false
+   },
+   "verdict_evidence": "computed_here: class of the 4-D essential monodromy matrix (system printed in Hu, Long & Sun 2014 eq. 2.19) integrated numerically; consistent with the published qualitative theorem, but the numerical location of the boundaries is not a closed-form literature value"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0.1-m1_0.02_0.008",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.02,
+   0.008
+  ],
+  "q0": [
+   [
+    -0.021011673151750974,
+    -0.006065547575143928
+   ],
+   [
+    0.878988326848249,
+    -0.006065547575143928
+   ],
+   [
+    0.42898832684824906,
+    0.7733573158308509
+   ]
+  ],
+  "v0": [
+   [
+    0.00755438560662908,
+    -0.026169159381297203
+   ],
+   [
+    0.00755438560662908,
+    1.094743167450933
+   ],
+   [
+    -0.9631841648452076,
+    0.5342870040348179
+   ]
+  ],
+  "period": 6.197025896777279,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.1,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.0139033484509261,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 0.7194658511105392,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": false,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": true,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0,
+      0.48494600473192234
+     ],
+     [
+      -0.0,
+      -0.48494600473192234
+     ],
+     [
+      0.0,
+      0.8745440940824805
+     ],
+     [
+      -0.0,
+      -0.8745440940824805
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "stability_class_details": {
+    "stability_indices_rho": [
+     "-2.190316680434235",
+     "1.419908711144862"
+    ],
+    "discriminant": 13.033727378002443,
+    "margin": 0.19031668043423489,
+    "near_boundary": false
+   },
+   "verdict_evidence": "computed_here: class of the 4-D essential monodromy matrix (system printed in Hu, Long & Sun 2014 eq. 2.19) integrated numerically; consistent with the published qualitative theorem, but the numerical location of the boundaries is not a closed-form literature value"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0.2-m1_0.03_0.012",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.03,
+   0.012
+  ],
+  "q0": [
+   [
+    -0.02763915547024952,
+    -0.007978736925461239
+   ],
+   [
+    0.7723608445297505,
+    -0.007978736925461239
+   ],
+   [
+    0.3723608445297505,
+    0.6848415861020897
+   ]
+  ],
+  "v0": [
+   [
+    0.012468770970715337,
+    -0.04319308965843775
+   ],
+   [
+    0.012468770970715337,
+    1.2070068943441217
+   ],
+   [
+    -1.0702361749863998,
+    0.5819069023428419
+   ]
+  ],
+  "period": 6.155254422843946,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.2,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.0207840124139875,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 1.0533780821615006,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": false,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": false,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0811512296170663,
+      0.7117482153601523
+     ],
+     [
+      -0.0811512296170663,
+      -0.7117482153601523
+     ],
+     [
+      0.0811512296170663,
+      -0.7117482153601523
+     ],
+     [
+      -0.0811512296170663,
+      0.7117482153601523
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "stability_class_details": {
+    "stability_indices_rho": [
+     "-1.8787600435635698",
+     "-0.20836707545704014"
+    ],
+    "discriminant": 2.790212667899742,
+    "margin": 0.12123995643643015,
+    "near_boundary": false
+   },
+   "verdict_evidence": "computed_here: class of the 4-D essential monodromy matrix (system printed in Hu, Long & Sun 2014 eq. 2.19) integrated numerically; consistent with the published qualitative theorem, but the numerical location of the boundaries is not a closed-form literature value"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0.5-m1_1_1",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    -0.25,
+    -0.14433756729740643
+   ],
+   [
+    0.25,
+    -0.14433756729740643
+   ],
+   [
+    0.0,
+    0.28867513459481287
+   ]
+  ],
+  "v0": [
+   [
+    0.8660254037844386,
+    -1.5
+   ],
+   [
+    0.8660254037844386,
+    1.5
+   ],
+   [
+    -1.7320508075688772,
+    0.0
+   ]
+  ],
+  "period": 3.6275987284684352,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.5,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.7320508075688772,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 9.0,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": false,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": false,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.7071067811865476,
+      1.0
+     ],
+     [
+      -0.7071067811865476,
+      -1.0
+     ],
+     [
+      0.7071067811865476,
+      -1.0
+     ],
+     [
+      -0.7071067811865476,
+      1.0
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "HH",
+   "stability_class_details": {
+    "stability_indices_rho": [
+     "137.8496376858491",
+     "137.8496376858491"
+    ],
+    "discriminant": 0.0,
+    "margin": 0.0,
+    "near_boundary": true
+   },
+   "verdict_evidence": "computed_here: class of the 4-D essential monodromy matrix (system printed in Hu, Long & Sun 2014 eq. 2.19) integrated numerically; consistent with the published qualitative theorem, but the numerical location of the boundaries is not a closed-form literature value"
+  }
+ },
+ {
+  "id": "bench-lagrange-e0.8-m1_0.01_0.001",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.01,
+   0.001
+  ],
+  "q0": [
+   [
+    -0.002077151335311572,
+    -0.00017132055465567524
+   ],
+   [
+    0.19792284866468837,
+    -0.00017132055465567524
+   ],
+   [
+    0.09792284866468841,
+    0.173033760202232
+   ]
+  ],
+  "v0": [
+   [
+    0.002583903609560829,
+    -0.0313281663353398
+   ],
+   [
+    0.002583903609560829,
+    2.985126706524521
+   ],
+   [
+    -2.6097426456564374,
+    1.4768992700945907
+   ]
+  ],
+  "period": 6.248910299018578,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "lagrange",
+   "construction": "equilateral triangle of side a(1-e) at pericentre, rigid rotation rate omega_p = sqrt(M a (1-e^2)) / (a (1-e))^2; see generators.lagrange",
+   "eccentricity": 0.8,
+   "semi_major_axis_of_side": 1.0,
+   "mean_motion": 1.0054849576199536,
+   "period_exact": "2*pi*sqrt(a**3/(m1+m2+m3))",
+   "periodic_in_inertial_frame": true,
+   "beta": 0.29083640782255726,
+   "beta_definition": "27*(m1*m2+m2*m3+m3*m1)/(m1+m2+m3)**2",
+   "stability_circular_routh": {
+    "applies_to_this_record": false,
+    "criterion": "linearly stable iff beta < 1 (Gascheau 1843; Routh 1875)",
+    "beta_lt_1": true,
+    "nontrivial_exponents_over_omega": [
+     [
+      0.0,
+      0.28096395291029297
+     ],
+     [
+      -0.0,
+      -0.28096395291029297
+     ],
+     [
+      0.0,
+      0.9597183217825024
+     ],
+     [
+      -0.0,
+      -0.9597183217825024
+     ]
+    ],
+    "exponent_equation": "s**4 + s**2 + beta/4 = 0 (units of omega)",
+    "evidence": "closed_form"
+   },
+   "stability_elliptic_literature": "Linear stability depends only on (beta, e). Closed form exists only at e = 0 (Gascheau 1843 / Routh 1875: linearly stable iff beta < 1; the -1 resonance sits at beta = 3/4). For e > 0 the published results are: (a) perturbative, e small: two period-doubling curves leave (3/4, 0) with slopes d beta/d e = -sqrt(33)/4 and +sqrt(33)/4, bounding an elliptic-hyperbolic (unstable) tongue, and a Krein-collision curve leaves (1, 0), even in e (Roberts 2002; Meyer & Schmidt 2005; Martinez, Sama & Simo 2006; Hu, Long & Sun 2014 Prop. 7.4, Thm 1.6); (b) global and rigorous but qualitative: three curves Gamma_s <= Gamma_m <= Gamma_k, each a graph beta(e) over e in [0, 1), all tending to (0, 1) as e -> 1; linearly stable (EE) for 0 < beta < beta_s(e) and for beta_m(e) < beta < beta_k(e); elliptic-hyperbolic for beta_s < beta < beta_m; hyperbolic (no multiplier on the unit circle) for beta > beta_k (Hu, Long & Sun 2014, Thm 1.2); (c) the actual location of the curves for general e is known ONLY as a numerically computed chart (Martinez, Sama & Simo 2006, Fig. 5), with one published landmark: the point where four domains meet, approximately (beta, e) = (1.2091, 0.3145); (d) a November 2026 preprint (Wang & Zhou, arXiv:2611.21172, not yet refereed) gives a closed form for the locus where the two multiplier pairs collide, beta = 5 + e^2 -+ 2 sqrt(2 (1 - e^2)(2 + e^2)); validate.py confirms numerically that its lower branch is the Krein-collision curve beta_k(e) up to the four-domain point (e < 0.3145) and the CS/HH boundary beyond it. No closed form is published for the period-doubling curves beta_s(e) and beta_m(e) (only their common starting point 3/4, their slopes there, and a lower bound for beta_m in the same preprint).",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "stability_class_details": {
+    "stability_indices_rho": [
+     "-52.88913046247305",
+     "1.9295101842801152"
+    ],
+    "discriminant": 3005.0833623578574,
+    "margin": 0.07048981571988477,
+    "near_boundary": false
+   },
+   "verdict_evidence": "computed_here: class of the 4-D essential monodromy matrix (system printed in Hu, Long & Sun 2014 eq. 2.19) integrated numerically; consistent with the published qualitative theorem, but the numerical location of the boundaries is not a closed-form literature value"
+  }
+ },
+ {
+  "id": "bench-euler-e0-mid1-m1_1_1",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -1.118033988749895
+   ],
+   [
+    -0.0,
+    0.0
+   ],
+   [
+    -0.0,
+    1.118033988749895
+   ]
+  ],
+  "period": 5.619851784832581,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "euler",
+   "order_left_mid_right": [
+    0,
+    1,
+    2
+   ],
+   "construction": "collinear central configuration from Euler's quintic; rigid rotation at pericentre; see generators.euler",
+   "quintic": "(mL+mM)*rho**5 + (3*mL+2*mM)*rho**4 + (3*mL+mM)*rho**3 - (mM+3*mR)*rho**2 - (2*mM+3*mR)*rho - (mM+mR) = 0, rho = r_mid_right/r_left_mid",
+   "quintic_coefficients": [
+    2.0,
+    5.0,
+    4.0,
+    -4.0,
+    -5.0,
+    -2.0
+   ],
+   "rho": 1.0,
+   "kepler_parameter_lambda": 1.25,
+   "lambda_consistency_defect": 0.0,
+   "eccentricity": 0.0,
+   "semi_major_axis_of_d": 1.0,
+   "period_exact": "2*pi*sqrt(a**3/lam), lam = (mL+mM) + mR*((1+rho)**-2 - rho**-2)",
+   "periodic_in_inertial_frame": true,
+   "relative_equilibrium": true,
+   "beta_euler": 1.4,
+   "beta_euler_definition": "Zhou & Long 2017 eq. (1.4); see generators.euler_beta",
+   "nontrivial_exponents_over_omega_circular": [
+    [
+     1.7483052855314314,
+     0.0
+    ],
+    [
+     -1.7483052855314314,
+     -0.0
+    ],
+    [
+     0.0,
+     1.6298991905688953
+    ],
+    [
+     -0.0,
+     -1.6298991905688953
+    ]
+   ],
+   "exponent_equation_circular": "s**4 + (1-beta)*s**2 - beta*(2*beta+3) = 0 (units of omega)",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "verdict_evidence": "closed_form for e = 0 (classical; one real exponent pair for every beta > 0); theorem for 0 <= e < 1: Zhou & Long 2017, Thm 1.5 - the essential monodromy matrix always contains a real hyperbolic pair D(2) when beta > 0"
+  }
+ },
+ {
+  "id": "bench-euler-e0-mid1-m3_4_5",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "q0": [
+   [
+    -1.2204681715450998,
+    0.0
+   ],
+   [
+    -0.22046817154509982,
+    0.0
+   ],
+   [
+    0.9086554401631397,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -2.495601445347407
+   ],
+   [
+    -0.0,
+    -0.45081117262116155
+   ],
+   [
+    -0.0,
+    1.8580098053053733
+   ]
+  ],
+  "period": 3.072777385038339,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "euler",
+   "order_left_mid_right": [
+    0,
+    1,
+    2
+   ],
+   "construction": "collinear central configuration from Euler's quintic; rigid rotation at pericentre; see generators.euler",
+   "quintic": "(mL+mM)*rho**5 + (3*mL+2*mM)*rho**4 + (3*mL+mM)*rho**3 - (mM+3*mR)*rho**2 - (2*mM+3*mR)*rho - (mM+mR) = 0, rho = r_mid_right/r_left_mid",
+   "quintic_coefficients": [
+    7.0,
+    17.0,
+    13.0,
+    -19.0,
+    -23.0,
+    -9.0
+   ],
+   "rho": 1.1291236117082395,
+   "kepler_parameter_lambda": 4.181167259435876,
+   "lambda_consistency_defect": 1.7763568394002505e-15,
+   "eccentricity": 0.0,
+   "semi_major_axis_of_d": 1.0,
+   "period_exact": "2*pi*sqrt(a**3/lam), lam = (mL+mM) + mR*((1+rho)**-2 - rho**-2)",
+   "periodic_in_inertial_frame": true,
+   "relative_equilibrium": true,
+   "beta_euler": 1.3676859977083753,
+   "beta_euler_definition": "Zhou & Long 2017 eq. (1.4); see generators.euler_beta",
+   "nontrivial_exponents_over_omega_circular": [
+    [
+     1.7293403526758138,
+     0.0
+    ],
+    [
+     -1.7293403526758138,
+     -0.0
+    ],
+    [
+     0.0,
+     1.6195468680110905
+    ],
+    [
+     -0.0,
+     -1.6195468680110905
+    ]
+   ],
+   "exponent_equation_circular": "s**4 + (1-beta)*s**2 - beta*(2*beta+3) = 0 (units of omega)",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "verdict_evidence": "closed_form for e = 0 (classical; one real exponent pair for every beta > 0); theorem for 0 <= e < 1: Zhou & Long 2017, Thm 1.5 - the essential monodromy matrix always contains a real hyperbolic pair D(2) when beta > 0"
+  }
+ },
+ {
+  "id": "bench-euler-e0-mid0-m3_4_5",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "q0": [
+   [
+    -0.11012931556206261,
+    0.0
+   ],
+   [
+    -1.1101293155620626,
+    0.0
+   ],
+   [
+    0.9541810417868877,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.2135293099066388
+   ],
+   [
+    -0.0,
+    -2.1524254958754483
+   ],
+   [
+    -0.0,
+    1.850057982644342
+   ]
+  ],
+  "period": 3.2405991371013307,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "euler",
+   "order_left_mid_right": [
+    1,
+    0,
+    2
+   ],
+   "construction": "collinear central configuration from Euler's quintic; rigid rotation at pericentre; see generators.euler",
+   "quintic": "(mL+mM)*rho**5 + (3*mL+2*mM)*rho**4 + (3*mL+mM)*rho**3 - (mM+3*mR)*rho**2 - (2*mM+3*mR)*rho - (mM+mR) = 0, rho = r_mid_right/r_left_mid",
+   "quintic_coefficients": [
+    7.0,
+    18.0,
+    15.0,
+    -18.0,
+    -21.0,
+    -8.0
+   ],
+   "rho": 1.0643103573489505,
+   "kepler_parameter_lambda": 3.759318419964397,
+   "lambda_consistency_defect": 4.440892098500626e-16,
+   "eccentricity": 0.0,
+   "semi_major_axis_of_d": 1.0,
+   "period_exact": "2*pi*sqrt(a**3/lam), lam = (mL+mM) + mR*((1+rho)**-2 - rho**-2)",
+   "periodic_in_inertial_frame": true,
+   "relative_equilibrium": true,
+   "beta_euler": 1.8993169201456686,
+   "beta_euler_definition": "Zhou & Long 2017 eq. (1.4); see generators.euler_beta",
+   "nontrivial_exponents_over_omega_circular": [
+    [
+     2.017700613528828,
+     0.0
+    ],
+    [
+     -2.017700613528828,
+     -0.0
+    ],
+    [
+     0.0,
+     1.7809544760293399
+    ],
+    [
+     -0.0,
+     -1.7809544760293399
+    ]
+   ],
+   "exponent_equation_circular": "s**4 + (1-beta)*s**2 - beta*(2*beta+3) = 0 (units of omega)",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "verdict_evidence": "closed_form for e = 0 (classical; one real exponent pair for every beta > 0); theorem for 0 <= e < 1: Zhou & Long 2017, Thm 1.5 - the essential monodromy matrix always contains a real hyperbolic pair D(2) when beta > 0"
+  }
+ },
+ {
+  "id": "bench-euler-e0-mid1-m1_0.001_0.01",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.001,
+   0.01
+  ],
+  "q0": [
+   [
+    -0.012559793717019676,
+    0.0
+   ],
+   [
+    0.9874402062829803,
+    0.0
+   ],
+   [
+    1.1572353510736695,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.010214838549399608
+   ],
+   [
+    -0.0,
+    0.803081842872809
+   ],
+   [
+    -0.0,
+    0.9411756706526799
+   ]
+  ],
+  "period": 7.725575980701416,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "euler",
+   "order_left_mid_right": [
+    0,
+    1,
+    2
+   ],
+   "construction": "collinear central configuration from Euler's quintic; rigid rotation at pericentre; see generators.euler",
+   "quintic": "(mL+mM)*rho**5 + (3*mL+2*mM)*rho**4 + (3*mL+mM)*rho**3 - (mM+3*mR)*rho**2 - (2*mM+3*mR)*rho - (mM+mR) = 0, rho = r_mid_right/r_left_mid",
+   "quintic_coefficients": [
+    1.001,
+    3.002,
+    3.001,
+    -0.031,
+    -0.032,
+    -0.011
+   ],
+   "rho": 0.16979514479068905,
+   "kepler_parameter_lambda": 0.6614514920123775,
+   "lambda_consistency_defect": 2.220446049250313e-16,
+   "eccentricity": 0.0,
+   "semi_major_axis_of_d": 1.0,
+   "period_exact": "2*pi*sqrt(a**3/lam), lam = (mL+mM) + mR*((1+rho)**-2 - rho**-2)",
+   "periodic_in_inertial_frame": true,
+   "relative_equilibrium": true,
+   "beta_euler": 3.864401425123725,
+   "beta_euler_definition": "Zhou & Long 2017 eq. (1.4); see generators.euler_beta",
+   "nontrivial_exponents_over_omega_circular": [
+    [
+     2.833466608174887,
+     0.0
+    ],
+    [
+     -2.833466608174887,
+     -0.0
+    ],
+    [
+     0.0,
+     2.272472572885836
+    ],
+    [
+     -0.0,
+     -2.272472572885836
+    ]
+   ],
+   "exponent_equation_circular": "s**4 + (1-beta)*s**2 - beta*(2*beta+3) = 0 (units of omega)",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH",
+   "verdict_evidence": "closed_form for e = 0 (classical; one real exponent pair for every beta > 0); theorem for 0 <= e < 1: Zhou & Long 2017, Thm 1.5 - the essential monodromy matrix always contains a real hyperbolic pair D(2) when beta > 0"
+  }
+ },
+ {
+  "id": "bench-euler-e0.3-mid2-m1_2_3",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "q0": [
+   [
+    -0.8449525514565814,
+    0.0
+   ],
+   [
+    0.6399051029131628,
+    0.0
+   ],
+   [
+    -0.14495255145658145,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -2.7787655252947743
+   ],
+   [
+    -0.0,
+    2.1044332446479075
+   ],
+   [
+    -0.0,
+    -0.4767003213336803
+   ]
+  ],
+  "period": 3.719502920354341,
+  "relative_rotation": 0.0,
+  "ic_strings": {},
+  "given": {
+   "family": "euler",
+   "order_left_mid_right": [
+    0,
+    2,
+    1
+   ],
+   "construction": "collinear central configuration from Euler's quintic; rigid rotation at pericentre; see generators.euler",
+   "quintic": "(mL+mM)*rho**5 + (3*mL+2*mM)*rho**4 + (3*mL+mM)*rho**3 - (mM+3*mR)*rho**2 - (2*mM+3*mR)*rho - (mM+mR) = 0, rho = r_mid_right/r_left_mid",
+   "quintic_coefficients": [
+    4.0,
+    9.0,
+    6.0,
+    -9.0,
+    -12.0,
+    -5.0
+   ],
+   "rho": 1.1212252205282065,
+   "kepler_parameter_lambda": 2.8535791863860793,
+   "lambda_consistency_defect": 4.440892098500626e-16,
+   "eccentricity": 0.3,
+   "semi_major_axis_of_d": 1.0,
+   "period_exact": "2*pi*sqrt(a**3/lam), lam = (mL+mM) + mR*((1+rho)**-2 - rho**-2)",
+   "periodic_in_inertial_frame": true,
+   "relative_equilibrium": false,
+   "beta_euler": 0.7549818832400085,
+   "beta_euler_definition": "Zhou & Long 2017 eq. (1.4); see generators.euler_beta",
+   "nontrivial_exponents_over_omega_circular": [
+    [
+     1.3140781802157366,
+     0.0
+    ],
+    [
+     -1.3140781802157366,
+     -0.0
+    ],
+    [
+     0.0,
+     1.4042149338612995
+    ],
+    [
+     -0.0,
+     -1.4042149338612995
+    ]
+   ],
+   "exponent_equation_circular": "s**4 + (1-beta)*s**2 - beta*(2*beta+3) = 0 (units of omega)",
+   "linearly_stable_expected": false,
+   "stability_class_expected": "EH or HH",
+   "verdict_evidence": "closed_form for e = 0 (classical; one real exponent pair for every beta > 0); theorem for 0 <= e < 1: Zhou & Long 2017, Thm 1.5 - the essential monodromy matrix always contains a real hyperbolic pair D(2) when beta > 0"
+  }
+ },
+ {
+  "id": "bench-figure8-simo",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    0.97000436,
+    -0.24308753
+   ],
+   [
+    -0.97000436,
+    0.24308753
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    0.466203685,
+    0.43236573
+   ],
+   [
+    0.466203685,
+    0.43236573
+   ],
+   [
+    -0.93240737,
+    -0.86473146
+   ]
+  ],
+  "period": 6.32591398,
+  "relative_rotation": 0.0,
+  "ic_strings": {
+   "convention": "q1 = (x1, y1), q2 = -q1, q3 = (0, 0); v3 = (v3x, v3y), v1 = v2 = -v3/2; m1 = m2 = m3 = 1",
+   "x1": "0.97000436",
+   "y1": "-0.24308753",
+   "v3x": "-0.93240737",
+   "v3y": "-0.86473146",
+   "T": "6.32591398"
+  },
+  "given": {
+   "family": "figure_eight",
+   "construction": "literature starting values (Simo, as printed in Chenciner & Montgomery 2000, Annals of Math. 152, 881-901), symmetric form; see ic_strings",
+   "refined": false,
+   "choreography": true,
+   "angular_momentum": 0.0,
+   "periodic_in_inertial_frame": true,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "kam_stable_expected": true,
+   "rotation_numbers_simo2002": {
+    "nu1": "0.008422724708131",
+    "nu2": "0.298092529004750",
+    "meaning": "multipliers of the Poincare map on zero angular momentum: exp(+-2 pi i nu_j)",
+    "evidence": "literature_numeric [FT preprint]"
+   },
+   "multipliers_kapela_simo": {
+    "lambda_1_3": "0.99859998209203843 -+ i 0.05289684079206076",
+    "lambda_2_4": "-0.297596667518713 +- i 0.9546916902758484",
+    "torsion_determinant": "-15.3732",
+    "evidence": "theorem, computer-assisted [FT arXiv:1105.3235]"
+   },
+   "one_mass_varied": {
+    "statement": "with m1 = m2, the figure-eight stays linearly stable only while m3 lies in a window of width about 3.6e-5 (total mass 1) around 1/3; at the lower end the slow multiplier pair reaches +1 and the family continues unstable, at the upper end the family folds",
+    "simo2002_total_mass_1": {
+     "coordinate": "m3 = 1/3 + 2 dnu / sqrt(3) on the line m1 = m2",
+     "dnu_minus": "-2.32e-5",
+     "dnu_plus": "0.77e-5",
+     "mass_range_in_stable_triangle": [
+      "0.33330654",
+      "0.33334673"
+     ],
+     "evidence": "literature_numeric [FT preprint]"
+    },
+    "simo2002_converted_to_m1_eq_m2_eq_1": {
+     "m3_min": 0.99987943,
+     "m3_max": 1.00004001,
+     "evidence": "conversion done here from Simo's rounded numbers"
+    },
+    "computed_here_m1_eq_m2_eq_1": {
+     "m3_min": 0.99987911,
+     "m3_max": 1.000040301,
+     "dnu_minus": -2.3266e-05,
+     "dnu_plus": 7.756e-06,
+     "evidence": "computed_here (validate.py section F); agrees with Simo's values to the digits he quotes (differences 7e-8 and 6e-8 in dnu)"
+    },
+    "galan2002": "abstract only [ABS]: 'the solution is stable only in a narrow mass interval'; the interval itself was not obtained from that paper"
+   },
+   "verdict_evidence": "theorem (linear stability: Kapela & Simo 2007 and Roberts 2007, both computer-assisted/rigorous-numeric; KAM stability at fixed energy and zero angular momentum: Kapela & Simo, arXiv:1105.3235)"
+  }
+ },
+ {
+  "id": "bench-figure8-refined",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    0.9700043566471243,
+    -0.24308753046758408
+   ],
+   [
+    -0.9700043566471243,
+    0.24308753046758408
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    0.46620368534966483,
+    0.43236573100456793
+   ],
+   [
+    0.46620368534966483,
+    0.43236573100456793
+   ],
+   [
+    -0.9324073706993297,
+    -0.8647314620091359
+   ]
+  ],
+  "period": 6.32591398,
+  "relative_rotation": 0.0,
+  "ic_strings": {
+   "convention": "q1 = (x1, y1), q2 = -q1, q3 = (0, 0); v3 = (v3x, v3y), v1 = v2 = -v3/2; m1 = m2 = m3 = 1; Newton-refined with the period held fixed at T (double precision, heyoka tol 1e-18)",
+   "x1": "0.9700043566471243",
+   "y1": "-0.24308753046758408",
+   "v3x": "-0.9324073706993297",
+   "v3y": "-0.8647314620091359",
+   "T": "6.32591398"
+  },
+  "given": {
+   "family": "figure_eight",
+   "construction": "literature starting values (Simo, as printed in Chenciner & Montgomery 2000, Annals of Math. 152, 881-901), symmetric form; see ic_strings",
+   "refined": true,
+   "choreography": true,
+   "angular_momentum": 0.0,
+   "periodic_in_inertial_frame": true,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "kam_stable_expected": true,
+   "rotation_numbers_simo2002": {
+    "nu1": "0.008422724708131",
+    "nu2": "0.298092529004750",
+    "meaning": "multipliers of the Poincare map on zero angular momentum: exp(+-2 pi i nu_j)",
+    "evidence": "literature_numeric [FT preprint]"
+   },
+   "multipliers_kapela_simo": {
+    "lambda_1_3": "0.99859998209203843 -+ i 0.05289684079206076",
+    "lambda_2_4": "-0.297596667518713 +- i 0.9546916902758484",
+    "torsion_determinant": "-15.3732",
+    "evidence": "theorem, computer-assisted [FT arXiv:1105.3235]"
+   },
+   "one_mass_varied": {
+    "statement": "with m1 = m2, the figure-eight stays linearly stable only while m3 lies in a window of width about 3.6e-5 (total mass 1) around 1/3; at the lower end the slow multiplier pair reaches +1 and the family continues unstable, at the upper end the family folds",
+    "simo2002_total_mass_1": {
+     "coordinate": "m3 = 1/3 + 2 dnu / sqrt(3) on the line m1 = m2",
+     "dnu_minus": "-2.32e-5",
+     "dnu_plus": "0.77e-5",
+     "mass_range_in_stable_triangle": [
+      "0.33330654",
+      "0.33334673"
+     ],
+     "evidence": "literature_numeric [FT preprint]"
+    },
+    "simo2002_converted_to_m1_eq_m2_eq_1": {
+     "m3_min": 0.99987943,
+     "m3_max": 1.00004001,
+     "evidence": "conversion done here from Simo's rounded numbers"
+    },
+    "computed_here_m1_eq_m2_eq_1": {
+     "m3_min": 0.99987911,
+     "m3_max": 1.000040301,
+     "dnu_minus": -2.3266e-05,
+     "dnu_plus": 7.756e-06,
+     "evidence": "computed_here (validate.py section F); agrees with Simo's values to the digits he quotes (differences 7e-8 and 6e-8 in dnu)"
+    },
+    "galan2002": "abstract only [ABS]: 'the solution is stable only in a narrow mass interval'; the interval itself was not obtained from that paper"
+   },
+   "verdict_evidence": "theorem (linear stability: Kapela & Simo 2007 and Roberts 2007, both computer-assisted/rigorous-numeric; KAM stability at fixed energy and zero angular momentum: Kapela & Simo, arXiv:1105.3235)"
+  }
+ },
+ {
+  "id": "bench-hier-pro-ratio5-m1_1_0.01",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   0.01
+  ],
+  "q0": [
+   [
+    -0.5248756218905473,
+    -0.0
+   ],
+   [
+    0.47512437810945274,
+    0.0
+   ],
+   [
+    4.975124378109453,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.710306500040933
+   ],
+   [
+    0.0,
+    0.7039787816190661
+   ],
+   [
+    0.0,
+    0.6327718421866962
+   ]
+  ],
+  "period": 4.882852721570526,
+  "relative_rotation": 0.6215724524115704,
+  "ic_strings": {
+   "convention": "Jacobi syzygy start: r = q2-q1 = (a_in, 0), r' = (0, u), R = q3-com12 = (a_out, 0), R' = (0, w); relative period T; z(T) = R(theta) z(0)",
+   "m1": "1.0",
+   "m2": "1.0",
+   "m3": "0.01",
+   "a_in": "1.0",
+   "a_out": "5.0",
+   "u": "1.4142852816599991",
+   "w": "0.6359357013976297",
+   "T": "4.882852721570526",
+   "theta": "0.6215724524115704"
+  },
+  "given": {
+   "family": "hierarchical_circular",
+   "construction": "syzygy start with perpendicular velocities in Jacobi vectors; see generators.hierarchical",
+   "inner_pair": [
+    0,
+    1
+   ],
+   "a_in": 1.0,
+   "a_out": 5.0,
+   "retrograde": false,
+   "refined": true,
+   "two_body_estimates": {
+    "u": 1.4142135623730951,
+    "w": 0.6340346993658943,
+    "period": 4.880497891939339,
+    "relative_rotation": 0.618881002734328
+   },
+   "newton_residual_history": [
+    0.005803836297259001,
+    1.1473200063457563e-05,
+    4.541419312474838e-11,
+    1.199040866595169e-14,
+    3.774758283725532e-15,
+    6.217248937900877e-15
+   ],
+   "periodic_in_inertial_frame": false,
+   "period_meaning": "relative period (synodic period of the inner pair with respect to the outer body)",
+   "semi_major_axis_ratio": 5.0,
+   "mardling_aarseth_critical_ratio_recalled": 2.805591622327461,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "expected stable: separation ratio 5 is well above the empirical stability threshold for coplanar prograde hierarchical triples (about 2.81 by the Mardling & Aarseth 2001 criterion, formula recalled from memory [MEM]); retrograde systems are stable to smaller ratios. No closed-form theorem is quoted; validate.py computes the Floquet multipliers of this orbit (computed_here)."
+  }
+ },
+ {
+  "id": "bench-hier-retro-ratio5-m1_1_0.01",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   0.01
+  ],
+  "q0": [
+   [
+    -0.5248756218905473,
+    -0.0
+   ],
+   [
+    0.47512437810945274,
+    0.0
+   ],
+   [
+    4.975124378109453,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.7039620297937539
+   ],
+   [
+    0.0,
+    0.7102984835442163
+   ],
+   [
+    0.0,
+    -0.6336453750462346
+   ]
+  ],
+  "period": 4.076214727312851,
+  "relative_rotation": -0.5188729065784763,
+  "ic_strings": {
+   "convention": "Jacobi syzygy start: r = q2-q1 = (a_in, 0), r' = (0, u), R = q3-com12 = (a_out, 0), R' = (0, w); relative period T; z(T) = R(theta) z(0)",
+   "m1": "1.0",
+   "m2": "1.0",
+   "m3": "0.01",
+   "a_in": "1.0",
+   "a_out": "5.0",
+   "u": "1.4142605133379702",
+   "w": "-0.6368136019214657",
+   "T": "4.076214727312851",
+   "theta": "-0.5188729065784763"
+  },
+  "given": {
+   "family": "hierarchical_circular",
+   "construction": "syzygy start with perpendicular velocities in Jacobi vectors; see generators.hierarchical",
+   "inner_pair": [
+    0,
+    1
+   ],
+   "a_in": 1.0,
+   "a_out": 5.0,
+   "retrograde": true,
+   "refined": true,
+   "two_body_estimates": {
+    "u": 1.4142135623730951,
+    "w": -0.6340346993658943,
+    "period": 4.077288587673479,
+    "relative_rotation": -0.5170284887827092
+   },
+   "newton_residual_history": [
+    0.007117069791614711,
+    1.3816328404246388e-05,
+    5.223921015853018e-11,
+    1.7763568394002505e-15
+   ],
+   "periodic_in_inertial_frame": false,
+   "period_meaning": "relative period (synodic period of the inner pair with respect to the outer body)",
+   "semi_major_axis_ratio": 5.0,
+   "mardling_aarseth_critical_ratio_recalled": 2.805591622327461,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "expected stable: separation ratio 5 is well above the empirical stability threshold for coplanar prograde hierarchical triples (about 2.81 by the Mardling & Aarseth 2001 criterion, formula recalled from memory [MEM]); retrograde systems are stable to smaller ratios. No closed-form theorem is quoted; validate.py computes the Floquet multipliers of this orbit (computed_here)."
+  }
+ },
+ {
+  "id": "bench-hier-pro-ratio8-m1_0.5_0.1",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   0.5,
+   0.1
+  ],
+  "q0": [
+   [
+    -0.8333333333333333,
+    -0.0
+   ],
+   [
+    0.1666666666666666,
+    0.0
+   ],
+   [
+    7.5,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.43627025356777815
+   ],
+   [
+    0.0,
+    0.7885897447888314
+   ],
+   [
+    0.0,
+    0.4197538117336247
+   ]
+  ],
+  "period": 5.37638531732373,
+  "relative_rotation": 0.30094404989830936,
+  "ic_strings": {
+   "convention": "Jacobi syzygy start: r = q2-q1 = (a_in, 0), r' = (0, u), R = q3-com12 = (a_out, 0), R' = (0, w); relative period T; z(T) = R(theta) z(0)",
+   "m1": "1.0",
+   "m2": "0.5",
+   "m3": "0.1",
+   "a_in": "1.0",
+   "a_out": "8.0",
+   "u": "1.2248599983566095",
+   "w": "0.447737399182533",
+   "T": "5.37638531732373",
+   "theta": "0.30094404989830936"
+  },
+  "given": {
+   "family": "hierarchical_circular",
+   "construction": "syzygy start with perpendicular velocities in Jacobi vectors; see generators.hierarchical",
+   "inner_pair": [
+    0,
+    1
+   ],
+   "a_in": 1.0,
+   "a_out": 8.0,
+   "retrograde": false,
+   "refined": true,
+   "two_body_estimates": {
+    "u": 1.224744871391589,
+    "w": 0.4472135954999579,
+    "period": 5.375558892708624,
+    "relative_rotation": 0.30050287752874955
+   },
+   "newton_residual_history": [
+    0.005397588425186006,
+    2.1201465232323358e-06,
+    1.986721898106225e-11,
+    1.021405182655144e-14,
+    1.3100631690576847e-14
+   ],
+   "periodic_in_inertial_frame": false,
+   "period_meaning": "relative period (synodic period of the inner pair with respect to the outer body)",
+   "semi_major_axis_ratio": 8.0,
+   "mardling_aarseth_critical_ratio_recalled": 2.873224233871069,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "expected stable: separation ratio 8 is well above the empirical stability threshold for coplanar prograde hierarchical triples (about 2.87 by the Mardling & Aarseth 2001 criterion, formula recalled from memory [MEM]); retrograde systems are stable to smaller ratios. No closed-form theorem is quoted; validate.py computes the Floquet multipliers of this orbit (computed_here)."
+  }
+ },
+ {
+  "id": "bench-hier-pro-ratio10-m1_1_1",
+  "source": "benchmarks",
+  "dim": 2,
+  "masses": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "q0": [
+   [
+    -3.833333333333333,
+    -0.0
+   ],
+   [
+    -2.833333333333333,
+    0.0
+   ],
+   [
+    6.666666666666666,
+    0.0
+   ]
+  ],
+  "v0": [
+   [
+    -0.0,
+    -0.8902277749157337
+   ],
+   [
+    0.0,
+    0.5247656120564288
+   ],
+   [
+    0.0,
+    0.36546216285930483
+   ]
+  ],
+  "period": 4.626779033898795,
+  "relative_rotation": 0.2536573409157139,
+  "ic_strings": {
+   "convention": "Jacobi syzygy start: r = q2-q1 = (a_in, 0), r' = (0, u), R = q3-com12 = (a_out, 0), R' = (0, w); relative period T; z(T) = R(theta) z(0)",
+   "m1": "1.0",
+   "m2": "1.0",
+   "m3": "1.0",
+   "a_in": "1.0",
+   "a_out": "10.0",
+   "u": "1.4149933869721625",
+   "w": "0.5481932442889572",
+   "T": "4.626779033898795",
+   "theta": "0.2536573409157139"
+  },
+  "given": {
+   "family": "hierarchical_circular",
+   "construction": "syzygy start with perpendicular velocities in Jacobi vectors; see generators.hierarchical",
+   "inner_pair": [
+    0,
+    1
+   ],
+   "a_in": 1.0,
+   "a_out": 10.0,
+   "retrograde": false,
+   "refined": true,
+   "two_body_estimates": {
+    "u": 1.4142135623730951,
+    "w": 0.5477225575051661,
+    "period": 4.621887886274141,
+    "relative_rotation": 0.2531512253572219
+   },
+   "newton_residual_history": [
+    0.024644756101600995,
+    6.418712688005535e-05,
+    3.0544191620407446e-08,
+    4.440892098500626e-15,
+    1.1102230246251565e-14
+   ],
+   "periodic_in_inertial_frame": false,
+   "period_meaning": "relative period (synodic period of the inner pair with respect to the outer body)",
+   "semi_major_axis_ratio": 10.0,
+   "mardling_aarseth_critical_ratio_recalled": 3.2930212630690856,
+   "linearly_stable_expected": true,
+   "stability_class_expected": "EE",
+   "verdict_evidence": "expected stable: separation ratio 10 is well above the empirical stability threshold for coplanar prograde hierarchical triples (about 3.29 by the Mardling & Aarseth 2001 criterion, formula recalled from memory [MEM]); retrograde systems are stable to smaller ratios. No closed-form theorem is quoted; validate.py computes the Floquet multipliers of this orbit (computed_here)."
+  }
+ }
+]

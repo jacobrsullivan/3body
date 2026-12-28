@@ -1,0 +1,33 @@
+2026-12-26 15:22:34	15:24:07	A	predict	workers=10	exit=0
+2026-12-26 15:24:07	15:28:07	D	predict	workers=10	exit=0
+2026-12-26 15:28:07	15:28:51	C2	predict	workers=10	exit=0
+2026-12-26 15:28:51	15:29:39	L	predict	workers=10	exit=0
+2026-12-26 15:29:39	15:30:26	H	predict	workers=10	exit=0
+2026-12-26 15:30:26	15:32:27	U	predict	workers=10	exit=0
+2026-12-26 15:33:05	18:53:22	A	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=265bc42487897481a41aead97b9991da27af840bc3f01c82cbe6d96e7b6a8680
+2026-12-26 18:53:22	19:29:09	A	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=857d7d7309bf3e227339b19d7b2609fd6eddff039b3ac8f490304ba10b34d7fe
+2026-12-26 19:29:09	21:03:49	D	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=b74ffb34214ddcb8964a0f600be5dab19af873d0c923633afd8e38506f48505b
+2026-12-26 21:03:49	22:49:10	D	second	workers=10	exit=0	sha256(neighbours_long.jsonl)=ec44721a79c0a22f34ba5af0274e78b6a538f52dee1047f244e3f682fce5ef95
+2026-12-26 22:49:10	22:59:56	D	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=935a4a731c16c00e7f439ac5474df7cee6f25e432359aa8adcd6d605575995ef
+2026-12-26 22:59:57	00:13:16	C2	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=8517046f1299703f83a106d762a505666dfc4175a6067f76ad3d985d5014257a
+2026-12-27 00:13:16	00:21:19	C2	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=d07885f637fdbcdefa2ffd2f0dbcaedccdf85f4aaf320dec8bc4a6529c999048
+2026-12-27 00:21:19	01:01:35	L	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=f1891a1617420e9dc4182fdc9b6d37e4569c79e491b06139c0b411bc7e8ec276
+2026-12-27 01:01:35	01:06:14	L	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=13ef9f725214a21f66f430199f321da72689887a79431334d6602929ab68badf
+2026-12-27 01:06:14	02:00:48	H	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=150d8f7a049fe66937f8aaabb69caad073f96cab3f3d5540488d083415acbe96
+2026-12-27 02:00:48	02:06:37	H	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=800c922dff6592d45f4a7b8c045a39aa13780adba5f1f40d9b9dc36bb079defa
+2026-12-27 02:06:37	03:36:05	U	neighbours	workers=10	exit=0	sha256(neighbours.jsonl)=10a2039e8a1899d8d982e9034c5d6a412cc6af5be0bef9cf42d7f3972854f497
+2026-12-27 03:36:05	04:05:37	U	second	workers=10	exit=0	sha256(neighbours_long.jsonl)=16b68cf426dc9bb92dc447c43b69b9fc7b6ac04d663d2af8be2cc7ccecec0a16
+2026-12-27 04:05:37	04:16:16	U	recheck	workers=10	exit=0	sha256(recheck_tol.jsonl)=bfacecf50a67e08b2523338f46b59c5583c86860c93143ad9b6192cf149cfce2
+2026-12-27 04:16:16	04:16:19	A	tables	workers=10	exit=0	sha256(orbit_table.csv)=4e6bd7b7f3163ccc5ef87ebf502746214c39559ecf1330e473afbfb202a748df
+2026-12-27 04:16:19	04:16:21	A	analyse	workers=10	exit=0	set A (design A): verdict of the set: met; orbit-level outcome: met
+2026-12-27 04:16:21	04:16:24	D	tables	workers=10	exit=0	sha256(orbit_table.csv)=d4dd824d62b24b1fffe270bb2f55f8334620aecd155932c1090486cd2791ad8b
+2026-12-27 04:16:24	04:16:26	D	analyse	workers=10	exit=0	set D (design D): verdict of the set: met; horizon hypothesis: closer
+2026-12-27 04:16:26	04:16:28	C2	tables	workers=10	exit=0	sha256(orbit_table.csv)=80d1ec83de1196cafa1157e6aeceaa3a43e1b2caf230acd3dacbc73845db29fc
+2026-12-27 04:16:28	04:16:30	C2	analyse	workers=10	exit=0	set C2 (design C2): verdict of the set: met
+2026-12-27 04:16:30	04:16:32	L	tables	workers=10	exit=0	sha256(orbit_table.csv)=722ac90fdc9953fb9cf3becf785ef09c6a7636b21a1be62e3d23ac8596267d99
+2026-12-27 04:16:32	04:16:34	L	analyse	workers=10	exit=0	set L (design L): verdict of the set: met
+2026-12-27 04:16:34	04:16:37	H	tables	workers=10	exit=0	sha256(orbit_table.csv)=dde3e50057ddc3e6eba47d9f424cc6bb3297116b56de654678afedc7a20cae13
+2026-12-27 04:16:37	04:16:38	H	analyse	workers=10	exit=0	set H (design H): verdict of the set: met
+2026-12-27 04:16:38	04:16:41	U	tables	workers=10	exit=0	sha256(orbit_table.csv)=d5f7ca9c98439aec9107807c3100874b07557e8826f5ce854f6bb0fe3b54af94
+2026-12-27 04:16:41	04:16:43	U	analyse	workers=10	exit=0	set U (design U): verdict of the set: uninformative
+2026-12-27 04:16:43	04:16:43	all	conclude	-	exit=0

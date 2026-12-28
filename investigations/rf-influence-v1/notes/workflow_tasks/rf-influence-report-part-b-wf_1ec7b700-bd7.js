@@ -1,0 +1,46 @@
+export const meta = {
+  name: 'rf-influence-report-part-b',
+  description: 'Draft the sealed-data part of the campaign report (opening 1, verification, diagnosis, replication so far), fact-check every number against the result files, and correct',
+  phases: [
+    { title: 'Draft', detail: 'write REPORT_part_B.md' },
+    { title: 'Check', detail: 'independent check of every number' },
+    { title: 'Correct', detail: 'apply the corrections' },
+  ],
+}
+const ROOT = '/Users/bob/Developer/3body/wp1-wp4-demo-v1/investigations/rf-influence-v1'
+const RULES = `
+CONTEXT. Research campaign in ${ROOT}. Read first: CHARTER.md, PROTOCOL.md (version 1.0 with Amendments 0 to 3 at its end), LOGBOOK.md (entries 6, 7, 8 especially), REPORT_part_A.md (the development-phase part, already written: match its style and do not repeat its content). Then the sources for this part: experiments/080_lockbox/README.md and CHANGES.md; the frozen analysis of opening 1 in results/080_lockbox/liliao_large__nonhier135445/analysis/ (tables.md, verdicts.json, summary.json, orbit_table.csv); experiments/081_postfreeze_subset/run_subset.py and notes/07_amendment_2_postfreeze_subset.md; experiments/082_opening1_recompute/README.md (independent recomputation); experiments/083_opening1_remeasure/README.md if it exists (re-measurement; if it does not exist yet, write "in progress at the time of writing" and nothing else about it); experiments/084_opening1_diagnosis/README.md (EXPLORATORY post-hoc diagnosis); experiments/090_replication/README.md with results/090_replication/analysis/tables.md (replication sets R2 and R3 of Amendment 1); notes/06, 07, 08 (the amendments). The extended replication of Amendment 3 (sets R2b and R4) is still running: do NOT read results/090_replication/R2b, R4 or analysis_amendment3; write its section as a stub that states what is planned (from notes/08) and the line "RESULTS: to be inserted by the coordinator".
+HARD RULES. (1) Write only the files your task names. Do not touch git, src/, data/, PROTOCOL.md, LOGBOOK.md, CHARTER.md, or anything under results/. Never set RFI_UNSEAL_LOCKBOX; never load a sealed subset (the opened family's results are read from files). (2) Every number must be copied from a file in the folder, with the path beside it (Source column, footnote or parenthesis); prefer machine-written JSON / CSV / Markdown tables over README prose; if two files disagree say so. Never invent a number or a citation. (3) Keep confirmatory and exploratory apart: the confirmatory results are the four verdicts of the frozen analysis and the replication verdicts under the pre-written rules; everything from experiment 084 is exploratory and post hoc and must be labelled so every time it is used. (4) Wording rules of PROTOCOL.md section 8: no "proves", no "forever" for measured quantities, no unqualified "stable", no novelty words ("new", "first", "discovered", "novel"). "Regular" always with its N and rho. (5) Style: plain English for an intelligent reader who is not a specialist; define every term at first use; short paragraphs; tables for comparisons; limits next to each result; no padding.
+`
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    status: { type: 'string', enum: ['complete', 'partial', 'failed'] },
+    headline: { type: 'string' },
+    files_written: { type: 'array', items: { type: 'string' } },
+    issues: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['status', 'headline', 'files_written', 'issues'],
+}
+phase('Draft')
+const draft = await agent(`${RULES}
+TASK: write ${ROOT}/REPORT_part_B.md, "Campaign report, part B: the sealed-data test", to stand beside part A. Sections, in this order:
+ 1. "The test in one page": what was frozen (protocol 1.0, checksums from logbook entry 6), the sealed family (what it is: counts, mass box, periods), the four hypotheses with their bars in one table, what was run (stages, counts, CPU time), and the verdict table.
+ 2. "H-regular: the yes/no score": the 2 x 2 tables under the primary label and under each pre-registered sensitivity label (drift test, departure bounds 30, 100, off), by stratum; both error rates; the weighted balanced accuracy with its interval and its worst-case value; the baselines; why the bar was not met, in the frozen analysis' own terms. Then, clearly marked EXPLORATORY, what experiment 084 found about the two causes (the departure label reproduced by the linearised flow; orbits whose regular region is smaller than the test distance) and about the linearly unstable orbits with regular-looking neighbours (period-doubled companions).
+ 3. "H-graded: the size of the regular region": the measured radius rho_50 and how it was obtained; the rank correlations of S0 to S5 with their intervals; the registered difference and its verdict; the calibration slope; the same at N = 1,000 and with the drift test. Then EXPLORATORY: absolute agreement of S2 without a fitted number, partial correlations, the linear transient amplification as a post-hoc competitor, and the finding from experiment 090 that S3 (and so S4) depends on the starting state while S2 does not. Give the exact formula of S2 and of S4 in words and symbols (from experiments/060_twist_dev/README.md part 4) so that a reader can compute them.
+ 4. "H-boundary": inside the catalogue's box (P1 against each baseline at each anchor size, boundary error, by margin stratum); outside the box (Amendment 2: why the lattice was cut, what the 538 targets gave, the score on the 139 orbits, and the verdict "uninformative" with its reason); what this says about interpolation versus extrapolation.
+ 5. "H-compress": the table by K; the exploratory note from 084 on larger K.
+ 6. "Checks": labeller B on the sampled orbits; the flag audit (and the remark that it compares two computations of the same criterion); the tolerance and 113-bit re-checks; horizon flips; the independent recomputation (082): how many quantities, how it was kept independent, the result; the re-measurement (083) if available.
+ 7. "Replication of the graded result": Amendment 1's plan and what happened to each set (R1 impossible and why; R2 with all four caveats; R3 uninformative), the verdict under Amendment 1's rule, then the stub for Amendment 3 as instructed.
+ 8. "Deviations from the frozen protocol": a numbered list (Amendments 0 to 3, each with what had been seen when it was written; the coordinator's look at neighbour outputs before the frozen analysis; anything else you find in the logbook), and for each whether it could have affected a verdict.
+ 9. "Limits": what is not rigorous, one family for the main test, finite N and rho, double precision, the outcome label's weaknesses, what would be needed to turn any of this into a theorem-level statement.
+Each section: a two-or-three sentence summary first, then tables with sources, then limits. Target length 3,500 to 5,000 words. Return the structured summary.`, { label: 'draft:report-B', phase: 'Draft', schema: SCHEMA, agentType: 'general-purpose' })
+
+phase('Check')
+const check = await agent(`${RULES}
+TASK: FACT-CHECK ${ROOT}/REPORT_part_B.md. You did not write it; assume it contains errors. For EVERY number, count, percentage, interval, file path and statement of verdict: open the cited source (prefer machine-written files under results/; where practical recompute from JSON / CSV with a short script) and compare. Also check: (a) no statement stronger than its source; (b) confirmatory and exploratory kept apart, every use of experiment 084 labelled exploratory; (c) wording rules (no "proves", "forever" for measured quantities, unqualified "stable", novelty words); (d) the deviations list is complete against LOGBOOK.md entries 6 to 8 and the amendments, including what had been seen at each point; (e) the formulas of S2 and S4 match experiments/060_twist_dev/README.md part 4 and src/rfi/normal_form.py (function scores); (f) nothing from results/090_replication/R2b, R4 or analysis_amendment3 appears. Write your findings to ${ROOT}/notes/09_report_part_B_factcheck.md as a table: location, what it says, what the source says, source path, verdict (OK / WRONG / UNSUPPORTED / OVERSTATED / WORDING / MISSING), exact replacement text. Count the items checked. Do not edit the report. Return the structured summary with every non-OK item in issues.`, { label: 'check:report-B', phase: 'Check', schema: SCHEMA, agentType: 'general-purpose' })
+
+phase('Correct')
+const fix = await agent(`${RULES}
+TASK: apply the corrections listed in ${ROOT}/notes/09_report_part_B_factcheck.md to ${ROOT}/REPORT_part_B.md. For every non-OK item: open the source yourself, confirm which side is right, then edit. If you disagree with the checker, leave the text and append a line under "Corrector's dissent" in the fact-check note with your evidence. If experiments/083_opening1_remeasure/README.md now exists and the report says "in progress", add its results to section 6 (numbers with sources, limits). Re-read the report once for consistency (numbers that appear twice must agree) and for the wording rules. Return the structured summary listing each change and each dissent.`, { label: 'correct:report-B', phase: 'Correct', schema: SCHEMA, agentType: 'general-purpose' })
+return { draft, check, fix }

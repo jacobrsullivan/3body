@@ -1,0 +1,27 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze): output of the pre-freeze trial of the test-run path; development orbits only; nothing here is a test result.
+==== state T0: no manifest
+Sat 26 Dec 2026 12:52:24 GMT
+command 1 exit 0: ======================== 139 passed in 61.99s (0:01:01) ========================
+command 2 exit 0: ============================== 39 passed in 1.50s ==============================
+skipped in command 1:
+failed in command 1:
+tripwire log: none
+test_run folder in the mirror: absent; made-up manifest left in dev_checks: 0
+==== state T1: a manifest exists and does not hold (the checksum of one PART 2 file is wrong)
+Sat 26 Dec 2026 12:53:30 GMT
+command 1 exit 0: ======================= 125 passed, 14 skipped in 54.39s =======================
+command 2 exit 0: ============================== 39 passed in 1.48s ==============================
+skipped in command 1:
+failed in command 1:
+tripwire log: none
+test_run folder in the mirror: absent; made-up manifest left in dev_checks: 0
+manifest that holds: 6416e9963c5851c86c3e0c2ccad62c8a6277bdb54988fc1d04b77102b0adbab1
+==== state T2: a manifest written with the command of protocol 8.3 that holds
+Sat 26 Dec 2026 12:54:27 GMT
+command 1 exit 0: ======================= 125 passed, 14 skipped in 55.01s =======================
+command 2 exit 0: ============================== 39 passed in 1.85s ==============================
+skipped in command 1:
+failed in command 1:
+tripwire log: none
+test_run folder in the mirror: absent; made-up manifest left in dev_checks: 0
+Sat 26 Dec 2026 12:55:26 GMT

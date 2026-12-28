@@ -1,0 +1,102 @@
+DEVELOPMENT PHASE: two more failing jobs with the code AFTER the last fixes, scratch mirror, development orbits (the set carries the name C2; it is the rehearsal set dev_R4)
+### a job that returns the record status error, at three starts; then the later stages; then a fourth start
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:33:26] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 576, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 367, "close": 106, "escape": 102, "error": 1}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 578.3829619999999, "cpu_seconds_linear_excursions": 9.797067000000002, "wall_seconds_now": 78.84628105163574, "workers": 8}
+some jobs were lost, ended with status 'error' or lack a linear excursion (starts of this stage that ended so: 1; at most 3). Start the same command again: lost jobs and jobs with status 'error' are run again; a record that lacks its linear excursion is kept and is not run again
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:34:46] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 1, "status_counts": {"completed": 367, "close": 106, "escape": 102, "error": 1}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 578.3829619999999, "cpu_seconds_linear_excursions": 9.797067000000002, "wall_seconds_now": 0.12505006790161133, "workers": 8}
+some jobs were lost, ended with status 'error' or lack a linear excursion (starts of this stage that ended so: 2; at most 3). Start the same command again: lost jobs and jobs with status 'error' are run again; a record that lacks its linear excursion is kept and is not run again
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:34:46] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 1, "status_counts": {"completed": 367, "close": 106, "escape": 102, "error": 1}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 578.3829619999999, "cpu_seconds_linear_excursions": 9.797067000000002, "wall_seconds_now": 0.12390995025634766, "workers": 8}
+some jobs were lost, ended with status 'error' or lack a linear excursion (starts of this stage that ended so: 3; at most 3). Start the same command again: lost jobs and jobs with status 'error' are run again; a record that lacks its linear excursion is kept and is not run again
+[exit=1]
+records:      576
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:34:47] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+re-check at another tolerance DONE, set C2: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 48, "close": 15, "escape": 9}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 61.69162699999999, "cpu_seconds_linear_excursions": 1.2977200000000022, "wall_seconds_now": 8.804844856262207, "workers": 8}
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 1, "rho50_code_counts_v2_final": {"0.0": 1}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "af4509e215a6b43465e07861ed58953913d9c0eae06839d19a5c1add20ba7c36", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: <scratch>/m2/.env/bin/python <scratch>/m2/experiments/110_round3_test/r3_analyse.py --config <scratch>/m2/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766
+wrote <scratch>/m2/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.json and <scratch>/m2/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.md
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: stage neighbours of set C2 has ended 3 times with jobs in error and is not started again in a test run. An orbit that still lacks a neighbour is a technical failure (PROTOCOL_ROUND3.md section 7.7); the later stages go on. Nothing was computed.
+[exit=1]
+### a job whose worker function raises, one start; then a start with the fault gone
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:34:59] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs, set C2: 1 jobs were handed back as lost (a worker process ended, or a job raised); they are run again in pieces, so that a job which ends its worker process loses only itself
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 575, "skipped_done": 0, "failed": 1, "lost_and_run_again_in_pieces": 1, "retried_errors": 0, "status_counts": {"completed": 367, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 574.8445050000001, "cpu_seconds_linear_excursions": 9.805738999999859, "wall_seconds_now": 75.08981800079346, "workers": 8}
+some jobs were lost, ended with status 'error' or lack a linear excursion (starts of this stage that ended so: 1; at most 3). Start the same command again: lost jobs and jobs with status 'error' are run again; a record that lacks its linear excursion is kept and is not run again
+[exit=1]
+records:      575
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:36:15] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 1, "skipped_done": 575, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 368, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 576.1959320000001, "cpu_seconds_linear_excursions": 9.807061999999858, "wall_seconds_now": 1.8753077983856201, "workers": 8}
+[exit=0]
+records:      576
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+[14:36:17] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+re-check at another tolerance DONE, set C2: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 48, "close": 15, "escape": 9}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 60.166911000000006, "cpu_seconds_linear_excursions": 1.2708240000000024, "wall_seconds_now": 8.588237047195435, "workers": 8}
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "ab1d29efa62d70ab10a658325eab0c23a38dc47bbc2b5fda6a4e7f757ef7f34e", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (fd548b52b033), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: <scratch>/m2/.env/bin/python <scratch>/m2/experiments/110_round3_test/r3_analyse.py --config <scratch>/m2/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766
+wrote <scratch>/m2/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.json and <scratch>/m2/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.md
+[exit=0]
+orbit_table.csv: the bytes of the run without a fault
+share_curves.csv: the bytes of the run without a fault
+### the analysis script called directly after a file on the manifest changed (one space appended to r3_analyse.py), and with the file restored
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --config experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/r3_analyse.py']. Nothing was computed.
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/r3_analyse.py']. Nothing was computed.
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766', 'D': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766', 'C2': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766', 'L': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766', 'H': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766', 'U': 'e53c4619b3dbdd2bd566e2551fa832b9b8afef33d06eab245205b3969f98a766'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote <scratch>/m2/results/110_round3_test/test_run/r3_conclusion.json and <scratch>/m2/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]

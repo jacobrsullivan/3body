@@ -1,0 +1,14 @@
+DEVELOPMENT PHASE: test suite, commands of PROTOCOL_ROUND3.md section 8.4 step 0
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed in 46.22s
+real 46.42
+user 47.97
+sys 19.07
+exit 0
+...................................                                      [100%]
+35 passed in 1.58s
+real 1.73
+user 1.59
+sys 0.13
+exit 0

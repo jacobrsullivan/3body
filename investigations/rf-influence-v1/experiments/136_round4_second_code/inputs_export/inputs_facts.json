@@ -1,0 +1,214 @@
+{
+ "dev_prep.jsonl": {
+  "lines": 855,
+  "sha256": "ac008fcbd474d02ff80a1a9714cf8d7170778898017f1604623aa4ff2336cef3",
+  "bytes": 525321
+ },
+ "standin_prep.jsonl": {
+  "lines": 24,
+  "sha256": "74a5c13cf1f4b6b029166b118a55ba9cd9076508b4726d11a047adf462849ab0",
+  "bytes": 33054,
+  "sha256_of_source": "74a5c13cf1f4b6b029166b118a55ba9cd9076508b4726d11a047adf462849ab0"
+ },
+ "sources": {
+  "experiments/132_round4_rule/r4_dev.py": "39819a3524dabae7cf7fce3bfb2b9546a8acd87251e9ad7499c317d72be40073",
+  "experiments/132_round4_rule/RULE_TEXT_ROUND4.md": "448a44e3b669532e757c1d23b96d60b304f2f7cbdace0fc14c471c2362281b60",
+  "results/132_round4_rule/dev_per_orbit.csv": "ad2c4c7cc5e6d978ece5d8f7fd14667898e9687433beb8bf3fe0fb734b8bbd9b"
+ },
+ "orbits_per_set": {
+  "A": 128,
+  "D": 96,
+  "C2": 96,
+  "L": 64,
+  "H": 64,
+  "U": 64,
+  "devA": 117,
+  "devD": 26,
+  "devC2": 42,
+  "devC2p": 13,
+  "devR2b": 37,
+  "devL": 55,
+  "devH": 53
+ },
+ "key_listing": {
+  "dev_prep.jsonl": {
+   "lines": 855,
+   "distinct_key_layouts": 1,
+   "key_paths_with_line_counts": {
+    "id": 855,
+    "orb": 855,
+    "orb.masses": 855,
+    "orb.state0": 855,
+    "orb.period": 855,
+    "orb.relative_rotation": 855,
+    "orb.ell": 855,
+    "orb.u": 855,
+    "twist": 855,
+    "twist.status": 855,
+    "twist.omega": 855,
+    "twist.sigma": 855,
+    "twist.tau": 855,
+    "twist.action_unit": 855,
+    "K": 855,
+    "m": 855
+   }
+  },
+  "standin_prep.jsonl": {
+   "lines": 24,
+   "distinct_key_layouts": 1,
+   "key_paths_with_line_counts": {
+    "id": 24,
+    "orb": 24,
+    "orb.id": 24,
+    "orb.dim": 24,
+    "orb.masses": 24,
+    "orb.state0": 24,
+    "orb.period": 24,
+    "orb.relative_rotation": 24,
+    "orb.ell": 24,
+    "orb.u": 24,
+    "orb.d_min": 24,
+    "orb.r_max": 24,
+    "orb.energy": 24,
+    "orb.angular_momentum": 24,
+    "orb.scale_free_period": 24,
+    "orb.closure": 24,
+    "orb.com_shift": 24,
+    "orb.steps_per_period": 24,
+    "orb.rigid": 24,
+    "orb.cpu_per_period": 24,
+    "orb.k_lead": 24,
+    "orb.k_tail": 24,
+    "orb.samples_per_period": 24,
+    "twist": 24,
+    "twist.status": 24,
+    "twist.omega": 24,
+    "twist.sigma": 24,
+    "twist.tau": 24,
+    "twist.action_unit": 24,
+    "K": 24,
+    "m": 24,
+    "class": 24,
+    "draw": 24,
+    "m2": 24,
+    "m3": 24,
+    "e": 24,
+    "beta": 24,
+    "q": 24,
+    "in_scope": 24
+   }
+  }
+ },
+ "key_names_shared_with_a_column_of_the_library_tables": {
+  "dev_prep.jsonl": [
+   "K",
+   "id",
+   "period",
+   "status"
+  ],
+  "standin_prep.jsonl": [
+   "K",
+   "beta",
+   "class",
+   "draw",
+   "e",
+   "id",
+   "in_scope",
+   "m2",
+   "m3",
+   "period",
+   "q",
+   "status"
+  ]
+ },
+ "K_counts": {
+  "1": 733,
+  "3": 122
+ },
+ "K_counts_per_set": {
+  "A": {
+   "1": 128
+  },
+  "D": {
+   "3": 96
+  },
+  "C2": {
+   "1": 96
+  },
+  "L": {
+   "1": 64
+  },
+  "H": {
+   "1": 64
+  },
+  "U": {
+   "1": 64
+  },
+  "devA": {
+   "1": 117
+  },
+  "devD": {
+   "3": 26
+  },
+  "devC2": {
+   "1": 42
+  },
+  "devC2p": {
+   "1": 13
+  },
+  "devR2b": {
+   "1": 37
+  },
+  "devL": {
+   "1": 55
+  },
+  "devH": {
+   "1": 53
+  }
+ },
+ "m_counts_per_K": {
+  "1": {
+   "0,0": 733
+  },
+  "3": {
+   "2,1": 122
+  }
+ },
+ "omega": {
+  "min_omega_1": 0.01003602842344401,
+  "max_omega_2": 0.4969702346023648,
+  "rows_with_omega_1_above_omega_2": 0,
+  "rows_with_an_omega_outside_0_to_half": 0
+ },
+ "sigma_counts": {
+  "-1,-1": 450,
+  "-1,1": 218,
+  "1,-1": 121,
+  "1,1": 66
+ },
+ "relative_rotation": {
+  "rows_equal_to_0": 401,
+  "min": -3.1394293975250047,
+  "max": 2.907695792828889
+ },
+ "period": {
+  "min": 1.6930779441100343,
+  "max": 857.6389065993615
+ },
+ "total_mass": {
+  "min": 0.9999999999999999,
+  "max": 36.300000000000004
+ },
+ "smallest_mass": 0.00010938108910753125,
+ "centre_of_mass_largest_scaled_offset": {
+  "position_over_ell": 2.1948460190220402e-16,
+  "velocity_over_u": 5.301437460187357e-17
+ },
+ "tau_largest_relative_asymmetry": 0.0,
+ "rows_with_tau_12_not_bit_equal_to_tau_21": 0,
+ "orbits_stored_twice_same_masses_state_period": 0,
+ "source_twist_entries_per_row_counts": {
+  "62": 818,
+  "24": 37
+ }
+}

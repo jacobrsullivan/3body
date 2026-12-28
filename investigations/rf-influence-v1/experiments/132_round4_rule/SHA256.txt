@@ -1,0 +1,60 @@
+# SHA-256 of the files of experiment 132 (round 4, rule library), written 27 December 2026; written again 27 December 2026, about 13:25 GMT, and a third time on 27 December 2026 for amendment 1 (below).
+# Paths are relative to the campaign folder investigations/rf-influence-v1/.
+# The three files that a freeze manifest of round 4 would list: RULE_TEXT_ROUND4.md, r4_rule.py, test_r4_rule.py.
+# Change of 27 December 2026, 12:27 GMT (LOGBOOK.md entry 26, decision 2; README.md section 7): r4_rule.py reads orb["relative_rotation"]
+# without a default in check_inputs and in phase_data; test_r4_rule.py has three more checks (24); README.md has section 7. Before the change:
+#   8ea50edb83583ab2c49b16a8fe6e087acefab3379d3ef41f66c6762bd3f5c793  experiments/132_round4_rule/r4_rule.py
+#   8c1415cd0a87ef93e9f20393ba9b3770ebc20d65511df69de47f2a91730a4f03  experiments/132_round4_rule/test_r4_rule.py
+#   899ec5aea9978654061bc1fc1bfc2d95c21f73fe7e2626f6e5e2b7adbef724da  experiments/132_round4_rule/README.md
+#   5ab4d7e6924e73ae5a0e0bcdc980d8356589b23edd1538e27853a93e7f26417d  experiments/132_round4_rule/SHA256.txt (this file)
+# RULE_TEXT_ROUND4.md and every other file below have the checksum they had before the change.
+# The output tables below were written by the scripts below with r4_rule.py as it was BEFORE the change (8ea50edb...); they were not written again.
+# With the present r4_rule.py, dev_per_orbit.csv (855 orbits) and standin_per_orbit.csv (24 orbits, from the stored standin_prep.jsonl) were computed
+# again into a scratch folder: every column that is not a CPU time (105 of 111; 141 of 147) is equal to the stored table in every cell, as written text;
+# worked_examples.md and worked_examples.json came out byte for byte. test_r4_rule.py recomputes one orbit per set with the present library and finds
+# the stored numbers of dev_per_orbit.csv to the last digit.
+#
+# AMENDMENT 1 of 27 December 2026 (LOGBOOK.md entry 27, decision 7; RULE_TEXT_ROUND4.md section 11; README.md section 8), made before the lock is rebuilt.
+# RULE_TEXT_ROUND4.md: clarifying sentences added, wording replaced at four places, section 11 added. r4_rule.py: version string "r4_rule 1.1 (27 December 2026)";
+# no default for K and m; an input that is not a number is not read as one (cases 1 to 3 abstain, no error raised); case 22 returns no radius of the second cloud.
+# test_r4_rule.py: six more checks (30). worked_examples.json: written again by r4_worked.py; one line differs, the entry "library" (the version string).
+# Checksums before the amendment -> after it:
+#   448a44e3b669532e757c1d23b96d60b304f2f7cbdace0fc14c471c2362281b60 -> 6b08080058233e169f294f9169b7283d13c2f8249d03df922f0bcf37069a1125  experiments/132_round4_rule/RULE_TEXT_ROUND4.md
+#   52fc9363a9b28b1fb09b9caf454e3c99a16af40be70256bd165c4eea74f0b7b6 -> 6f0c8e87d1cdefdc9433aa9da198635800ad6ca29846c3d73cdf66237e72e360  experiments/132_round4_rule/r4_rule.py
+#   a4aa1b4cbcc243761ecbe5330ab659ce7583228ee4bdc0270b7d062a606b6f5a -> 92e4a7ca160b9bd63d7550969291a2c758be6e818112ccef53f193ff549119ed  experiments/132_round4_rule/test_r4_rule.py
+#   364f485288e6474b39cdaab98621f1e585772b845e9df1de41cef91822d6a5f4 -> b2fc207ae8981e2aa0fee0ee2106fe5293a908c266b00d429802993b18c441bd  experiments/132_round4_rule/README.md
+#   caad9137009d9a55aa92d62e47b2b87b0f6a5397616e0e654960fe5452b00d9e -> 7cb2b20ab59fc04d8df770517441a2bdb4973312f390f010ff10db9ca0743121  results/132_round4_rule/worked_examples.json
+#   e22045805e03e4bd8f8d23ccc3fe66df2e9070ecf1ea54f239d99fc5c0a36a00 -> (the checksum of this file; it cannot be written inside it)  experiments/132_round4_rule/SHA256.txt
+# Every other file below has the checksum it had before the amendment. The output tables other than worked_examples.json were written with the library before
+# the change of 12:27 GMT (8ea50edb...) and were not written again. With the present r4_rule.py (version 1.1), dev_per_orbit.csv (855 orbits, r4_dev_run.py) and
+# standin_per_orbit.csv (24 orbits, the function measure of r4_standins.py on the stored standin_prep.jsonl) were computed again into a scratch folder and compared
+# cell by cell, numbers as doubles: 0 cells differ in the 105 and 141 columns that are not CPU times (89,775 and 3,384 cells); the 6 CPU-time columns of each
+# table hold the CPU seconds of the run and differ. Neither table holds a version string. worked_examples.md came out byte for byte.
+6b08080058233e169f294f9169b7283d13c2f8249d03df922f0bcf37069a1125  experiments/132_round4_rule/RULE_TEXT_ROUND4.md
+6f0c8e87d1cdefdc9433aa9da198635800ad6ca29846c3d73cdf66237e72e360  experiments/132_round4_rule/r4_rule.py
+92e4a7ca160b9bd63d7550969291a2c758be6e818112ccef53f193ff549119ed  experiments/132_round4_rule/test_r4_rule.py
+9504b8200dfb65bda121048847c23d5b4a09269365b0bb074a81b8b056ae8221  experiments/132_round4_rule/r4_bases.py
+39819a3524dabae7cf7fce3bfb2b9546a8acd87251e9ad7499c317d72be40073  experiments/132_round4_rule/r4_dev.py
+662e350162f6018df91e8599688dc33e6740119002af8f6d4d12d7b4232db8c4  experiments/132_round4_rule/r4_stats.py
+65301ef3eb17e23fff93d072b4834b310114d53eadb57259bdb4ea9eaf0c1792  experiments/132_round4_rule/r4_dev_run.py
+62996c01eed4d5f81d5776ec17a56c20fd614a8322a8a46cec191dd867424983  experiments/132_round4_rule/r4_dev_tolerance.py
+5638377d4cf11b642dcec2b527cc3bfee048cecd543cc080a42a43708f6e4444  experiments/132_round4_rule/r4_standins.py
+b2aeed515940a0015dce8cde32d96246e6ca3309448040ffadab4d7291a83cc5  experiments/132_round4_rule/r4_standin_exclusion.py
+69930e16933d9afe9c77bcca09593430903019c25e240fef67b818a92d779259  experiments/132_round4_rule/r4_continuity.py
+14161f9b2163dc260f9f4f9a006839bc01d81fdfa99823261456bee33b0e78f9  experiments/132_round4_rule/r4_worked.py
+b2fc207ae8981e2aa0fee0ee2106fe5293a908c266b00d429802993b18c441bd  experiments/132_round4_rule/README.md
+5147914572cac08874fec417709cef3a80ac957f18a3f1ebe5ec128d665a81d6  results/132_round4_rule/continuity.json
+bcda8bb6295f54041b5bcb3959c3f11850fa0e0305943d20b478bc509c34c2a1  results/132_round4_rule/continuity_tables.md
+ad2c4c7cc5e6d978ece5d8f7fd14667898e9687433beb8bf3fe0fb734b8bbd9b  results/132_round4_rule/dev_per_orbit.csv
+bc350944ead99cfad52d1079975ba0642018f14f77a59cdb130373b9f5fded8f  results/132_round4_rule/dev_reproduction.json
+b090b1fcbe65bbefb8b209087eea31b90772552a4638c1a53982b097dc9ccb18  results/132_round4_rule/dev_tables.md
+892905cf43b64a5185168dba71b665ba32ef646aa5b23cc476d7be068a55ea80  results/132_round4_rule/dev_tolerance_per_orbit.csv
+7316fb492fd176d97b83ba26d552715b3caa94ba5852ecef75d9245c238a8d97  results/132_round4_rule/dev_tolerance_tables.md
+60537087cbf2383cb108dcaa448702df242c31a7e159fb61f9431a25d9fb0262  results/132_round4_rule/standin_parameters.json
+3de0790fb4c29c222212fafac604bdab30852bf9fbb21217a71bf5bc6df0c64e  results/132_round4_rule/standin_per_orbit.csv
+74a5c13cf1f4b6b029166b118a55ba9cd9076508b4726d11a047adf462849ab0  results/132_round4_rule/standin_prep.jsonl
+520d7bf249565bcb65daf5563c37186568d836428007f30dd24db6b7e11c8785  results/132_round4_rule/standin_summary.json
+9e593e6425dc33da70c6f4cc6283b900d60e13de91a9f3a5bbf910a1ddbe22e9  results/132_round4_rule/standin_tables.md
+f05f0e2c75642763da164ed53fc5753aba5dd3ea3b722f7a9a589750a0703d9e  results/132_round4_rule/standin_vs_K_list.json
+7cb2b20ab59fc04d8df770517441a2bdb4973312f390f010ff10db9ca0743121  results/132_round4_rule/worked_examples.json
+806f5aa1141d97fb15527aa0d25aeaeef7b001505e68820763d8f891a94228f5  results/132_round4_rule/worked_examples.md

@@ -1,0 +1,33 @@
+patterns of the seven verdicts: 2916
+  mixed                       2895
+  catalogue families only       15
+  seen families only             3
+  all sets                       1
+  none                           1
+  incomplete                     1
+
+FLAG (6 patterns): catalogue families only, although L or H met its registered bars
+    A: met; A-orbit: met; D: met; C2: met; L: met; H: not met; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: met; H: not met; U: not met
+    A: met; A-orbit: met; D: met; C2: met; L: met; H: not met; U: uninformative
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: met; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: met; U: not met
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: met; U: uninformative
+FLAG (5 patterns): catalogue families only, although U is 'level only' (bar U1 met)
+    A: met; A-orbit: met; D: met; C2: met; L: met; H: not met; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: met; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: not met; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: uninformative; U: level only
+    A: met; A-orbit: met; D: met; C2: met; L: uninformative; H: not met; U: level only
+FLAG (5 patterns): catalogue families only, with a generated set uninformative and none met (wording 'not beyond them' rests partly on silence)
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: not met; U: uninformative
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: uninformative; U: not met
+    A: met; A-orbit: met; D: met; C2: met; L: not met; H: uninformative; U: uninformative
+    A: met; A-orbit: met; D: met; C2: met; L: uninformative; H: not met; U: not met
+    A: met; A-orbit: met; D: met; C2: met; L: uninformative; H: not met; U: uninformative
+
+example (L not met, H met, U level only):
+  catalogue families only: On fresh orbits of the three catalogue families (sets A, D and C2), measured after the freeze, the rule 'a neighbour cloud at distance rho is regular over 2,000 periods exactly when the orbit is linearly stable and rho <= P', with P = min(rho_geo, 1.41 / E_perp), met every registered bar. It did not do so on every generated family: L: not met; H: met; U: level only. The rule in its registered form is therefore supported, over 2,000 periods, for the three families of repeating orbits from the catalogue on which it was built, and not beyond them. Set A holds no orbit of the margin bands next to the change of linear stability.
+example (L met, H not met, U not met):
+  catalogue families only: On fresh orbits of the three catalogue families (sets A, D and C2), measured after the freeze, the rule 'a neighbour cloud at distance rho is regular over 2,000 periods exactly when the orbit is linearly stable and rho <= P', with P = min(rho_geo, 1.41 / E_perp), met every registered bar. It did not do so on every generated family: L: met; H: not met; U: not met. The rule in its registered form is therefore supported, over 2,000 periods, for the three families of repeating orbits from the catalogue on which it was built, and not beyond them. Set A holds no orbit of the margin bands next to the change of linear stability.
+example (report of U missing): incomplete

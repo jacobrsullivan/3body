@@ -1,0 +1,56 @@
+DEVELOPMENT PHASE: reproduction of findings with the UNMODIFIED code in a scratch mirror, development orbits
+### TP-8 tables before any neighbour run
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 0, "rho50_code_counts_v2_final": {}, "recheck": null, "orbit_table_sha256": "e9546f418f6010143128f15356acb213b583f64d2c1d43898aa8e2ac46efb94c", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+### TP-4 analyse with the seal of another set
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: <scratch>/m0/.env/bin/python <scratch>/m0/experiments/110_round3_test/r3_analyse.py --config <scratch>/m0/experiments/110_round3_test/config_round3.json --set C2 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+REFUSED: the seal given (--seal) is not the seal of the fixed predictions in <scratch>/m0/results/110_round3_test/test_run/C2. The seal is the checksum that stage 1 printed and that was written into LOGBOOK.md.
+[exit=0]
+### TP-1 worker process ends at a late job, three starts, 7 workers
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:32:06] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 411, "skipped_done": 0, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.30021000000005, "cpu_seconds_linear_excursions": 7.479274999999878, "wall_seconds_now": 65.69435095787048, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:33:12] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 411, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.30021000000005, "cpu_seconds_linear_excursions": 7.479274999999878, "wall_seconds_now": 0.22672414779663086, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 7 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+[13:33:13] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 411, "failed": 165, "retried_errors": 0, "status_counts": {"completed": 305, "close": 52, "escape": 54}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 441.30021000000005, "cpu_seconds_linear_excursions": 7.479274999999878, "wall_seconds_now": 0.22713899612426758, "workers": 7}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+     411 results/110_round3_test/test_run/C2/neighbours.jsonl
+### TP-5 fourth start, fault gone
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[13:33:14] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 165, "skipped_done": 411, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 368, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 542.815521, "cpu_seconds_linear_excursions": 9.407423999999882, "wall_seconds_now": 14.738814115524292, "workers": 8}
+[exit=0]
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 13:30:45"}
+{"script": "r3_run.py", "stage": "tables", "started": "2026-12-26 13:32:04"}
+{"script": "r3_run.py", "stage": "analyse", "started": "2026-12-26 13:32:05"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:32:05"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:33:11"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:33:13"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:33:14"}
+--- stages.jsonl stages:
+predict {'ran_now': None, 'failed': None, 'workers': None, 'returncode': None, 'n_complete': None}
+tables {'ran_now': None, 'failed': None, 'workers': None, 'returncode': None, 'n_complete': 0}
+analyse {'ran_now': None, 'failed': None, 'workers': None, 'returncode': 1, 'n_complete': None}
+neighbours {'ran_now': 165, 'failed': 0, 'workers': 8, 'returncode': None, 'n_complete': None}

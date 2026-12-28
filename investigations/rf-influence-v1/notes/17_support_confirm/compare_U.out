@@ -1,0 +1,18 @@
+DEVELOPMENT PHASE (label prefreeze-confirm). Development sets of the scratch-mirror trial against the rehearsal on record (results/110_round3_test/rehearsal_dev_v4). Nothing here is a test result.
+--- mirror set U against rehearsal dev_U
+ seal equal: None checksum lines (predictions, selection, prep rows) equal: [False, False, True]
+ predictions.csv equal outside the column 'set': True (4, 127)
+ neighbours.jsonl: mirror 2816, rehearsal 2816, common 2816, equal outside timing fields 2816
+ neighbours_long.jsonl: mirror 416, rehearsal 416, common 416, equal outside timing fields 416
+ recheck_tol.jsonl: mirror 352, rehearsal 352, common 352, equal outside timing fields 352
+ orbit_table.csv: shapes (4, 270) (4, 270); equal outside 'set': True
+ share_curves.csv: shapes (202, 20) (202, 20); equal outside 'set': True
+ verdicts: uninformative | uninformative | version r3_analyse 2.2 | freeze in report: {'phase': 'test', 'manifest': 'ROUND3_FREEZE_MANIFEST.txt', 'manifest_sha256': 'f4837b5960abbfe2afa883db244779e3826d1ffaaae7c3fd7617f19d06e13b45', 'n_files': 93}
+--- mirror set C2 against rehearsal dev_R4
+ seal equal: None checksum lines (predictions, selection, prep rows) equal: [False, False, True]
+ predictions.csv equal outside the column 'set': True (2, 118)
+ neighbours.jsonl: mirror 575, rehearsal 72, common 71, equal outside timing fields 71
+ recheck_tol.jsonl: mirror 72, rehearsal 18, common 18, equal outside timing fields 18
+ orbit_table.csv: shapes (2, 166) (2, 166); equal outside 'set': False
+ share_curves.csv: shapes (18, 20) (36, 20); equal outside 'set': False
+ verdicts: uninformative | uninformative | version r3_analyse 2.2 | freeze in report: {'phase': 'test', 'manifest': 'ROUND3_FREEZE_MANIFEST.txt', 'manifest_sha256': 'f4837b5960abbfe2afa883db244779e3826d1ffaaae7c3fd7617f19d06e13b45', 'n_files': 93}

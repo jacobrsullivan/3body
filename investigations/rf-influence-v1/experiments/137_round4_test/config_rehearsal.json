@@ -1,0 +1,1222 @@
+{
+ "config_name": "round4_rehearsal_dev_v1",
+ "phase": "development_rehearsal",
+ "status": "REHEARSAL ON DEVELOPMENT ORBITS. Config of the rehearsal of the round-4 pipeline on stand-in sets taken from the round-3 test record, which is development data since LOGBOOK.md entry 24. It names no round-4 list; r4_run.py refuses a round-4 list, a round-4 id and the pilot folder under this phase, and writes only under out_root. Ladders, T3 bands, band edges of strata, made-up labels, the gate value, the simulation figures and the fixed readings are rehearsal values. No number produced with this file is a test result or says anything about a test family.",
+ "out_root": "results/137_round4_test/rehearsal_dev",
+ "what_this_is": "rehearsal on development orbits",
+ "interface": "experiments/137_round4_test/INTERFACE.md",
+ "registered_design": {
+  "lock": "PREPILOT_LOCK_ROUND4.md",
+  "lock_sha256": "dfea75e3eefc0452789a16ad116f480e78e4249ef1779f656ed9c25b76df48a5",
+  "lock_registered_by": "LOGBOOK.md entry 29",
+  "logbook_entries": "24 to 30 (the registered lock carries the decisions of entries 27 and 28; entry 29 registers it; entry 30: the horseshoe gate is not met and set N1 is not run)",
+  "design": "notes/19_round4_design.md",
+  "text": "This file repeats numbers of the lock so that the code has one place to read them. Where a number here differs from the registered lock, the lock holds and the difference is a fault of this file."
+ },
+ "manifest": "ROUND4_FREEZE_MANIFEST.txt",
+ "logbook": "LOGBOOK.md",
+ "workers": 2,
+ "max_workers": 10,
+ "nice": 5,
+ "log_every": 1000,
+ "frozen_config": {
+  "file": "experiments/080_lockbox/config_lockbox.json",
+  "sha256": "ca2bcb71238e4f7229af1fdd873e8f8b5671f0801e2685abe0547d90c7442c92",
+  "sections_used": [
+   "labels (labeller A at rung 0)",
+   "refine (closure bound 1e-12)",
+   "scores (the twist calculation)",
+   "o3.run (neighbour runs: tolerance 1e-18, base seed 20261224, phase uniform)"
+  ],
+  "comment": "read at run time and checked against this SHA-256 and against experiments/080_lockbox/FREEZE_MANIFEST.txt, as in round 3; the numbers are not repeated here"
+ },
+ "label": {
+  "name": "label v2: candidate c of experiment 100 (experiments/100_label_repair/label_v2.py), unchanged",
+  "file": "experiments/100_label_repair/label_v2.py",
+  "sha256": "461b7ceca9630bbf043be6a8d9a024ac53eb2a0d5c8b932e316de9b81d0095ce",
+  "c_linear": 3.0,
+  "g_growth": 3.0,
+  "megno_max": 3.0,
+  "energy_max": 1e-09
+ },
+ "rho50": {
+  "rule": "rfi.neighbourhood.regular_radius (lowest downward crossing, interpolated in log rho)",
+  "level": 0.5,
+  "censor_factor": 3.0
+ },
+ "scope": {
+  "min_angle_distance_from_0_and_half": 0.003,
+  "min_turns_in_horizon": 20,
+  "max_line_order": 4,
+  "closure_bound": 1e-12,
+  "K_and_m_disagree": "as round 3: the condition 'does not sit on a line' is evaluated with the K and m of each calculation and holds only if it holds for all; both forms abstain and the abstention is counted"
+ },
+ "rule": {
+  "text": {
+   "file": "experiments/132_round4_rule/RULE_TEXT_ROUND4.md"
+  },
+  "library": {
+   "file": "experiments/132_round4_rule/r4_rule.py",
+   "call": "predict(orb, twist, K, m) with its defaults n_dir = 1024, seed = 1, second_seed = 2; K and m are always handed over",
+   "seed_1_columns": "P_R, P_V and the columns beside them",
+   "seed_2_columns": "P_R_cloud2, P_V_cloud2 and the columns beside them"
+  },
+  "second_code": {
+   "file": "experiments/136_round4_second_code/code/r4second.py",
+   "command": "<python> -B experiments/136_round4_second_code/code/r4second.py --input <set folder>/second_input.jsonl --output <set folder>/second_code.csv --workers <n> --no-timing",
+   "separate_process": true,
+   "max_workers": 3,
+   "memory_text": "about 1.2 GB per process at its peak (its README, measured once)",
+   "sealed_columns": {
+    "P_R_second": "P_R_s1",
+    "P_V_second": "P_V_s1",
+    "second_status": "status",
+    "second_case": "case"
+   },
+   "text": "the text's directions with seed 1 (MD-7); the columns of its seed-2 cloud and of its own directions stay in second_code.csv, which the seal covers as a file, and enter no bar"
+  },
+  "checksums": "the SHA-256 of the three files is not written here. A test run takes them from the manifest, which must list the three files, and stage `seal` writes them into the seal; a rehearsal computes them and writes them into the seal",
+  "primitive_orbit": {
+   "K_max": 6,
+   "method_A_state_mismatch_below": 0.0001,
+   "method_B_off_class_amplitude_below": 0.0001,
+   "method_B_eigenvalue_distance_below": 1e-06,
+   "method_B_samples": 4096,
+   "text": "K and m by the three calculations of round 3 (the frozen function r3_predict.primitive, imported and not copied); they must agree, otherwise K and m are null, both forms abstain, and the orbit is counted (km_agree = 0)"
+  }
+ },
+ "tolerance": {
+  "T_text": 0.0001,
+  "T_own": 0.0111,
+  "evaluations": [
+   {
+    "n": 1,
+    "name": "library_seed1",
+    "radii": "P_R, P_V"
+   },
+   {
+    "n": 2,
+    "name": "second_code_seed1",
+    "radii": "P_R_second, P_V_second"
+   },
+   {
+    "n": 3,
+    "name": "library_seed1_times_low",
+    "factor": "1 - T_own"
+   },
+   {
+    "n": 4,
+    "name": "library_seed1_times_high",
+    "factor": "1 + T_own"
+   },
+   {
+    "n": 5,
+    "name": "library_seed2",
+    "radii": "P_R_cloud2, P_V_cloud2; the seed-1 radius of an orbit where the seed-2 cloud gives no value (flag cloud2_missing)"
+   }
+  ],
+  "text": "LOGBOOK.md entry 27, decision 8: T_text = 1e-4, T_own = 1.11 %; read again after rule amendment 1 by the same rule and unchanged (entry 28, decision 5; lock section 5, 4.8)"
+ },
+ "neighbours": {
+  "n_per_rung": 32,
+  "n_periods": 2000,
+  "mid": 1000,
+  "ids": "<orbit id>|iso|r<rung number>|k<k>",
+  "worker": "the frozen run_regular_test.neighbour_work plus the linear excursion of label v2, as r3_workers.neighbour_work"
+ },
+ "recheck_tol": {
+  "k_step": 8,
+  "tol": 1e-15,
+  "ids_main": "<orbit id>|tol|r<rung number>|k<k>",
+  "ids_long": "<orbit id>|longtol|r<rung number>|k<k>",
+  "text": "main runs and long runs; changes no label; no bar"
+ },
+ "horizon": {
+  "window_decades_below": 0.75,
+  "window_decades_above": 0.5,
+  "max_nearest_rungs": 6,
+  "always": "both rungs of the crossing pair",
+  "nearest": "by abs(log10(rung / rho_50)), the lower rung on a tie",
+  "censored_at_2000": "no plan and no long run; planned and not scored",
+  "ids": "<orbit id>|long|r<rung number>|k<k>",
+  "worker": "a copy of the frozen run function without its block of spectral lines (r4_workers.py); same seed, rung number and draw index as the main run",
+  "h2_steps": [
+   [
+    2000,
+    8000
+   ],
+   [
+    8000,
+    32000
+   ]
+  ],
+  "h2_min_net_losses_first_step": 30,
+  "h3_inner_fraction_of_rho50": 0.5,
+  "conditions": {
+   "a": "4 x scored < 3 x planned",
+   "b": "20 x E > L",
+   "c": "50 x C > R",
+   "d": "a 2,000-period label of a long run differs from that of the main run"
+  }
+ },
+ "cost_rule": {
+  "ceiling_cpu_hours": 240.0,
+  "ceiling_text": "LOGBOOK.md entry 28, decision 1, and lock section 10 (the registered lock, SHA-256 beginning dfea75e3eefc, LOGBOOK.md entry 29): 240 CPU hours in place of 200 (1.2 x 196.2, the plan by the registered formula, rounded up to the next 10). The formula, the long-run factors and the order of cuts stay",
+  "recheck_factor": 0.13,
+  "long_factor_N2_N3": 20.8,
+  "long_factor_N1": 5.2,
+  "stage1_and_second_code_cpu_hours": 5.0,
+  "cuts": {
+   "1": "the horizon list of N1",
+   "2": "control U4",
+   "3": "the horizon lists of N2 and N3 from 24 to 16 orbits each",
+   "4": "the quota of N1 from 64 to 48",
+   "5": "the quota of N3 from 64 to 48"
+  },
+  "cuts_applied_before_the_freeze": [],
+  "cuts_applied_before_the_freeze_text": "the one switch for the cuts made from pilot timings: a list of {\"cut\": i, \"projected_cpu_hours\": h} in the registered order (a cut i needs every cut before it). r4_lib.effective_plan(cfg) derives every number from it: 1 removes the horizon list of N1; 2 means set U4 is not run; 3 sets the horizon lists of N2 and N3 to the earliest 16; 4 and 5 set the deciding quota to 48 (and the limit of condition 1 to 30). No other key of this file is edited for a cut",
+  "second_decision_point": "after the main runs of every set and before any long run: stage `cost` forms the projection of lock section 10 (PL-48) from timing.csv and the plan files and writes cost_after_main.json; only cuts 1 and 3 can be applied there"
+ },
+ "bars": {
+  "T1_abs_median_x_max": 0.25,
+  "T2_min_difference": 0.03,
+  "T2_min_spread_decades": 0.5,
+  "T2_second_form": "not registered in round 4 (LOGBOOK.md entry 27, decision 2); no key of this file can switch it on",
+  "T3_band": "per set: sets.<S>.t3.band",
+  "W_max_share": 0.1,
+  "W_min_orbits": 8,
+  "C_min_difference": 0.03,
+  "K_abs_median_x_max": 0.2,
+  "H1_min_median_change_dex": -0.05,
+  "near_pair_half_width_decades": 0.5,
+  "near_pair_tolerance": 1e-12,
+  "five_percent_rule": "20 x (orbits without a finite radius) > (deciding scored orbits plus failed predictions)",
+  "cap_clause_above_share": 0.5,
+  "W_multiplier_bins": [
+   1.01,
+   1.1,
+   2.0
+  ]
+ },
+ "uninformative": {
+  "condition_1_min_deciding_scored": {
+   "quota_64": 40,
+   "quota_48": 30,
+   "K_and_U4": 20
+  },
+  "condition_2_max_share_technical_failures": 0.1,
+  "condition_3": "N1, N2, N3 only: T1 of evaluation 1 is split"
+ },
+ "flags": {
+  "tail_share_at_top_rung_above": 0.1,
+  "ill_conditioned_factor": 1.5,
+  "large_displacement_threshold": 0.05,
+  "turns_band_edge": 40
+ },
+ "analysis": {
+  "n_boot": 2000,
+  "interval_level_percent": 95.0,
+  "seed": 20270111,
+  "streams": {
+   "orbits": "[seed, 1, set number]",
+   "cells": "[seed, 2, set number, cell-coordinate number]",
+   "shuffles": "[seed, 3, set number]",
+   "H2": "[seed, 4]",
+   "strata": "[seed, 5, set number, stratum number, level number]"
+  },
+  "set_numbers": {
+   "N1dev": 1,
+   "N2dev": 2,
+   "N3dev": 3,
+   "Kdev": 4,
+   "U4dev": 5
+  },
+  "n_shuffles": 2000,
+  "seed_text": "PROPOSED by the interface agent; the lock leaves the seeds and the cell coordinates of the intervals to the protocol (lock section 5, 'Intervals'). The protocol fixes them; none reads a pilot outcome",
+  "number_format": "as round 3 (r3_analyse._f): three decimals; a sign on medians of x, differences and changes; two decimals for factors and for spreads in decades; whole numbers for counts",
+  "n_boot_text": "rehearsal value; the test uses 10,000"
+ },
+ "fixed_readings": {
+  "one_radius_from_all_development_families": 0.01,
+  "label_rule_fitted_on_pilot_orbits": {
+   "N1": {
+    "x": [
+     [
+      "mu_in",
+      "log10"
+     ],
+     [
+      "mu_out",
+      "log10"
+     ],
+     [
+      "c",
+      "id"
+     ]
+    ],
+    "intercept": -2.0,
+    "coefficients": [
+     0.1,
+     0.1,
+     0.5
+    ]
+   },
+   "N2": {
+    "x": [
+     [
+      "m_in",
+      "log10"
+     ],
+     [
+      "m_out",
+      "log10"
+     ],
+     [
+      "eps_in",
+      "id"
+     ]
+    ],
+    "intercept": -2.0,
+    "coefficients": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "N3": {
+    "x": [
+     [
+      "m_in",
+      "log10"
+     ],
+     [
+      "m_out",
+      "log10"
+     ],
+     [
+      "eps_in",
+      "id"
+     ]
+    ],
+    "intercept": -2.0,
+    "coefficients": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "text": "lock section 5 (4.6): both are fixed on the manifest before the freeze by other tasks. one_radius_from_all_development_families: a number; label_rule_fitted_on_pilot_orbits.<S> = {\"x\": [[column, transform], ...], \"intercept\": number, \"coefficients\": [numbers]} (log10 of the radius, linear in the transformed labels). REHEARSAL ONLY: the radius and the three rules here are made up, so that the rehearsal runs the two readings; none was fitted on anything"
+ },
+ "simulation_figures": {
+  "S1": {
+   "by_quota": {
+    "64": {
+     "sd": 0.05,
+     "p_lo": 0.3,
+     "p_hi": 0.6
+    },
+    "48": {
+     "sd": 0.06,
+     "p_lo": 0.3,
+     "p_hi": 0.6
+    }
+   }
+  },
+  "S2": {
+   "clause": "REHEARSAL ONLY, a made-up clause in the place of the clause of simulation S2: a made-up function of one label met the order bar in 0.50 of made-up samples"
+  },
+  "S5": {
+   "clause_K": null,
+   "clause_C": null,
+   "no_figure_by_the_rule_of_row_S5": {
+    "K": 0.05,
+    "C": 0.9
+   }
+  },
+  "S9": "results/134_round4_sims/S9_W_development/REPORT.md",
+  "text": "figures that fixed sentences carry (lock section 11). Layout: S1 = {\"by_quota\": {\"64\": {\"sd\": number, \"p_lo\": number or null, \"p_hi\": number or null}, \"48\": {...}}} (sd: the standard deviation of the difference in simulation S1 at that size; p_lo and p_hi: the two figures of the clause 'within 0.03 of the bar', both null when S1 holds no stand-in family in the clause window); S2 = {\"clause\": text}; S5 = {\"clause_K\": text or null, \"clause_C\": text or null, \"no_figure_by_the_rule_of_row_S5\": {\"K\": chance, \"C\": share}} (a clause when the rule of row S5 gives the sentence a figure; otherwise the figure of S5 under no_figure_by_the_rule_of_row_S5, and the analysis then prints that the rule gave no figure). REHEARSAL ONLY: every figure and clause here is made up, so that the rehearsal prints the clauses; none is a figure of a simulation"
+ },
+ "rehearsal": {
+  "allowed_list_source": "development_stand_in",
+  "allowed_source_runs_under": "results/110_round3_test/test_run",
+  "reuse_rule": "a stored round-3 record stands for a job only if (1) the SHA-256 of the sorted-keys JSON of the orbit's `orb` without cpu_per_period, from the rehearsal's own prep.jsonl, equals that of the stored round-3 preparation row; (2) rung number and rho of the record are those of the ladder here; (3) tolerance, horizons [1000, 2000] and base seed are those of the job; (4) the largest multiplier modulus handed to the worker equals the stored one. Otherwise the job is run fresh. A reused record carries the key reused_from",
+  "max_fresh_main_jobs": 2000,
+  "max_fresh_long_jobs": 1500,
+  "long_runs": "always fresh: no stored record was made by the long-run worker of round 4. With first_n = 2 per stand-in: about 5 CPU hours with the re-check (0.65 to 2.2 CPU seconds per 2,000-period run in the round-3 record). first_n may be lowered to 1; it is a rehearsal number",
+  "cost_rule": "stage `cost` runs with the formula of the test on the stand-ins; its projection is a rehearsal number"
+ },
+ "order_of_sets": [
+  "Kdev",
+  "U4dev",
+  "N2dev",
+  "N3dev",
+  "N1dev"
+ ],
+ "sets": {
+  "Kdev": {
+   "plays": "K",
+   "status": "rehearsal stand-in for K: round-3 test set L (elliptic Lagrange; development data since entry 24)",
+   "list": {
+    "source": "development_stand_in",
+    "source_run": "results/110_round3_test/test_run/L",
+    "round3_set": "L",
+    "record": "field `work` of the stored prep.jsonl row (the state used in round 3), in the order of the stored selection.json (selected orbits only)",
+    "given": "columns of the stored predictions.csv named under `stand_in_labels`",
+    "stand_in_labels": [
+     {
+      "name": "beta",
+      "op": "copy",
+      "from": "beta"
+     },
+     {
+      "name": "q_m3_over_m2",
+      "op": "copy",
+      "from": "q"
+     },
+     {
+      "name": "eccentricity",
+      "op": "copy",
+      "from": "e"
+     }
+    ],
+    "file": "results/137_round4_test/rehearsal_dev/_lists/Kdev_records.json",
+    "stored_ladder": "the ladder of the test"
+   },
+   "quota": {
+    "deciding": 32,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 40
+   },
+   "labels": {
+    "columns": [
+     "beta",
+     "q",
+     "e"
+    ],
+    "given_keys": [
+     "beta",
+     "q_m3_over_m2",
+     "eccentricity"
+    ]
+   },
+   "strata": {
+    "beta_band": {
+     "column": "beta",
+     "edges": [
+      0.08,
+      0.12
+     ],
+     "levels": [
+      "0.08 to 0.12",
+      "the rest"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     1e-05,
+     1.78e-05,
+     3.16e-05,
+     5.62e-05,
+     0.0001,
+     0.000178,
+     0.000316,
+     0.000562,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00562,
+     0.01,
+     0.0178,
+     0.0316,
+     0.0562,
+     0.1
+    ],
+    "text": "the stored ladder of set L, which is the ladder of K"
+   },
+   "horizon": null,
+   "bars": [
+    "control_K",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "beta",
+     "e"
+    ]
+   ],
+   "reuse": {
+    "neighbours": "results/110_round3_test/test_run/L/neighbours.jsonl",
+    "recheck": "results/110_round3_test/test_run/L/recheck_tol.jsonl",
+    "prep": "results/110_round3_test/test_run/L/prep.jsonl",
+    "predict": "results/110_round3_test/test_run/L/predict.jsonl",
+    "fresh_check": {
+     "orbits": 1,
+     "k": [
+      0,
+      8,
+      16,
+      24
+     ],
+     "text": "for the earliest selected orbit, every rung, these k are also run fresh and compared with the stored record outside the timing fields"
+    }
+   }
+  },
+  "U4dev": {
+   "plays": "U4",
+   "status": "rehearsal stand-in for U4: round-3 test set U (prograde hierarchical; development data since entry 24)",
+   "list": {
+    "source": "development_stand_in",
+    "source_run": "results/110_round3_test/test_run/U",
+    "round3_set": "U",
+    "record": "field `work` of the stored prep.jsonl row (the state used in round 3), in the order of the stored selection.json (selected orbits only)",
+    "given": "columns of the stored predictions.csv named under `stand_in_labels`",
+    "stand_in_labels": [
+     {
+      "name": "q_in_m3_over_m2",
+      "op": "copy",
+      "from": "q_in"
+     },
+     {
+      "name": "q_out_m1_over_pair",
+      "op": "copy",
+      "from": "q_out"
+     },
+     {
+      "name": "X_nominal_period_ratio",
+      "op": "copy",
+      "from": "X"
+     }
+    ],
+    "file": "results/137_round4_test/rehearsal_dev/_lists/U4dev_records.json",
+    "stored_ladder": "25 rungs; the test ladder of U4 has 23"
+   },
+   "quota": {
+    "deciding": 32,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 160
+   },
+   "labels": {
+    "columns": [
+     "q_in",
+     "q_out",
+     "X"
+    ],
+    "given_keys": [
+     "q_in_m3_over_m2",
+     "q_out_m1_over_pair",
+     "X_nominal_period_ratio"
+    ]
+   },
+   "strata": {
+    "X_band": {
+     "column": "X",
+     "edges": [
+      3.0,
+      4.0,
+      5.5,
+      7.0,
+      9.0
+     ],
+     "levels": [
+      "3 to 4",
+      "4 to 5.5",
+      "5.5 to 7",
+      "7 to 9"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     1e-05,
+     3.16e-05,
+     0.0001,
+     0.000316,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00422,
+     0.00562,
+     0.0075,
+     0.01,
+     0.0133,
+     0.0178,
+     0.0237,
+     0.0316,
+     0.0422,
+     0.0562,
+     0.075,
+     0.1,
+     0.133,
+     0.178,
+     0.237,
+     0.316,
+     0.422,
+     0.562
+    ],
+    "text": "DEVELOPMENT LADDER: the stored 25 rungs of set U, so that stored neighbour records can stand for the runs; the test ladder of U4 starts at 1e-4 and has 23 rungs, whose rung numbers, and with them the sampler seeds, differ"
+   },
+   "horizon": null,
+   "bars": [
+    "C",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "X",
+     "q_in"
+    ]
+   ],
+   "reuse": {
+    "neighbours": "results/110_round3_test/test_run/U/neighbours.jsonl",
+    "recheck": "results/110_round3_test/test_run/U/recheck_tol.jsonl",
+    "prep": "results/110_round3_test/test_run/U/prep.jsonl",
+    "predict": "results/110_round3_test/test_run/U/predict.jsonl",
+    "fresh_check": {
+     "orbits": 1,
+     "k": [
+      0,
+      8,
+      16,
+      24
+     ],
+     "text": "for the earliest selected orbit, every rung, these k are also run fresh and compared with the stored record outside the timing fields"
+    }
+   }
+  },
+  "N2dev": {
+   "plays": "N2",
+   "status": "rehearsal stand-in for N2: round-3 test set H (retrograde hierarchical; 64 in scope, 1 linearly unstable; spread of radii 0.46 decades). The signed label and the hierarchy flag are made up from X for the rehearsal",
+   "list": {
+    "source": "development_stand_in",
+    "source_run": "results/110_round3_test/test_run/H",
+    "round3_set": "H",
+    "record": "field `work` of the stored prep.jsonl row (the state used in round 3), in the order of the stored selection.json (selected orbits only)",
+    "given": "columns of the stored predictions.csv named under `stand_in_labels`",
+    "stand_in_labels": [
+     {
+      "name": "m_in",
+      "op": "copy",
+      "from": "q_in"
+     },
+     {
+      "name": "m_out",
+      "op": "copy",
+      "from": "q_out"
+     },
+     {
+      "name": "eps_in",
+      "op": "minus",
+      "from": "X",
+      "value": 3.0
+     }
+    ],
+    "file": "results/137_round4_test/rehearsal_dev/_lists/N2dev_records.json",
+    "stored_ladder": "22 rungs"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 8,
+    "hierarchical_in_scope": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 65,
+    "hierarchical_in_scope": 0
+   },
+   "hierarchy": {
+    "stand_in": {
+     "hierarchical": {
+      "op": "at_least",
+      "from": "X",
+      "value": 6.5
+     },
+     "h_min_outer_over_inner": {
+      "op": "ratio",
+      "from": "X",
+      "value": 6.5
+     }
+    },
+    "text": "REHEARSAL ONLY: the flag is X >= 6.5 (11 of the 64 in-scope orbits) and h is X / 6.5; n2_hierarchy.py is not called on a stand-in. Refused in a test run"
+   },
+   "labels": {
+    "columns": [
+     "m_in",
+     "m_out",
+     "eps_in"
+    ],
+    "given_keys": [
+     "m_in",
+     "m_out",
+     "eps_in"
+    ]
+   },
+   "t3": {
+    "band": 0.05,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "rehearsal value, made up; says nothing about the band of the test",
+    "rule_Q": {
+     "design": "quadratic_plus_sign",
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "abs"
+      ]
+     ],
+     "sign": [
+      "eps_in",
+      "sign"
+     ],
+     "n_coefficients": 12
+    },
+    "rule_N": {
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "id"
+      ]
+     ],
+     "k": 6
+    }
+   },
+   "strata": {
+    "eps_sign": {
+     "column": "eps_in",
+     "levels": [
+      "negative",
+      "positive"
+     ]
+    },
+    "abs_eps_band": {
+     "column": "eps_in",
+     "transform": "abs",
+     "edges": [
+      1.5
+     ],
+     "levels": [
+      "below 1.5",
+      "from 1.5"
+     ]
+    },
+    "closest_pair": {
+     "levels": [
+      "12",
+      "13",
+      "23"
+     ],
+     "text": "the pair with the smallest largest separation over one period (r4f_lib.describe, key close_pair)"
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     1e-05,
+     3.16e-05,
+     0.0001,
+     0.000316,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00562,
+     0.01,
+     0.0178,
+     0.0316,
+     0.0422,
+     0.0562,
+     0.075,
+     0.1,
+     0.133,
+     0.178,
+     0.237,
+     0.316,
+     0.422,
+     0.562,
+     1.0
+    ],
+    "text": "DEVELOPMENT LADDER: the stored 22 rungs of set H"
+   },
+   "horizon": {
+    "first_n": 2,
+    "n_periods": 32000,
+    "horizons": [
+     2000,
+     4000,
+     8000,
+     16000,
+     32000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W_not_testable_by_rule"
+   ],
+   "cell_coords": [
+    [
+     "m_in",
+     "eps_in"
+    ]
+   ],
+   "reuse": {
+    "neighbours": "results/110_round3_test/test_run/H/neighbours.jsonl",
+    "recheck": "results/110_round3_test/test_run/H/recheck_tol.jsonl",
+    "prep": "results/110_round3_test/test_run/H/prep.jsonl",
+    "predict": "results/110_round3_test/test_run/H/predict.jsonl",
+    "fresh_check": {
+     "orbits": 1,
+     "k": [
+      0,
+      8,
+      16,
+      24
+     ],
+     "text": "for the earliest selected orbit, every rung, these k are also run fresh and compared with the stored record outside the timing fields"
+    }
+   }
+  },
+  "N3dev": {
+   "plays": "N3",
+   "status": "rehearsal stand-in for N3: round-3 test set U (64 in scope, 16 linearly unstable; spread of radii 1.02 decades). The class with three levels and the signs are made up from the labels for the rehearsal; the same orbits also play U4",
+   "list": {
+    "source": "development_stand_in",
+    "source_run": "results/110_round3_test/test_run/U",
+    "round3_set": "U",
+    "record": "field `work` of the stored prep.jsonl row (the state used in round 3), in the order of the stored selection.json (selected orbits only)",
+    "given": "columns of the stored predictions.csv named under `stand_in_labels`",
+    "stand_in_labels": [
+     {
+      "name": "m_in",
+      "op": "copy",
+      "from": "q_in"
+     },
+     {
+      "name": "m_out",
+      "op": "copy",
+      "from": "q_out"
+     },
+     {
+      "name": "eps_in",
+      "op": "minus",
+      "from": "X",
+      "value": 6.0
+     },
+     {
+      "name": "resonance",
+      "op": "class_by_edges",
+      "from": "X",
+      "edges": [
+       4.5,
+       6.5
+      ],
+      "levels": [
+       "2:1",
+       "3:1",
+       "3:2"
+      ]
+     },
+     {
+      "name": "sign_out",
+      "op": "sign_minus",
+      "from": "q_in",
+      "value": 0.4
+     },
+     {
+      "name": "side",
+      "op": "sign_minus",
+      "from": "q_out",
+      "value": 0.5
+     }
+    ],
+    "file": "results/137_round4_test/rehearsal_dev/_lists/N3dev_records.json",
+    "stored_ladder": "25 rungs"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 100
+   },
+   "labels": {
+    "columns": [
+     "resonance",
+     "m_in",
+     "m_out",
+     "eps_in",
+     "sign_out",
+     "side"
+    ],
+    "given_keys": [
+     "resonance",
+     "m_in",
+     "m_out",
+     "eps_in",
+     "sign_out",
+     "side"
+    ]
+   },
+   "t3": {
+    "band": 0.05,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "rehearsal value, made up; says nothing about the band of the test",
+    "rule_Q": {
+     "design": "linear_class_signs",
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "abs"
+      ]
+     ],
+     "class": {
+      "column": "resonance",
+      "levels": [
+       "2:1",
+       "3:1",
+       "3:2"
+      ],
+      "indicators_for": [
+       "3:1",
+       "3:2"
+      ]
+     },
+     "signs": [
+      [
+       "eps_in",
+       "sign"
+      ],
+      [
+       "sign_out",
+       "id"
+      ],
+      [
+       "side",
+       "id"
+      ]
+     ],
+     "n_coefficients": 9
+    },
+    "rule_N": {
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "id"
+      ]
+     ],
+     "k": 6,
+     "within_class": "resonance",
+     "within_class_min_fitted": 7
+    }
+   },
+   "strata": {
+    "resonance": {
+     "column": "resonance",
+     "levels": [
+      "2:1",
+      "3:1",
+      "3:2"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     1e-05,
+     3.16e-05,
+     0.0001,
+     0.000316,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00422,
+     0.00562,
+     0.0075,
+     0.01,
+     0.0133,
+     0.0178,
+     0.0237,
+     0.0316,
+     0.0422,
+     0.0562,
+     0.075,
+     0.1,
+     0.133,
+     0.178,
+     0.237,
+     0.316,
+     0.422,
+     0.562
+    ],
+    "text": "DEVELOPMENT LADDER: the stored 25 rungs of set U"
+   },
+   "horizon": {
+    "first_n": 2,
+    "n_periods": 32000,
+    "horizons": [
+     2000,
+     4000,
+     8000,
+     16000,
+     32000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "m_in",
+     "eps_in"
+    ]
+   ],
+   "reuse": {
+    "neighbours": "results/110_round3_test/test_run/U/neighbours.jsonl",
+    "recheck": "results/110_round3_test/test_run/U/recheck_tol.jsonl",
+    "prep": "results/110_round3_test/test_run/U/prep.jsonl",
+    "predict": "results/110_round3_test/test_run/U/predict.jsonl",
+    "fresh_check": {
+     "orbits": 1,
+     "k": [
+      0,
+      8,
+      16,
+      24
+     ],
+     "text": "for the earliest selected orbit, every rung, these k are also run fresh and compared with the stored record outside the timing fields"
+    }
+   }
+  },
+  "N1dev": {
+   "plays": "N1",
+   "status": "rehearsal stand-in for N1: round-3 test set D (roadmap_case1; 96 in scope, 32 short-horizon, no linearly unstable orbit; spread of radii 0.18 decades, so that order cannot be tested; K = 3 on every orbit). The third label is the period, made up as a label for the rehearsal",
+   "list": {
+    "source": "development_stand_in",
+    "source_run": "results/110_round3_test/test_run/D",
+    "round3_set": "D",
+    "record": "field `work` of the stored prep.jsonl row (the state used in round 3), in the order of the stored selection.json (selected orbits only)",
+    "given": "columns of the stored predictions.csv named under `stand_in_labels`",
+    "stand_in_labels": [
+     {
+      "name": "mu_in",
+      "op": "copy",
+      "from": "m1"
+     },
+     {
+      "name": "mu_out",
+      "op": "copy",
+      "from": "m2"
+     },
+     {
+      "name": "c",
+      "op": "copy",
+      "from": "T"
+     }
+    ],
+    "file": "results/137_round4_test/rehearsal_dev/_lists/N1dev_records.json",
+    "stored_ladder": "8 rungs"
+   },
+   "gate": {
+    "met": true,
+    "criterion_text": null,
+    "text": "rehearsal value"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 128
+   },
+   "labels": {
+    "columns": [
+     "mu_in",
+     "mu_out",
+     "c"
+    ],
+    "given_keys": [
+     "mu_in",
+     "mu_out",
+     "c"
+    ]
+   },
+   "t3": {
+    "band": 0.05,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "rehearsal value, made up; says nothing about the band of the test",
+    "rule_Q": {
+     "design": "quadratic",
+     "x": [
+      [
+       "mu_in",
+       "log10"
+      ],
+      [
+       "mu_out",
+       "log10"
+      ],
+      [
+       "c",
+       "id"
+      ]
+     ],
+     "n_coefficients": 10
+    },
+    "rule_N": {
+     "x": [
+      [
+       "mu_in",
+       "log10"
+      ],
+      [
+       "mu_out",
+       "log10"
+      ],
+      [
+       "c",
+       "id"
+      ]
+     ],
+     "k": 6
+    }
+   },
+   "strata": {
+    "c_band": {
+     "column": "c",
+     "edges": [
+      7.2,
+      8.6
+     ],
+     "levels": [
+      "below 7.2",
+      "7.2 to 8.6",
+      "above 8.6"
+     ]
+    }
+   },
+   "not_closed_bands": {
+    "c": [
+     7.2,
+     8.6
+    ],
+    "period": [
+     7.2,
+     8.6
+    ],
+    "text": "rehearsal values"
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     0.01,
+     0.018,
+     0.03,
+     0.056,
+     0.1,
+     0.178,
+     0.3,
+     0.56
+    ],
+    "text": "DEVELOPMENT LADDER: the stored 8 rungs of set D"
+   },
+   "horizon": {
+    "first_n": 2,
+    "n_periods": 8000,
+    "horizons": [
+     2000,
+     4000,
+     8000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "mu_in",
+     "c"
+    ]
+   ],
+   "reuse": {
+    "neighbours": "results/110_round3_test/test_run/D/neighbours.jsonl",
+    "recheck": "results/110_round3_test/test_run/D/recheck_tol.jsonl",
+    "prep": "results/110_round3_test/test_run/D/prep.jsonl",
+    "predict": "results/110_round3_test/test_run/D/predict.jsonl",
+    "fresh_check": {
+     "orbits": 1,
+     "k": [
+      0,
+      8,
+      16,
+      24
+     ],
+     "text": "for the earliest selected orbit, every rung, these k are also run fresh and compared with the stored record outside the timing fields"
+    }
+   }
+  }
+ }
+}

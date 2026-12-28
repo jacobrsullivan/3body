@@ -1,0 +1,133 @@
+files searched: 4890; not readable: 0 []
+
+1. files outside results/114_unseen_family/prograde/ that hold the prefix hpro114 (occurrences; id-shaped tokens by letter after the dash):
+  LOGBOOK.md: 1 files
+  PROTOCOL_ROUND3.md: 1 files
+  REPLICATION.md: 1 files
+  data: 1 files
+      data/SEALED_FILES.md: 3 occurrences; tokens {}
+  experiments/110_round3_test: 9 files
+      experiments/110_round3_test/config_rehearsal.json: 1 occurrences; tokens {}
+      experiments/110_round3_test/config_round3.json: 2 occurrences; tokens {}
+  experiments/112_round3_stats: 8 files
+  experiments/114_unseen_family: 10 files
+  experiments/116_hier_dev: 3 files
+  experiments/117_validity_cap: 4 files
+  experiments/118_cap_judge: 3 files
+  notes/13_round3_statistics.md: 1 files
+  notes/14_round3_redteam_code.md: 1 files
+  notes/14_round3_redteam_leakage.md: 1 files
+  notes/14_round3_redteam_statistics.md: 1 files
+  notes/14_support: 2 files
+  notes/14_support_code: 1 files
+  notes/15_round3_review_response.md: 1 files
+  notes/16_support_repairs: 1 files
+  notes/workflow_tasks: 4 files
+  results/110_round3_test: 25 files
+      results/110_round3_test/rehearsal_dev_v2/dev_H/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_L/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_R3/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_R4/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_U/analysis/r3_analysis_U.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_U/analysis/r3_analysis_U.md: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_U/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v2/dev_opened/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_H/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_L/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_R3/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_R4/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_U/analysis/r3_analysis_U.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_U/analysis/r3_analysis_U.md: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_U/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3/dev_opened/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_H/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_L/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_R3/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_R4/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_U/analysis/r3_analysis_U.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_U/analysis/r3_analysis_U.md: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_U/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/rehearsal_dev_v3_run1/dev_opened/config_used.json: 1 occurrences; tokens {}
+      results/110_round3_test/sets/C3_radii.json: 1 occurrences; tokens {}
+  results/112_round3_stats: 28 files
+      results/112_round3_stats/c3_check.json: 1 occurrences; tokens {}
+      results/112_round3_stats/dev_reports/r3_analysis_U_dev_in_scope.json: 2 occurrences; tokens {}
+      results/112_round3_stats/dev_reports/r3_analysis_U_dev_in_scope.md: 2 occurrences; tokens {}
+      results/112_round3_stats/e2e/U/analysis/r3_analysis_U.json: 2 occurrences; tokens {}
+      results/112_round3_stats/e2e/U/analysis/r3_analysis_U.md: 2 occurrences; tokens {}
+      results/112_round3_stats/e2e/config_e2e.json: 2 occurrences; tokens {}
+      results/112_round3_stats/e2e/r3_conclusion.json: 1 occurrences; tokens {}
+      results/112_round3_stats/e2e/r3_conclusion.md: 1 occurrences; tokens {}
+      results/112_round3_stats/end_to_end.json: 1 occurrences; tokens {}
+      results/112_round3_stats/passmarks_v2.md: 1 occurrences; tokens {}
+      results/112_round3_stats/reproduce.json: 1 occurrences; tokens {}
+      results/112_round3_stats/reproduce.md: 1 occurrences; tokens {}
+      results/112_round3_stats/st01_console.log: 1 occurrences; tokens {}
+      results/112_round3_stats/st02_console.log: 1 occurrences; tokens {}
+      results/112_round3_stats/st05_console.log: 2 occurrences; tokens {}
+      results/112_round3_stats/st07_console.log: 1 occurrences; tokens {}
+      results/112_round3_stats/strata_expected.json: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/dev_reports/r3_analysis_U_dev_in_scope.json: 2 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/dev_reports/r3_analysis_U_dev_in_scope.md: 2 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/e2e/U/analysis/r3_analysis_U.json: 2 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/e2e/U/analysis/r3_analysis_U.md: 2 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/e2e/config_e2e.json: 2 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/e2e/r3_conclusion.json: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/e2e/r3_conclusion.md: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/end_to_end.json: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/reproduce.json: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/reproduce.md: 1 occurrences; tokens {}
+      results/112_round3_stats/v2.0_before_repair/st02_console.log: 1 occurrences; tokens {}
+  results/117_validity_cap: 1 files
+      results/117_validity_cap/cap_study.md: 1 occurrences; tokens {}
+  results/118_cap_judge: 2 files
+      results/118_cap_judge/frozen_candidates_v2.md: 1 occurrences; tokens {}
+      results/118_cap_judge/verdict.md: 3 occurrences; tokens {}
+  results/registry.csv: 1 files
+      results/registry.csv: 23 occurrences; tokens {}
+  src: 1 files
+
+2a. files that name a candidate of A, D or C2 (ids found in the file / candidates among them):
+  data/derived/orbit_index.csv.gz [gz]: 200490 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510, 'D': 256, 'C2': 1024}
+  data/liliao_large/validation.json [bytes]: 100 ids of the three families; candidates {'C2': 1}
+  data/liliao_large/validation_full.json [bytes]: 50 ids of the three families; candidates {'C2': 1}
+  results/012_canonical/fp/liliao_large__nonhier135445.jsonl [bytes]: 135445 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/012_canonical/fp/liliao_large__roadmap_case1.jsonl [bytes]: 29150 ids of the three families; candidates {'D': 256}
+  results/012_canonical/fp/liliao_large__roadmap_case2.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/030_boundary_surrogate/dev_table.npz [table]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/031_boundary_symbolic/dev_table.csv [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/032_boundary_physics/fold__roadmap_case2.csv [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/032_boundary_physics/fold__roadmap_case2.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/032_boundary_physics/merged__roadmap_case2.csv [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/032_boundary_physics/orbit_table__roadmap_case2.csv [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/032_boundary_physics/orbit_table__roadmap_case2.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/070_regular_pilot/liliao_large__roadmap_case1/labels.jsonl [bytes]: 29150 ids of the three families; candidates {'D': 256}
+  results/070_regular_pilot/liliao_large__roadmap_case2/labels.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/080_lockbox/liliao_large__nonhier135445/flags.json [bytes]: 135445 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/080_lockbox/liliao_large__nonhier135445/hboundary_predictions.npz [table]: 135445 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/080_lockbox/liliao_large__nonhier135445/labels.jsonl [bytes]: 135445 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/080_lockbox_smoke/liliao_large__roadmap_case2/flags.json [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/080_lockbox_smoke/liliao_large__roadmap_case2/hboundary_predictions.npz [table]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/080_lockbox_smoke/liliao_large__roadmap_case2/labels.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/082_opening1_recompute/flag_undecided.csv [bytes]: 917 ids of the three families; candidates {'A_listed_not_proposed': 512}
+  results/102_round3_sets/A_candidates.json [bytes]: 2733 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/102_round3_sets/D_candidates.json [bytes]: 256 ids of the three families; candidates {'D': 256}
+  results/110_round3_test/sets/A_candidates_rerun.json [bytes]: 2733 ids of the three families; candidates {'A': 223, 'A_listed_not_proposed': 2510}
+  results/110_round3_test/sets/C2_candidates.json [bytes]: 1024 ids of the three families; candidates {'C2': 1024}
+  results/labels_rung0/_first_version/liliao_large__roadmap_case2.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+  results/labels_rung0/liliao_large__roadmap_case2.jsonl [bytes]: 35895 ids of the three families; candidates {'C2': 1024}
+
+2b. files that hold an id of the generated test lists of L or H:
+  PROTOCOL_ROUND3.md: {'lag111-T': 1, 'hier114-': 1}
+  experiments/110_round3_test/test_r3_ext.py: {'lag111-T': 3, 'hier114-': 1}
+  experiments/111_lagrange_rehearsal/README.md: {'lag111-T': 1}
+  experiments/111_lagrange_rehearsal/lagrange_family.py: {'lag111-T': 1}
+  experiments/111_lagrange_rehearsal/test_lagrange.py: {'lag111-T': 2}
+  experiments/113_lagrange_dev/test_combined.py: {'lag111-T': 1}
+  experiments/114_unseen_family/README.md: {'hier114-': 1}
+  experiments/114_unseen_family/test_unseen.py: {'hier114-': 1}
+  experiments/114_unseen_family/unseen_family.py: {'hier114-': 2}
+  experiments/115_lagrange_verify/test_capped_radius.py: {'lag111-T': 1}
+  experiments/116_hier_dev/test_hier_dev.py: {'hier114-': 2, 'lag111-T': 1}
+  experiments/118_cap_judge/test_final_candidates.py: {'hier114-': 1, 'lag111-T': 1}
+  results/114_unseen_family/test_list_records.json: {'hier114-': 1200}

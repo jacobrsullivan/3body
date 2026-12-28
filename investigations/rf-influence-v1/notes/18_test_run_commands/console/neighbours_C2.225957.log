@@ -1,0 +1,30 @@
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (fbd543d9918d), workers 10 -> results/110_round3_test/test_run/C2
+[22:59:58] STAGE 2 neighbour runs, set C2: 96 orbits, 27648 jobs -> neighbours.jsonl (workers 10); predictions.csv SHA-256 05bca3c12a94f312cedaf92fc590fd0dcbacdcce190bb64951e0daf4e1713d5e; seal 1cbd735cf0df4e77dfb8b69d062fab5c7574bedf8a253e8cd4858678a247d13e
+  1000/27648 done, 181 s
+  2000/27648 done, 356 s
+  3000/27648 done, 519 s
+  4000/27648 done, 660 s
+  5000/27648 done, 816 s
+  6000/27648 done, 964 s
+  7000/27648 done, 1085 s
+  8000/27648 done, 1229 s
+  9000/27648 done, 1359 s
+  10000/27648 done, 1544 s
+  11000/27648 done, 1710 s
+  12000/27648 done, 1862 s
+  13000/27648 done, 2053 s
+  14000/27648 done, 2254 s
+  15000/27648 done, 2402 s
+  16000/27648 done, 2553 s
+  17000/27648 done, 2692 s
+  18000/27648 done, 2847 s
+  19000/27648 done, 3000 s
+  20000/27648 done, 3176 s
+  21000/27648 done, 3333 s
+  22000/27648 done, 3505 s
+  23000/27648 done, 3663 s
+  24000/27648 done, 3849 s
+  25000/27648 done, 4006 s
+  26000/27648 done, 4158 s
+  27000/27648 done, 4305 s
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 27648, "ran_now": 27648, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 17614, "close": 4448, "escape": 5586}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 33719.526723, "cpu_seconds_linear_excursions": 561.2371709999694, "wall_seconds_now": 4398.504419088364, "workers": 10}

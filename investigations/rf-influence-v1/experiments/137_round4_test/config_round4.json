@@ -1,0 +1,957 @@
+{
+ "config_name": "round4_test_v1",
+ "phase": "test",
+ "status": "Config of the round-4 test, written in the DEVELOPMENT PHASE of round 4 on 27 December 2026 by the interface agent and brought to LOGBOOK.md entries 28 to 30 and to the registered lock by the tasks `rehearsal` and `pipeline-repair`. It binds only once ROUND4_FREEZE_MANIFEST.txt lists its SHA-256 and the SHA-256 of that manifest stands in LOGBOOK.md: until then r4_run.py refuses every stage with this file, and after it r4_run.py refuses every other config. The entries that were null (ladder checksums, the gate of N1, the T3 bands, the fixed readings, the simulation figures) were filled on 27 December 2026 by the task `config-fill`, as LOGBOOK.md entry 33, decision 15, gives them; a test run refuses while one of them is null for a set that is run. No number in this file is a test result.",
+ "out_root": "results/137_round4_test/test_run",
+ "interface": "experiments/137_round4_test/INTERFACE.md",
+ "registered_design": {
+  "lock": "PREPILOT_LOCK_ROUND4.md",
+  "lock_sha256": "dfea75e3eefc0452789a16ad116f480e78e4249ef1779f656ed9c25b76df48a5",
+  "lock_registered_by": "LOGBOOK.md entry 29",
+  "logbook_entries": "24 to 33 (the registered lock carries the decisions of entries 27 and 28; entry 29 registers it; entry 30: the horseshoe gate is not met and set N1 is not run; entry 31: the pilots of N2 and N3, the test ladders and the cost projection, with no cut; entry 32: one correction to entry 31; entry 33: the coordinator's decisions before the freeze, by which the entries of this file that were null were filled)",
+  "design": "notes/19_round4_design.md",
+  "text": "This file repeats numbers of the lock so that the code has one place to read them. Where a number here differs from the registered lock, the lock holds and the difference is a fault of this file."
+ },
+ "manifest": "ROUND4_FREEZE_MANIFEST.txt",
+ "logbook": "LOGBOOK.md",
+ "workers": 8,
+ "max_workers": 10,
+ "nice": 5,
+ "log_every": 1000,
+ "frozen_config": {
+  "file": "experiments/080_lockbox/config_lockbox.json",
+  "sha256": "ca2bcb71238e4f7229af1fdd873e8f8b5671f0801e2685abe0547d90c7442c92",
+  "sections_used": [
+   "labels (labeller A at rung 0)",
+   "refine (closure bound 1e-12)",
+   "scores (the twist calculation)",
+   "o3.run (neighbour runs: tolerance 1e-18, base seed 20261224, phase uniform)"
+  ],
+  "comment": "read at run time and checked against this SHA-256 and against experiments/080_lockbox/FREEZE_MANIFEST.txt, as in round 3; the numbers are not repeated here"
+ },
+ "label": {
+  "name": "label v2: candidate c of experiment 100 (experiments/100_label_repair/label_v2.py), unchanged",
+  "file": "experiments/100_label_repair/label_v2.py",
+  "sha256": "461b7ceca9630bbf043be6a8d9a024ac53eb2a0d5c8b932e316de9b81d0095ce",
+  "c_linear": 3.0,
+  "g_growth": 3.0,
+  "megno_max": 3.0,
+  "energy_max": 1e-09
+ },
+ "rho50": {
+  "rule": "rfi.neighbourhood.regular_radius (lowest downward crossing, interpolated in log rho)",
+  "level": 0.5,
+  "censor_factor": 3.0
+ },
+ "scope": {
+  "min_angle_distance_from_0_and_half": 0.003,
+  "min_turns_in_horizon": 20,
+  "max_line_order": 4,
+  "closure_bound": 1e-12,
+  "K_and_m_disagree": "as round 3: the condition 'does not sit on a line' is evaluated with the K and m of each calculation and holds only if it holds for all; both forms abstain and the abstention is counted"
+ },
+ "rule": {
+  "text": {
+   "file": "experiments/132_round4_rule/RULE_TEXT_ROUND4.md"
+  },
+  "library": {
+   "file": "experiments/132_round4_rule/r4_rule.py",
+   "call": "predict(orb, twist, K, m) with its defaults n_dir = 1024, seed = 1, second_seed = 2; K and m are always handed over",
+   "seed_1_columns": "P_R, P_V and the columns beside them",
+   "seed_2_columns": "P_R_cloud2, P_V_cloud2 and the columns beside them"
+  },
+  "second_code": {
+   "file": "experiments/136_round4_second_code/code/r4second.py",
+   "command": "<python> -B experiments/136_round4_second_code/code/r4second.py --input <set folder>/second_input.jsonl --output <set folder>/second_code.csv --workers <n> --no-timing",
+   "separate_process": true,
+   "max_workers": 3,
+   "memory_text": "about 1.2 GB per process at its peak (its README, measured once)",
+   "sealed_columns": {
+    "P_R_second": "P_R_s1",
+    "P_V_second": "P_V_s1",
+    "second_status": "status",
+    "second_case": "case"
+   },
+   "text": "the text's directions with seed 1 (MD-7); the columns of its seed-2 cloud and of its own directions stay in second_code.csv, which the seal covers as a file, and enter no bar"
+  },
+  "checksums": "the SHA-256 of the three files is not written here. A test run takes them from the manifest, which must list the three files, and stage `seal` writes them into the seal; a rehearsal computes them and writes them into the seal",
+  "primitive_orbit": {
+   "K_max": 6,
+   "method_A_state_mismatch_below": 0.0001,
+   "method_B_off_class_amplitude_below": 0.0001,
+   "method_B_eigenvalue_distance_below": 1e-06,
+   "method_B_samples": 4096,
+   "text": "K and m by the three calculations of round 3 (the frozen function r3_predict.primitive, imported and not copied); they must agree, otherwise K and m are null, both forms abstain, and the orbit is counted (km_agree = 0)"
+  }
+ },
+ "tolerance": {
+  "T_text": 0.0001,
+  "T_own": 0.0111,
+  "evaluations": [
+   {
+    "n": 1,
+    "name": "library_seed1",
+    "radii": "P_R, P_V"
+   },
+   {
+    "n": 2,
+    "name": "second_code_seed1",
+    "radii": "P_R_second, P_V_second"
+   },
+   {
+    "n": 3,
+    "name": "library_seed1_times_low",
+    "factor": "1 - T_own"
+   },
+   {
+    "n": 4,
+    "name": "library_seed1_times_high",
+    "factor": "1 + T_own"
+   },
+   {
+    "n": 5,
+    "name": "library_seed2",
+    "radii": "P_R_cloud2, P_V_cloud2; the seed-1 radius of an orbit where the seed-2 cloud gives no value (flag cloud2_missing)"
+   }
+  ],
+  "text": "LOGBOOK.md entry 27, decision 8: T_text = 1e-4, T_own = 1.11 %; read again after rule amendment 1 by the same rule and unchanged (entry 28, decision 5; lock section 5, 4.8)"
+ },
+ "neighbours": {
+  "n_per_rung": 32,
+  "n_periods": 2000,
+  "mid": 1000,
+  "ids": "<orbit id>|iso|r<rung number>|k<k>",
+  "worker": "the frozen run_regular_test.neighbour_work plus the linear excursion of label v2, as r3_workers.neighbour_work"
+ },
+ "recheck_tol": {
+  "k_step": 8,
+  "tol": 1e-15,
+  "ids_main": "<orbit id>|tol|r<rung number>|k<k>",
+  "ids_long": "<orbit id>|longtol|r<rung number>|k<k>",
+  "text": "main runs and long runs; changes no label; no bar"
+ },
+ "horizon": {
+  "window_decades_below": 0.75,
+  "window_decades_above": 0.5,
+  "max_nearest_rungs": 6,
+  "always": "both rungs of the crossing pair",
+  "nearest": "by abs(log10(rung / rho_50)), the lower rung on a tie",
+  "censored_at_2000": "no plan and no long run; planned and not scored",
+  "ids": "<orbit id>|long|r<rung number>|k<k>",
+  "worker": "a copy of the frozen run function without its block of spectral lines (r4_workers.py); same seed, rung number and draw index as the main run",
+  "h2_steps": [
+   [
+    2000,
+    8000
+   ],
+   [
+    8000,
+    32000
+   ]
+  ],
+  "h2_min_net_losses_first_step": 30,
+  "h3_inner_fraction_of_rho50": 0.5,
+  "conditions": {
+   "a": "4 x scored < 3 x planned",
+   "b": "20 x E > L",
+   "c": "50 x C > R",
+   "d": "a 2,000-period label of a long run differs from that of the main run"
+  }
+ },
+ "cost_rule": {
+  "ceiling_cpu_hours": 240.0,
+  "ceiling_text": "LOGBOOK.md entry 28, decision 1, and lock section 10 (the registered lock, SHA-256 beginning dfea75e3eefc, LOGBOOK.md entry 29): 240 CPU hours in place of 200 (1.2 x 196.2, the plan by the registered formula, rounded up to the next 10). The formula, the long-run factors and the order of cuts stay",
+  "recheck_factor": 0.13,
+  "long_factor_N2_N3": 20.8,
+  "long_factor_N1": 5.2,
+  "stage1_and_second_code_cpu_hours": 5.0,
+  "cuts": {
+   "1": "the horizon list of N1",
+   "2": "control U4",
+   "3": "the horizon lists of N2 and N3 from 24 to 16 orbits each",
+   "4": "the quota of N1 from 64 to 48",
+   "5": "the quota of N3 from 64 to 48"
+  },
+  "cuts_applied_before_the_freeze": [],
+  "cuts_applied_before_the_freeze_text": "the one switch for the cuts made from pilot timings: a list of {\"cut\": i, \"projected_cpu_hours\": h} in the registered order (a cut i needs every cut before it). r4_lib.effective_plan(cfg) derives every number from it: 1 removes the horizon list of N1; 2 means set U4 is not run; 3 sets the horizon lists of N2 and N3 to the earliest 16; 4 and 5 set the deciding quota to 48 (and the limit of condition 1 to 30). No other key of this file is edited for a cut",
+  "second_decision_point": "after the main runs of every set and before any long run: stage `cost` forms the projection of lock section 10 (PL-48) from timing.csv and the plan files and writes cost_after_main.json; only cuts 1 and 3 can be applied there"
+ },
+ "bars": {
+  "T1_abs_median_x_max": 0.25,
+  "T2_min_difference": 0.03,
+  "T2_min_spread_decades": 0.5,
+  "T2_second_form": "not registered in round 4 (LOGBOOK.md entry 27, decision 2); no key of this file can switch it on",
+  "T3_band": "per set: sets.<S>.t3.band",
+  "W_max_share": 0.1,
+  "W_min_orbits": 8,
+  "C_min_difference": 0.03,
+  "K_abs_median_x_max": 0.2,
+  "H1_min_median_change_dex": -0.05,
+  "near_pair_half_width_decades": 0.5,
+  "near_pair_tolerance": 1e-12,
+  "five_percent_rule": "20 x (orbits without a finite radius) > (deciding scored orbits plus failed predictions)",
+  "cap_clause_above_share": 0.5,
+  "W_multiplier_bins": [
+   1.01,
+   1.1,
+   2.0
+  ]
+ },
+ "uninformative": {
+  "condition_1_min_deciding_scored": {
+   "quota_64": 40,
+   "quota_48": 30,
+   "K_and_U4": 20
+  },
+  "condition_2_max_share_technical_failures": 0.1,
+  "condition_3": "N1, N2, N3 only: T1 of evaluation 1 is split"
+ },
+ "flags": {
+  "tail_share_at_top_rung_above": 0.1,
+  "ill_conditioned_factor": 1.5,
+  "large_displacement_threshold": 0.05,
+  "turns_band_edge": 40
+ },
+ "analysis": {
+  "n_boot": 10000,
+  "interval_level_percent": 95.0,
+  "seed": 20270111,
+  "streams": {
+   "orbits": "[seed, 1, set number]",
+   "cells": "[seed, 2, set number, cell-coordinate number]",
+   "shuffles": "[seed, 3, set number]",
+   "H2": "[seed, 4]",
+   "strata": "[seed, 5, set number, stratum number, level number]"
+  },
+  "set_numbers": {
+   "N1": 1,
+   "N2": 2,
+   "N3": 3,
+   "K": 4,
+   "U4": 5
+  },
+  "n_shuffles": 2000,
+  "seed_text": "Proposed by the interface agent and accepted by LOGBOOK.md entry 33, decision 11; the lock leaves the seeds and the cell coordinates of the intervals to the protocol (lock section 5, 'Intervals'). The protocol states them; none reads a pilot outcome",
+  "number_format": "as round 3 (r3_analyse._f): three decimals; a sign on medians of x, differences and changes; two decimals for factors and for spreads in decades; whole numbers for counts"
+ },
+ "fixed_readings": {
+  "one_radius_from_all_development_families": 0.1538635759366069,
+  "label_rule_fitted_on_pilot_orbits": {
+   "N1": null,
+   "N2": {
+    "x": [
+     [
+      "m_in",
+      "log10"
+     ],
+     [
+      "m_out",
+      "log10"
+     ],
+     [
+      "eps_in",
+      "id"
+     ]
+    ],
+    "intercept": -2.2588313434548284,
+    "coefficients": [
+     -0.27720282611279684,
+     -0.28244459396757005,
+     0.047820603990791334
+    ]
+   },
+   "N3": {
+    "x": [
+     [
+      "m_in",
+      "log10"
+     ],
+     [
+      "m_out",
+      "log10"
+     ],
+     [
+      "eps_in",
+      "id"
+     ]
+    ],
+    "intercept": -0.8600333622439622,
+    "coefficients": [
+     -0.08042194700006418,
+     0.46717976989938553,
+     0.512857972050098
+    ]
+   }
+  },
+  "text": "lock section 5 (4.6): both are fixed on the manifest before the freeze by other tasks. one_radius_from_all_development_families: a number; label_rule_fitted_on_pilot_orbits.<S> = {\"x\": [[column, transform], ...], \"intercept\": number, \"coefficients\": [numbers]} (log10 of the radius, linear in the transformed labels). Entered on 27 December 2026 (LOGBOOK.md entry 33, decisions 6 and 7): the radius from results/139_round4_freeze/one_radius.json (script experiments/139_round4_freeze/one_radius.py; development orbits only), the rules of N2 and N3 from results/139_round4_freeze/label_rule.json (script experiments/139_round4_freeze/label_rule_fit.py; fitted on the 16 in-scope pilot orbits of each family that entered the ladder rule; for N2 the two hierarchical in-scope pilot orbits did not enter). N1 is null: the set is not run. A test run refuses null for a set that is run"
+ },
+ "simulation_figures": {
+  "S1": {
+   "by_quota": {
+    "64": {
+     "sd": 0.04586042613437784,
+     "p_lo": 0.0,
+     "p_hi": 0.35675
+    },
+    "48": {
+     "sd": 0.05013941243122248,
+     "p_lo": 0.0,
+     "p_hi": 0.3553
+    }
+   }
+  },
+  "S2": {
+   "clause": "In simulation S2, on development families, rules that read only the labels of a family met the size bar and the order bar in these shares of the samples of 64 orbits: rules fitted on another sample of the family (a monotone function of one label, or a linear or quadratic fit of the labels), 0.00 to 0.93 over 26 cases and at least one half in 10 of them; a monotone function of one label fitted on the scored orbits themselves, up to 0.996."
+  },
+  "S5": {
+   "clause_K": null,
+   "clause_C": null,
+   "no_figure_by_the_rule_of_row_S5": {
+    "K": 0.00045,
+    "C": 0.9312
+   }
+  },
+  "S9": "results/134_round4_sims/S9_W_development/REPORT.md",
+  "text": "figures that fixed sentences carry (lock section 11). Layout: S1 = {\"by_quota\": {\"64\": {\"sd\": number, \"p_lo\": number or null, \"p_hi\": number or null}, \"48\": {...}}} (sd: the standard deviation of the difference in simulation S1 at that size; p_lo and p_hi: the two figures of the clause 'within 0.03 of the bar', both null when S1 holds no stand-in family in the clause window); S2 = {\"clause\": text}; S5 = {\"clause_K\": text or null, \"clause_C\": text or null, \"no_figure_by_the_rule_of_row_S5\": {\"K\": chance, \"C\": share}} (a clause when the rule of row S5 gives the sentence a figure; otherwise the figure of S5 under no_figure_by_the_rule_of_row_S5, and the analysis then prints that the rule gave no figure). Entered on 27 December 2026 from s1_summary.json, s2_summary.json and s5_summary.json of results/134_round4_sims/ (LOGBOOK.md entry 33, decisions 1, 3 and 4; the words of the S2 clause are those of decision 3; by the rule of row S5 neither control sentence carries a figure, so both clauses of S5 are null); a test run refuses while an entry that a set in the plan needs is missing"
+ },
+ "order_of_sets": [
+  "K",
+  "U4",
+  "N2",
+  "N3",
+  "N1"
+ ],
+ "sets": {
+  "K": {
+   "plays": "K",
+   "status": "seen; control of the pipeline",
+   "list": {
+    "source": "served_list",
+    "served_by": "experiments/131_round4_families/r4f_lists.py: served_checked(key, 'test', sha256, labels_sha256); the candidates block of the same file gives the draw order and the states not_built and not_closed",
+    "key": "K",
+    "kind": "test",
+    "file": "results/131_round4_families/lists/K_test_records.json",
+    "sha256": "dc8692f8849b47c030c7b36a90468a699eeac87bb7a39cd3058151bbdf80153e",
+    "labels_file": "results/131_round4_families/labels/K_test_labels.jsonl",
+    "labels_sha256": "72a7d222b3b8b8c3404ca070f6ead62d5c4ee897ae2517932b02bf784ab0f242",
+    "n_candidates": 300,
+    "id_prefix": "r4k-T"
+   },
+   "quota": {
+    "deciding": 32,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 40
+   },
+   "labels": {
+    "columns": [
+     "beta",
+     "q",
+     "e"
+    ],
+    "given_keys": [
+     "beta",
+     "q_m3_over_m2",
+     "eccentricity"
+    ]
+   },
+   "strata": {
+    "beta_band": {
+     "column": "beta",
+     "edges": [
+      0.08,
+      0.12
+     ],
+     "levels": [
+      "0.08 to 0.12",
+      "the rest"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     1e-05,
+     1.78e-05,
+     3.16e-05,
+     5.62e-05,
+     0.0001,
+     0.000178,
+     0.000316,
+     0.000562,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00562,
+     0.01,
+     0.0178,
+     0.0316,
+     0.0562,
+     0.1
+    ],
+    "text": "the 17 rungs of set L of round 3 (lock section 9.3)"
+   },
+   "horizon": null,
+   "bars": [
+    "control_K",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "beta",
+     "e"
+    ]
+   ]
+  },
+  "U4": {
+   "plays": "U4",
+   "status": "seen; control for bar C",
+   "list": {
+    "source": "served_list",
+    "served_by": "experiments/131_round4_families/r4f_lists.py: served_checked(key, 'test', sha256, labels_sha256); the candidates block of the same file gives the draw order and the states not_built and not_closed",
+    "key": "U4",
+    "kind": "test",
+    "file": "results/131_round4_families/lists/U4_test_records.json",
+    "sha256": "51c4511812659a7ecf2cce129e2326c25cec627336f26292192658eeb888dab6",
+    "labels_file": "results/131_round4_families/labels/U4_test_labels.jsonl",
+    "labels_sha256": "9633362e0a5c85aa2a6915c5d9bbf808f5895bd48e8be98aeebf5253e2f2083f",
+    "n_candidates": 200,
+    "id_prefix": "r4u4-T"
+   },
+   "quota": {
+    "deciding": 32,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 160
+   },
+   "labels": {
+    "columns": [
+     "q_in",
+     "q_out",
+     "X"
+    ],
+    "given_keys": [
+     "q_in_m3_over_m2",
+     "q_out_m1_over_pair",
+     "X_nominal_period_ratio"
+    ]
+   },
+   "strata": {
+    "X_band": {
+     "column": "X",
+     "edges": [
+      3.0,
+      4.0,
+      5.5,
+      7.0,
+      9.0
+     ],
+     "levels": [
+      "3 to 4",
+      "4 to 5.5",
+      "5.5 to 7",
+      "7 to 9"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "config",
+    "rho_ladder": [
+     0.0001,
+     0.000316,
+     0.001,
+     0.00178,
+     0.00316,
+     0.00422,
+     0.00562,
+     0.0075,
+     0.01,
+     0.0133,
+     0.0178,
+     0.0237,
+     0.0316,
+     0.0422,
+     0.0562,
+     0.075,
+     0.1,
+     0.133,
+     0.178,
+     0.237,
+     0.316,
+     0.422,
+     0.562
+    ],
+    "text": "the ladder of set U of round 3 from 1e-4, 23 rungs (lock section 9.3)"
+   },
+   "horizon": null,
+   "bars": [
+    "C",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "X",
+     "q_in"
+    ]
+   ]
+  },
+  "N2": {
+   "plays": "N2",
+   "status": "not seen; partial claim",
+   "list": {
+    "source": "served_list",
+    "served_by": "experiments/131_round4_families/r4f_lists.py: served_checked(key, 'test', sha256, labels_sha256); the candidates block of the same file gives the draw order and the states not_built and not_closed",
+    "key": "N2",
+    "kind": "test",
+    "file": "results/131_round4_families/lists/N2_test_records.json",
+    "sha256": "76e4dd826cba2147a85e4a54312d3c84eb9edc3bad664a32d1efe60365023aa0",
+    "labels_file": "results/131_round4_families/labels/N2_test_labels.jsonl",
+    "labels_sha256": "853569cf201cdf8bea49da1ead40a5e55324c38e89914e4ae362fd356d33ce34",
+    "n_candidates": 400,
+    "id_prefix": "r4n2-T"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 8,
+    "hierarchical_in_scope": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 400,
+    "hierarchical_in_scope": 0
+   },
+   "quota_text": "deciding = in scope and not hierarchical. hierarchical_in_scope has the search limit 0: it is never waited for, and its orbits met before the walk stops are taken up to 16",
+   "hierarchy": {
+    "rule": "experiments/131_round4_families/N2_HIERARCHY_RULE.md",
+    "code": "experiments/131_round4_families/n2_hierarchy.py: hierarchy(record)",
+    "columns": {
+     "hierarchical": "hierarchical",
+     "h": "h_min_outer_over_inner",
+     "near_threshold": "near_threshold",
+     "light_pair_turns_in_rotating_frame": "light_pair_turns_in_rotating_frame"
+    }
+   },
+   "labels": {
+    "columns": [
+     "m_in",
+     "m_out",
+     "eps_in"
+    ],
+    "given_keys": [
+     "m_in",
+     "m_out",
+     "eps_in"
+    ]
+   },
+   "t3": {
+    "band": 0.06,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "LOGBOOK.md entry 27, decision 1: the smallest allowed band at which every null of simulation S3 reads 'level' in at least 16,000 of 20,000 samples on both stand-in families, at the quota that is run; if there is none, the words are withdrawn. Simulation S3 has been run (results/134_round4_sims/S3/s3_band.json, band_per_quota): the band is 0.06 at 64 orbits and the words 'ahead' and 'behind' are kept; entered by LOGBOOK.md entry 33, decision 8. A test run refuses null",
+    "rule_Q": {
+     "design": "quadratic_plus_sign",
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "abs"
+      ]
+     ],
+     "sign": [
+      "eps_in",
+      "sign"
+     ],
+     "n_coefficients": 12
+    },
+    "rule_N": {
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "id"
+      ]
+     ],
+     "k": 6
+    }
+   },
+   "strata": {
+    "eps_sign": {
+     "column": "eps_in",
+     "levels": [
+      "negative",
+      "positive"
+     ]
+    },
+    "abs_eps_band": {
+     "column": "eps_in",
+     "transform": "abs",
+     "edges": [
+      0.4
+     ],
+     "levels": [
+      "below 0.40",
+      "from 0.40"
+     ]
+    },
+    "closest_pair": {
+     "levels": [
+      "12",
+      "13",
+      "23"
+     ],
+     "text": "the pair with the smallest largest separation over one period (r4f_lib.describe, key close_pair)"
+    }
+   },
+   "ladder": {
+    "source": "pilot_ladder_file",
+    "file": "results/133_round4_pilot/pilot/ladder_result.json",
+    "sha256": "19187c76ad20de42ad5b93f4fdf57f2d6b06d4f159562c2df3c5fa26cd59facb",
+    "family": "N2",
+    "read": "families[i].ladder of the entry with families[i].family == family, and nothing else of the file; null there means the set is not run",
+    "sha256_text": "the ladder script has been run (LOGBOOK.md entry 31, which gives this SHA-256 for the ladder file); entered before the freeze by LOGBOOK.md entry 33, decision 15; a test run refuses null and refuses a file with another SHA-256"
+   },
+   "horizon": {
+    "first_n": 24,
+    "n_periods": 32000,
+    "horizons": [
+     2000,
+     4000,
+     8000,
+     16000,
+     32000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W_not_testable_by_rule"
+   ],
+   "cell_coords": [
+    [
+     "m_in",
+     "eps_in"
+    ]
+   ]
+  },
+  "N3": {
+   "plays": "N3",
+   "status": "extrapolation within the construction of set U; in no pattern",
+   "list": {
+    "source": "served_list",
+    "served_by": "experiments/131_round4_families/r4f_lists.py: served_checked(key, 'test', sha256, labels_sha256); the candidates block of the same file gives the draw order and the states not_built and not_closed",
+    "key": "N3",
+    "kind": "test",
+    "file": "results/131_round4_families/lists/N3_test_records.json",
+    "sha256": "fbf318f3c191c27360a0d755a76da8796fd7d315e194db8d8a235d734f855c1b",
+    "labels_file": "results/131_round4_families/labels/N3_test_labels.jsonl",
+    "labels_sha256": "70a4e6478adc0d051f7991b71db9fedb06b369913ca1a91e0bd62df2070d53d4",
+    "n_candidates": 1500,
+    "id_prefix": "r4n3-T"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 100
+   },
+   "labels": {
+    "columns": [
+     "resonance",
+     "m_in",
+     "m_out",
+     "eps_in",
+     "sign_out",
+     "side"
+    ],
+    "given_keys": [
+     "resonance",
+     "m_in",
+     "m_out",
+     "eps_in",
+     "sign_out",
+     "side"
+    ]
+   },
+   "t3": {
+    "band": 0.06,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "LOGBOOK.md entry 27, decision 1: the smallest allowed band at which every null of simulation S3 reads 'level' in at least 16,000 of 20,000 samples on both stand-in families, at the quota that is run; if there is none, the words are withdrawn. Simulation S3 has been run (results/134_round4_sims/S3/s3_band.json, band_per_quota): the band is 0.06 at 64 orbits and the words 'ahead' and 'behind' are kept; entered by LOGBOOK.md entry 33, decision 8. A test run refuses null",
+    "rule_Q": {
+     "design": "linear_class_signs",
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "abs"
+      ]
+     ],
+     "class": {
+      "column": "resonance",
+      "levels": [
+       "2:1",
+       "3:1",
+       "3:2"
+      ],
+      "indicators_for": [
+       "3:1",
+       "3:2"
+      ]
+     },
+     "signs": [
+      [
+       "eps_in",
+       "sign"
+      ],
+      [
+       "sign_out",
+       "id"
+      ],
+      [
+       "side",
+       "id"
+      ]
+     ],
+     "n_coefficients": 9
+    },
+    "rule_N": {
+     "x": [
+      [
+       "m_in",
+       "log10"
+      ],
+      [
+       "m_out",
+       "log10"
+      ],
+      [
+       "eps_in",
+       "id"
+      ]
+     ],
+     "k": 6,
+     "within_class": "resonance",
+     "within_class_min_fitted": 7
+    }
+   },
+   "strata": {
+    "resonance": {
+     "column": "resonance",
+     "levels": [
+      "2:1",
+      "3:1",
+      "3:2"
+     ]
+    }
+   },
+   "ladder": {
+    "source": "pilot_ladder_file",
+    "file": "results/133_round4_pilot/pilot/ladder_result.json",
+    "sha256": "19187c76ad20de42ad5b93f4fdf57f2d6b06d4f159562c2df3c5fa26cd59facb",
+    "family": "N3",
+    "read": "families[i].ladder of the entry with families[i].family == family, and nothing else of the file; null there means the set is not run",
+    "sha256_text": "the ladder script has been run (LOGBOOK.md entry 31, which gives this SHA-256 for the ladder file); entered before the freeze by LOGBOOK.md entry 33, decision 15; a test run refuses null and refuses a file with another SHA-256"
+   },
+   "horizon": {
+    "first_n": 24,
+    "n_periods": 32000,
+    "horizons": [
+     2000,
+     4000,
+     8000,
+     16000,
+     32000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "m_in",
+     "eps_in"
+    ]
+   ]
+  },
+  "N1": {
+   "plays": "N1",
+   "status": "not seen; strongest claim",
+   "list": {
+    "source": "served_list",
+    "served_by": "experiments/131_round4_families/r4f_lists.py: served_checked(key, 'test', sha256, labels_sha256); the candidates block of the same file gives the draw order and the states not_built and not_closed",
+    "key": "N1",
+    "kind": "test",
+    "file": "results/131_round4_families/lists/N1_test_records.json",
+    "sha256": "d5fe146a052773f3ee9361d9c483e57d7b5708c72059bafcc58200116a00c309",
+    "labels_file": "results/131_round4_families/labels/N1_test_labels.jsonl",
+    "labels_sha256": "9b763bb9284cfb1520c00aac8b4f6fa9f11aa346c1c370e0260926bbd15f897d",
+    "n_candidates": 320,
+    "id_prefix": "r4n1-T"
+   },
+   "gate": {
+    "met": false,
+    "criterion_text": "criterion b: 19 of 768, fails from 16",
+    "text": "the horseshoe gate (lock section 8.3). met: true or false, entered by the coordinator before the freeze from the gate result; criterion_text: the slot {criterion} of lock section 6, filled when met is false, in one of its three forms: 'criterion {letter}: {count} of {768 or 192}, fails from {limit}' for each criterion that failed, in the order a to e, joined by '; '; or 'criterion b on the 16 in-scope pilot orbits: {count} of 6,144, fails from 123'; or 'the gate runs did not end within the registered number of starts'. Another text is refused. null: a test run refuses. With met = false the set is not run and every stage of N1 writes not_run.json and ends; the ladder checksum and the T3 entries of N1 are still needed, and the ladder file must then hold no ladder for N1"
+   },
+   "quota": {
+    "deciding": 64,
+    "linearly_unstable": 8
+   },
+   "search_limits": {
+    "linearly_unstable": 320
+   },
+   "labels": {
+    "columns": [
+     "mu_in",
+     "mu_out",
+     "c"
+    ],
+    "given_keys": [
+     "mu_in",
+     "mu_out",
+     "c"
+    ]
+   },
+   "t3": {
+    "band": 0.06,
+    "allowed": [
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.08
+    ],
+    "words_ahead_and_behind_withdrawn": false,
+    "text": "LOGBOOK.md entry 27, decision 1: the smallest allowed band at which every null of simulation S3 reads 'level' in at least 16,000 of 20,000 samples on both stand-in families, at the quota that is run; if there is none, the words are withdrawn. Simulation S3 has been run (results/134_round4_sims/S3/s3_band.json, band_per_quota): the band is 0.06 at 64 orbits and the words 'ahead' and 'behind' are kept; entered by LOGBOOK.md entry 33, decision 8. Set N1 is not run (LOGBOOK.md entry 30); the same entry stands here because the check of the config asks for it. A test run refuses null",
+    "rule_Q": {
+     "design": "quadratic",
+     "x": [
+      [
+       "mu_in",
+       "log10"
+      ],
+      [
+       "mu_out",
+       "log10"
+      ],
+      [
+       "c",
+       "id"
+      ]
+     ],
+     "n_coefficients": 10
+    },
+    "rule_N": {
+     "x": [
+      [
+       "mu_in",
+       "log10"
+      ],
+      [
+       "mu_out",
+       "log10"
+      ],
+      [
+       "c",
+       "id"
+      ]
+     ],
+     "k": 6
+    }
+   },
+   "strata": {
+    "c_band": {
+     "column": "c",
+     "edges": [
+      0.3,
+      0.45
+     ],
+     "levels": [
+      "below 0.30",
+      "0.30 to 0.45",
+      "above 0.45"
+     ]
+    }
+   },
+   "not_closed_bands": {
+    "c": [
+     0.3,
+     0.45
+    ],
+    "period": [
+     250.0,
+     450.0
+    ],
+    "text": "the clause of lock section 6 on the built candidates that are not closed, by band of c and by period"
+   },
+   "ladder": {
+    "source": "pilot_ladder_file",
+    "file": "results/133_round4_pilot/pilot/ladder_result.json",
+    "sha256": "19187c76ad20de42ad5b93f4fdf57f2d6b06d4f159562c2df3c5fa26cd59facb",
+    "family": "N1",
+    "read": "families[i].ladder of the entry with families[i].family == family, and nothing else of the file; null there means the set is not run",
+    "sha256_text": "the ladder script has been run (LOGBOOK.md entry 31, which gives this SHA-256 for the ladder file); entered before the freeze by LOGBOOK.md entry 33, decision 15; a test run refuses null and refuses a file with another SHA-256. For N1 the file holds no ladder: the set is not run"
+   },
+   "horizon": {
+    "first_n": 8,
+    "n_periods": 8000,
+    "horizons": [
+     2000,
+     4000,
+     8000
+    ]
+   },
+   "bars": [
+    "T1",
+    "T2",
+    "T3",
+    "W"
+   ],
+   "cell_coords": [
+    [
+     "mu_in",
+     "c"
+    ]
+   ]
+  }
+ }
+}

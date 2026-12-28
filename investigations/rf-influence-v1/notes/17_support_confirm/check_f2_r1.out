@@ -1,0 +1,31 @@
+DEVELOPMENT PHASE (label prefreeze-confirm). Made-up inputs only, no orbit: the tie rule (coldread-F2) and the pattern rule (repairs-R1) of r3_analyse.py now against the snapshot taken before the fixes. Nothing here is a test result.
+versions: r3_analyse 2.2 | r3_analyse 2.1 (development phase; binding once listed in the round-3 manifest)
+  SEED: old 20261231 new 20261231 equal True
+  N_BOOT: old 10000 new 10000 equal True
+  N_PERM: old 2000 new 2000 equal True
+  MAX_SHARE_OUTSIDE_LADDER: old 0.3333333333333333 new 0.3333333333333333 equal True
+  MAX_SHARE_TECHNICAL: old 0.1 new 0.1 equal True
+  MAX_SHARE_NO_RADIUS: old 0.05 new 0.05 equal True
+  MIN_NEIGHBOURS_SHARE: old 1.0 new 1.0 equal True
+  NEIGHBOURS_PER_RUNG: old 32 new 32 equal True
+  NEAR_HALF_DECADE: old 0.5 new 0.5 equal True
+  CELLS_PER_SIDE: old 4 new 4 equal True
+  PRIMARY: old 'PE' new 'PE' equal True
+  SINGLE: old 'C0' new 'C0' equal True
+  COMPARATOR: old 'rho_S2' new 'rho_S2' equal True
+REGISTERED designs equal (old vs new): False
+bars: 12 {'A': [('A1', 'diff_P_C0', '>=', 0.1), ('A2', 'abs_median_x_P', '<=', 0.1)], 'D': [('D1', 'abs_median_x_P', '<=', 0.15), ('D2', 'half_width_x_P', '<=', 0.14), ('D3', 'ratio_half_width_x_P_to_radii', '<=', 0.8)], 'C2': [('C2-1', 'abs_median_x_P', '<=', 0.2), ('C2-2', 'diff_P_C0', '>=', 0.03)], 'L': [('L1', 'abs_median_x_P', '<=', 0.2), ('L2', 'diff_P_C0', '>=', 0.03)], 'H': [('H1', 'abs_median_x_P', '<=', 0.25)], 'U': [('U1', 'abs_median_x_P', '<=', 0.3), ('U2', 'diff_P_C0', '>=', 0.03)]}
+combinations: 2916
+patterns new: {'all sets': 1, 'seen families only': 3, 'mixed': 2909, 'catalogue families only': 1, 'none': 1, 'incomplete': 1}
+patterns old: {'all sets': 1, 'seen families only': 3, 'mixed': 2895, 'catalogue families only': 15, 'none': 1, 'incomplete': 1}
+old 'catalogue families only': 15; with L or H met or U level only: 9; with L or H met or U level only or U uninformative: 12; moved to another pattern now: 14 Counter({'mixed': 14, 'catalogue families only': 1})
+pattern changes old -> new: Counter({('catalogue families only', 'mixed'): 14})
+the one remaining combination: [{'A': 'met', 'A-orbit': 'met', 'D': 'met', 'C2': 'met', 'L': 'not met', 'H': 'not met', 'U': 'not met'}]
+  [all sets] 'at least half' True; braces left False
+  [seen families only] 'at least half' True; braces left False
+  [catalogue families only] 'at least half' True; braces left False
+  [none] 'at least half' True; braces left False
+F2: 41999 made-up weight vectors; new verdict differs from exact fractions in 0 cases; largest |new - old| of diff_P_C0 1.11e-16; every other bar statistic identical bit for bit
+  exact ties of the bar 0.1: 164; counted as met by the old code 35, by the new code 164
+  exact ties of the bar 0.03: 8; counted as met by the old code 6, by the new code 8
+the case of the finding (12, 2, 100): old formula False new formula True

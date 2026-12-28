@@ -1,0 +1,11 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze): output of the pre-freeze trial of the test-run path; development orbits only; nothing here is a test result.
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorT
+configfile: pytest.ini
+collected 39 items
+
+experiments/112_round3_stats/test_r3_analyse.py ........................ [ 61%]
+...............                                                          [100%]
+
+============================== 39 passed in 1.85s ==============================

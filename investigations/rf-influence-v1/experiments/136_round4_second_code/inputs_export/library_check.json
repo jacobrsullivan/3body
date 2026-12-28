@@ -1,0 +1,265 @@
+{
+ "what": "rows of dev_prep.jsonl handed to the library's predict, against dev_per_orbit.csv; relative differences and counts only",
+ "library_sha256_of_the_bytes_run": "52fc9363a9b28b1fb09b9caf454e3c99a16af40be70256bd165c4eea74f0b7b6",
+ "library_sha256_after_the_run": "52fc9363a9b28b1fb09b9caf454e3c99a16af40be70256bd165c4eea74f0b7b6",
+ "inputs_sha256": "ac008fcbd474d02ff80a1a9714cf8d7170778898017f1604623aa4ff2336cef3",
+ "table_sha256": "ad2c4c7cc5e6d978ece5d8f7fd14667898e9687433beb8bf3fe0fb734b8bbd9b",
+ "orbits_run": 26,
+ "orbits_per_set": {
+  "A": 2,
+  "D": 2,
+  "C2": 2,
+  "L": 2,
+  "H": 2,
+  "U": 2,
+  "devA": 2,
+  "devD": 2,
+  "devC2": 2,
+  "devC2p": 2,
+  "devR2b": 2,
+  "devL": 2,
+  "devH": 2
+ },
+ "orbits_with_an_error": 0,
+ "orbits_with_every_key_equal_as_written": 26,
+ "largest_relative_difference_over_all_orbits_and_keys": 0.0,
+ "keys_compared_per_orbit": [
+  63
+ ],
+ "per_orbit": [
+  {
+   "id": "A#042",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "A#085",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "D#032",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "D#064",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "C2#032",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "C2#064",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "L#021",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "L#042",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "H#021",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "H#042",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "U#021",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "U#042",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devA#039",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devA#078",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devD#008",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devD#017",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devC2#014",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devC2#028",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devC2p#004",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devC2p#008",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devR2b#012",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devR2b#024",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devL#018",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devL#036",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devH#017",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  },
+  {
+   "id": "devH#035",
+   "run": "ok",
+   "status_of_the_prediction": "radius",
+   "keys_compared": 63,
+   "keys_that_are_numbers_with_a_fraction": 30,
+   "keys_not_equal_as_written": [],
+   "largest_relative_difference": 0.0
+  }
+ ]
+}

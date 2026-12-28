@@ -1,0 +1,51 @@
+DEVELOPMENT PHASE: development orbits only; nothing here is a test result.
+
+[1] bar statistics on the in-scope development orbits: this code / r3_analyse.py
+  A: n 117; near pairs 234; P 0.8504 / 0.8504; C0 0.6709 / 0.6709; median x -0.0235 / -0.0235; half width 0.1642 / 0.1642
+  D: n 26; near pairs 67; P 0.8507 / 0.8507; C0 0.8060 / 0.8060; median x -0.0852 / -0.0852; half width 0.0848 / 0.0848
+  C2: n 42; near pairs 84; P 0.8571 / 0.8571; C0 0.7262 / 0.7262; median x -0.1291 / -0.1291; half width 0.1202 / 0.1202
+  L: n 55; near pairs 220; P 0.8136 / 0.8136; C0 0.7045 / 0.7045; median x -0.0180 / -0.0180; half width 0.1952 / 0.1952
+  H: n 53; near pairs 406; P 0.8054 / 0.8054; C0 0.8276 / 0.8276; median x -0.1177 / -0.1177; half width 0.2343 / 0.2343
+
+[2] near pairs per orbit on the registered ladders
+  ladder A and C2: radius inside the ladder: 1 to 2 near pairs; radius below the ladder (coded): 1; above (coded): 1
+  ladder D: radius inside the ladder: 3 to 5 near pairs; radius below the ladder (coded): 1; above (coded): 1
+  ladder L: radius inside the ladder: 3 to 4 near pairs; radius below the ladder (coded): 1; above (coded): 1
+  ladder H: radius inside the ladder: 2 to 8 near pairs; radius below the ladder (coded): 1; above (coded): 1
+  ladder U: radius inside the ladder: 2 to 8 near pairs; radius below the ladder (coded): 1; above (coded): 1
+
+[3] P minus C0: pairs pooled (registered) / mean of the per-orbit shares
+  A: pairs per orbit (count of orbits with 0, 1, 2, ... pairs) [0, 0, 117]; +0.179 / +0.179
+  C2: pairs per orbit (count of orbits with 0, 1, 2, ... pairs) [0, 0, 42]; +0.131 / +0.131
+  L: pairs per orbit (count of orbits with 0, 1, 2, ... pairs) [0, 0, 0, 0, 55]; +0.109 / +0.109
+  D: pairs per orbit (count of orbits with 0, 1, 2, ... pairs) [0, 0, 12, 13, 1]; +0.045 / +0.003
+  H: pairs per orbit (count of orbits with 0, 1, 2, ... pairs) [0, 0, 0, 0, 1, 0, 2, 10, 40]; -0.022 / -0.008
+
+[4] rules that use the family parameters and nothing of the dynamics of the single orbit
+  hier114 development set (53 orbits, 406 near pairs): share of near pairs right: P 0.805; one refitted radius (C0) 0.828; one radius refitted in each band of X 0.909; power law in X fitted to the same radii (exponent 0.71) 0.882; the same fitted with the scored orbit left out 0.877
+  rank correlation: rho_50 with X 0.896; P with X 0.868; x of P with X -0.710
+  Lagrange development set (55 orbits): P 0.814; C0 0.705; linear fit of log rho_50 on (beta, e, log q) with the scored orbit left out 0.773
+
+[5] bar H1 with the composition in X of the opening candidates of the H test list (X of the candidates only)
+  H: 1200 candidates, 82 exclusion entries, candidates equal to an entry within 1e-9: 0; nearest 0.0229
+  bands of X among the 66 opening candidates [13, 15, 11, 27] (development set: [9, 11, 15, 18]); plain draw: H1 met by P 1.000, by C3 1.000; median x of P, 5 % / 50 % / 95 %: [-0.142, -0.127, -0.115]
+  bands of X among the 66 opening candidates [13, 15, 11, 27] (development set: [9, 11, 15, 18]); two-stage draw: H1 met by P 1.000, by C3 1.000; median x of P, 5 % / 50 % / 95 %: [-0.155, -0.127, -0.113]
+
+[6] set L: parameters of the test candidates only
+  L: 480 candidates, 227 exclusion entries, exact matches 0, smallest distance in the unit box 0.00252
+  share of all test candidates with beta from 0.08 to 0.12: 0.0396 (in-scope development orbits in the band: 12 of 55)
+
+[7] hier114 development orbits with a radius between 0.0316 and 0.1 on the fine ladder, read again from the two rungs 0.0316 and 0.1 alone
+  n = 8; log10(two-rung radius / fine-ladder radius): median -0.061, range -0.141 to +0.100
+
+[8] set D (R3, 26 in-scope orbits), no share-curve model: the radii of the orbits measured on nine rungs moved up by a fixed amount
+  orbits measured on nine rungs (top rung 0.1): 12; on thirteen: 14; median x of P: -0.152 and -0.030
+  shift +0.000 dex: half width of log rho_50 0.155; both D bars met, plain / two-stage draw: P 1.000 / 0.903; C3 0.004 / 0.091
+  shift +0.030 dex: half width of log rho_50 0.140; both D bars met, plain / two-stage draw: P 0.999 / 0.927; C3 0.287 / 0.310
+  shift +0.061 dex: half width of log rho_50 0.125; both D bars met, plain / two-stage draw: P 1.000 / 0.974; C3 0.965 / 0.696
+  shift +0.080 dex: half width of log rho_50 0.115; both D bars met, plain / two-stage draw: P 1.000 / 0.993; C3 0.994 / 0.848
+
+[9] conclude() of r3_analyse.py with made-up verdicts (no data)
+  L uninformative, H uninformative, U met -> pattern 'catalogue families only'; the sentence ends: ...2,000 periods, for the three families of repeating orbits from the catalogue on which it was built, and not beyond them.
+  L met, H uninformative, U met -> pattern 'catalogue families only'; the sentence ends: ...2,000 periods, for the three families of repeating orbits from the catalogue on which it was built, and not beyond them.
+  A not met, every other set uninformative -> pattern 'none'; the sentence ends: ...e; L: uninformative; H: uninformative; U: uninformative). The rule in its registered form is not supported by this test.

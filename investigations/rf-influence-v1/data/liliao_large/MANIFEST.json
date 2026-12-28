@@ -1,0 +1,250 @@
+{
+ "source": "liliao_large",
+ "repository": "https://github.com/sjtu-liao/three-body",
+ "branch": "main",
+ "repository_head_commit_at_retrieval": "b96b0193579a9952299d710ed616f529bb7cf898",
+ "repository_head_commit_date": "2026-02-15T11:11:59Z",
+ "user_agent": "research-client/1.0",
+ "tool": "curl -sL",
+ "skipped": [
+  {
+   "path": "roadmap/Model/case1_model.h5",
+   "bytes": 84151736,
+   "reason": "trained model binary larger than 20 MB"
+  },
+  {
+   "path": "roadmap/Model/case2_model.h5",
+   "bytes": 84151776,
+   "reason": "trained model binary larger than 20 MB"
+  },
+  {
+   "path": "paper/2017-SCPMA-3body.pdf, paper/2018-PASJ-3body.pdf, paper/2019-NA-3body.pdf, *.md, data/, unequal-mass-data/, free-fall-data/, readme_gif/",
+   "reason": "belong to other catalogues of the same repository (source liliao_planar) or are pictures"
+  }
+ ],
+ "files": [
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/README.md",
+   "local_path": "data/raw/liliao_large/README.md",
+   "bytes": 26782,
+   "sha256": "69492d406dd2f1e79ccb361811d83ea01e2b31b0e458b226316aa095ce470c55",
+   "retrieved_utc": "2026-12-24T15:17:27Z",
+   "http_status": 200,
+   "description": "repository README (describes every data set; no licence text)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/README.md"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/non-hierarchical-3b-supplementary_data.txt",
+   "local_path": "data/raw/liliao_large/non-hierarchical-3b-supplementary_data.txt",
+   "bytes": 14222440,
+   "sha256": "9c06eedc41b537b2ed926217cdf149d9f808a21866148ea3d89b9eb3c6069fd4",
+   "retrieved_utc": "2026-12-24T15:17:29Z",
+   "http_status": 200,
+   "description": "subset nonhier135445: 135,445 planar orbits with S/U flag (Li, Li & Liao 2021)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/non-hierarchical-3b-supplementary_data.txt"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/initial-condition-of-3D-periodic-orbits.txt",
+   "local_path": "data/raw/liliao_large/initial-condition-of-3D-periodic-orbits.txt",
+   "bytes": 1469464,
+   "sha256": "a52eb43ec9dc2ef52e931f0e3cdc7708401093ad12c1088345be918b01164eda",
+   "retrieved_utc": "2026-12-24T15:17:30Z",
+   "http_status": 200,
+   "description": "subset spatial10059: 10,059 three-dimensional orbits with S/U flag (Li & Liao 2025/2026)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/initial-condition-of-3D-periodic-orbits.txt"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/initial-condition-of-piano-trio-orbits-of-3D-three-body-problem.txt",
+   "local_path": "data/raw/liliao_large/initial-condition-of-piano-trio-orbits-of-3D-three-body-problem.txt",
+   "bytes": 40724,
+   "sha256": "58bef1e409af41906f2a2ecf4b555898fb70efcd6d139cc439f6402e889f9bf0",
+   "retrieved_utc": "2026-12-24T15:17:30Z",
+   "http_status": 200,
+   "description": "subset pianotrio: 273 rows, all also in the 3D file",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/initial-condition-of-piano-trio-orbits-of-3D-three-body-problem.txt"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/topological-sequences-of-3D-periodic-orbits.txt",
+   "local_path": "data/raw/liliao_large/topological-sequences-of-3D-periodic-orbits.txt",
+   "bytes": 3216615,
+   "sha256": "f77143764bb5688e5ae0cc9bc2f3d3b5aa7f1f6dbbeae3a60415d4bb9b1e1549",
+   "retrieved_utc": "2026-12-24T15:17:31Z",
+   "http_status": 200,
+   "description": "symbol sequences for the 10,059 3D orbits (joined into given[...] of spatial10059)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/topological-sequences-of-3D-periodic-orbits.txt"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Code/ANN_3body.py",
+   "local_path": "data/raw/liliao_large/roadmap/Code/ANN_3body.py",
+   "bytes": 1269,
+   "sha256": "3873af3d40e01e7fa93d4e99ca1faee58fc4dc0202b9c9f2098ee1b90b8a08c0",
+   "retrieved_utc": "2026-12-24T15:17:31Z",
+   "http_status": 200,
+   "description": "authors' training script (documents column use of the periodic-orbit files); not executed",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Code/ANN_3body.py"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Code/Classify_orbit.py",
+   "local_path": "data/raw/liliao_large/roadmap/Code/Classify_orbit.py",
+   "bytes": 2470,
+   "sha256": "bac7b2777bd1a2845444b717cc73c305ec9cc9ab8122c98e04243e9bb3374c5e",
+   "retrieved_utc": "2026-12-24T15:17:31Z",
+   "http_status": 200,
+   "description": "authors' classifier script (documents the classification files); not executed",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Code/Classify_orbit.py"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Code/Eval_3body.py",
+   "local_path": "data/raw/liliao_large/roadmap/Code/Eval_3body.py",
+   "bytes": 903,
+   "sha256": "b808ce1b4b3988ca06d950f3668488a658846cb3755a8704c7bd6361b2435ad7",
+   "retrieved_utc": "2026-12-24T15:17:32Z",
+   "http_status": 200,
+   "description": "authors' prediction script; not executed",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Code/Eval_3body.py"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Data/case1_classification.dat",
+   "local_path": "data/raw/liliao_large/roadmap/Data/case1_classification.dat",
+   "bytes": 703508,
+   "sha256": "c48c05ad2ae06c85dc3fa66586cd505f389486fb2b65b8fb5bceaa8a127acae9",
+   "retrieved_utc": "2026-12-24T15:17:32Z",
+   "http_status": 200,
+   "description": "case 1: 32,278 mass points with one-hot class (stable periodic / unstable periodic / non-periodic)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Data/case1_classification.dat"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Data/case1_periodic_orbit.dat",
+   "local_path": "data/raw/liliao_large/roadmap/Data/case1_periodic_orbit.dat",
+   "bytes": 3935250,
+   "sha256": "0f0fb087ccf42ce8a25f13a558ff85c15518c5bfa80d4517255cc9e5d1695064",
+   "retrieved_utc": "2026-12-24T15:17:33Z",
+   "http_status": 200,
+   "description": "subset roadmap_case1: 29,150 relative periodic orbits, theta = 0.383160887655628",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Data/case1_periodic_orbit.dat"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Data/case2_classification.dat",
+   "local_path": "data/raw/liliao_large/roadmap/Data/case2_classification.dat",
+   "bytes": 868874,
+   "sha256": "21a4dc09e9cab20243f688c06d0facbaf1fe554894957d7f39802604a669fbec",
+   "retrieved_utc": "2026-12-24T15:17:33Z",
+   "http_status": 200,
+   "description": "case 2: 41,795 mass points with one-hot class",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Data/case2_classification.dat"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Data/case2_periodic_orbit.dat",
+   "local_path": "data/raw/liliao_large/roadmap/Data/case2_periodic_orbit.dat",
+   "bytes": 4911554,
+   "sha256": "804af871f27ddec9e10372dc6b5ea5e7db3a0897c9ddbcd079bfe192de27354a",
+   "retrieved_utc": "2026-12-24T15:17:35Z",
+   "http_status": 200,
+   "description": "subset roadmap_case2: 35,895 relative periodic orbits, theta = 0.0105056462558377, 0/1 stability flag",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Data/case2_periodic_orbit.dat"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Model/case1_classify_model.h5",
+   "local_path": "data/raw/liliao_large/roadmap/Model/case1_classify_model.h5",
+   "bytes": 5355912,
+   "sha256": "b15fb8099612589109186f659ae16c60a779006aa83053c5854ad50c4e9dd99a",
+   "retrieved_utc": "2026-12-24T15:17:36Z",
+   "http_status": 200,
+   "description": "authors' trained Keras classifier, case 1 (5.4 MB; kept for completeness, NOT loaded or used)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Model/case1_classify_model.h5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/roadmap/Model/case2_classify_model.h5",
+   "local_path": "data/raw/liliao_large/roadmap/Model/case2_classify_model.h5",
+   "bytes": 5355936,
+   "sha256": "01188a7f30264fdb810631bab1ec11d11672c23e8cf7646b7c994106b7bd6699",
+   "retrieved_utc": "2026-12-24T15:17:37Z",
+   "http_status": 200,
+   "description": "authors' trained Keras classifier, case 2 (5.4 MB; kept for completeness, NOT loaded or used)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/roadmap/Model/case2_classify_model.h5"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/paper/2021-SCPMA-3body.pdf",
+   "local_path": "data/raw/liliao_large/paper/2021-SCPMA-3body.pdf",
+   "bytes": 1752117,
+   "sha256": "4040a5924efa00ea8ba418db2156ff9c052901b8d1596ba2600daa150b5617b0",
+   "retrieved_utc": "2026-12-24T15:17:37Z",
+   "http_status": 200,
+   "description": "journal PDF of Li, Li & Liao 2021 as distributed in the repository (primary source for nonhier135445)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/paper/2021-SCPMA-3body.pdf"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/main/paper/2022-NA-3body.pdf",
+   "local_path": "data/raw/liliao_large/paper/2022-NA-3body.pdf",
+   "bytes": 6434149,
+   "sha256": "1d6f5bbfa054590da9b81e972ee3a5b36d6189fbc1c7a9cfca9cb06001184da6",
+   "retrieved_utc": "2026-12-24T15:17:39Z",
+   "http_status": 200,
+   "description": "journal PDF of Liao, Li & Yang 2022 as distributed in the repository (primary source for roadmap subsets)",
+   "pinned_url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/paper/2022-NA-3body.pdf"
+  },
+  {
+   "url": "https://arxiv.org/html/2508.08568v1",
+   "local_path": "data/raw/liliao_large/metadata/arxiv-2508.08568v1.html",
+   "bytes": 181112,
+   "sha256": "01e1300152a02481ceeebe3799ac8f286e69834fd5a691f1c28e15bf8ef936bf",
+   "retrieved_utc": "2026-12-24T15:38:12Z",
+   "http_status": 200,
+   "description": "arXiv HTML full text of the 3D paper (primary source for the spatial subsets; Table S2 choreography names)"
+  },
+  {
+   "url": "http://export.arxiv.org/api/query?id_list=2007.10184,2106.11010,2508.08568",
+   "local_path": "data/raw/liliao_large/metadata/arxiv-api-2007.10184_2106.11010_2508.08568.xml",
+   "bytes": 8854,
+   "sha256": "b519f11cad982465205013d8e05bc6575da2a83325e727d94a8c8ffc30bec182",
+   "retrieved_utc": "2026-12-24T15:38:13Z",
+   "http_status": 200,
+   "description": "arXiv API metadata for the three papers"
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1007/s11433-020-1624-7",
+   "local_path": "data/raw/liliao_large/metadata/crossref-10.1007_s11433-020-1624-7.json",
+   "bytes": 16398,
+   "sha256": "e490d484f9c19de54388dc91d3f301f3a2d76f56c46a3a663bf6232d10c62cec",
+   "retrieved_utc": "2026-12-24T15:38:13Z",
+   "http_status": 200,
+   "description": "Crossref record, 2021 paper"
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1016/j.newast.2022.101850",
+   "local_path": "data/raw/liliao_large/metadata/crossref-10.1016_j.newast.2022.101850.json",
+   "bytes": 20128,
+   "sha256": "20db3bc5fbb178f2909d60b04eeac680b32ef3e3fdfd04e009c3b1c892b21341",
+   "retrieved_utc": "2026-12-24T15:38:13Z",
+   "http_status": 200,
+   "description": "Crossref record, 2022 paper"
+  },
+  {
+   "url": "https://api.crossref.org/works/10.1007/s11433-026-3056-8",
+   "local_path": "data/raw/liliao_large/metadata/crossref-10.1007_s11433-026-3056-8.json",
+   "bytes": 16412,
+   "sha256": "456cbe6c054e283bbe4547e7883d22941e1980e2f272dd55610c31880fd03e0f",
+   "retrieved_utc": "2026-12-24T15:38:14Z",
+   "http_status": 200,
+   "description": "Crossref record, 3D paper (published version)"
+  },
+  {
+   "url": "https://api.github.com/repos/sjtu-liao/three-body/git/trees/main?recursive=1",
+   "local_path": "data/raw/liliao_large/metadata/github-tree-main-recursive.json",
+   "bytes": 1167058,
+   "sha256": "9e8cfd936be4ca0f6f473e59958bc6ab70c42843feb2884c794eda163306fa55",
+   "retrieved_utc": "2026-12-24T15:38:15Z",
+   "http_status": 200,
+   "description": "GitHub API listing of the whole repository tree at retrieval time"
+  },
+  {
+   "url": "https://api.github.com/repos/sjtu-liao/three-body/commits?per_page=5",
+   "local_path": "data/raw/liliao_large/metadata/github-commits-latest.json",
+   "bytes": 10041,
+   "sha256": "1b0a13ec983c5102763fff2520cb3d88d39661cfc290d97483b671b9609b31be",
+   "retrieved_utc": "2026-12-24T15:38:15Z",
+   "http_status": 200,
+   "description": "GitHub API: five latest commits at retrieval time"
+  }
+ ]
+}

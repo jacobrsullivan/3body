@@ -1,0 +1,715 @@
+{
+ "status": "DEVELOPMENT PHASE (26 December 2026). Written by notes/16_support_repairs/rp02_mutations.py: each entry takes one piece of a repair out of a COPY of a pipeline file in a scratch clone and runs the registered tests there (the test that compares the code checksums with the rehearsal on record is left out, because it fails for any change). No file of the campaign folder was altered.",
+ "n_mutations": 56,
+ "caught": 32,
+ "not_caught": [
+  "M03",
+  "M04",
+  "M05",
+  "M06",
+  "M07",
+  "M09",
+  "M10",
+  "M15",
+  "M16",
+  "M18",
+  "M19",
+  "M21",
+  "M22",
+  "M27",
+  "M34",
+  "M36",
+  "M39",
+  "M41",
+  "M47",
+  "M48",
+  "M51",
+  "M52",
+  "M53",
+  "M56"
+ ],
+ "mutations": {
+  "M01": {
+   "finding": "leakage-1 code-4",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 no longer refuses when what it computes differs from predictions.sha256",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_stage_1_never_replaces_fixed_predictions"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 69.79s (0:01:09)",
+   "seconds": 70.1,
+   "outcome": "caught"
+  },
+  "M02": {
+   "finding": "leakage-1",
+   "file": "experiments/110_round3_test/r3_tables.py",
+   "what_the_mutation_undoes": "write_tables no longer verifies the three checksums",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_tables_and_analysis_verify_the_fixed_predictions"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 68.90s (0:01:08)",
+   "seconds": 69.3,
+   "outcome": "caught"
+  },
+  "M03": {
+   "finding": "leakage-1 code-4",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "the tables stage asks for --seal but no longer compares it",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 70.57s (0:01:10)",
+   "seconds": 71.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M04": {
+   "finding": "leakage-1 code-4",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "the neighbour stages ask for --seal but no longer compare it",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 71.67s (0:01:11)",
+   "seconds": 72.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M05": {
+   "finding": "leakage-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the analysis no longer compares the seal given on the command line",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 71.97s (0:01:11)",
+   "seconds": 72.3,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M06": {
+   "finding": "leakage-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the analysis no longer compares the orbit table with predictions.csv (the function stays)",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 70.28s (0:01:10)",
+   "seconds": 70.6,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M07": {
+   "finding": "leakage-1 statistics-11",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the analysis of a test run no longer needs --seal",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 76.62s (0:01:16)",
+   "seconds": 76.9,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M08": {
+   "finding": "code-4",
+   "file": "experiments/110_round3_test/r3_lib.py",
+   "what_the_mutation_undoes": "the preparation rows of the selected orbits are no longer compared with their checksum",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_neighbour_stage_needs_fixed_predictions"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 76.07s (0:01:16)",
+   "seconds": 76.4,
+   "outcome": "caught"
+  },
+  "M09": {
+   "finding": "leakage-15",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "a neighbour stage of a test run no longer asks for the predictions of all sets",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 76.14s (0:01:16)",
+   "seconds": 76.5,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M10": {
+   "finding": "leakage-15 leakage-16 code-4",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "main() no longer applies the rules of a test run (--stage all, --seal, --manifest-sha256)",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 80.14s (0:01:20)",
+   "seconds": 80.7,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M11": {
+   "finding": "leakage-15",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "--stage all is no longer refused in a test run",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_rules_of_a_test_run"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 79.43s (0:01:19)",
+   "seconds": 80.0,
+   "outcome": "caught"
+  },
+  "M12": {
+   "finding": "leakage-2",
+   "file": "experiments/110_round3_test/r3_lib.py",
+   "what_the_mutation_undoes": "one raw catalogue file is taken off the list that the manifest must cover",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_list_file_equals_the_tuple_of_the_pipeline",
+    "test_raw_catalogue_files_are_on_the_freeze_list_and_equal_the_loaders_manifest"
+   ],
+   "n_fail": 2,
+   "last_line": "2 failed, 154 passed, 6 deselected in 79.65s (0:01:19)",
+   "seconds": 80.2,
+   "outcome": "caught"
+  },
+  "M13": {
+   "finding": "leakage-3",
+   "file": "experiments/110_round3_test/r3_sets.py",
+   "what_the_mutation_undoes": "comparator NN no longer leaves out the orbit itself",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_NN_leaves_the_orbit_itself_out_in_the_rehearsal"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 87.85s (0:01:27)",
+   "seconds": 88.3,
+   "outcome": "caught"
+  },
+  "M14": {
+   "finding": "leakage-3",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on NN is no longer appended to the sentence",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 89.57s (0:01:29)",
+   "seconds": 90.0,
+   "outcome": "caught"
+  },
+  "M15": {
+   "finding": "leakage-3",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 no longer writes the columns of NN",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 89.54s (0:01:29)",
+   "seconds": 90.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M16": {
+   "finding": "leakage-4",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause 'without the band st2' is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 73.90s (0:01:13)",
+   "seconds": 74.3,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M17": {
+   "finding": "leakage-6",
+   "file": "experiments/110_round3_test/r3_predict.py",
+   "what_the_mutation_undoes": "the stored label of opening 1 again stands in for a missing computed verdict",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_linearly_unstable_orbit_is_predicted_not_regular"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 74.55s (0:01:14)",
+   "seconds": 74.9,
+   "outcome": "caught"
+  },
+  "M18": {
+   "finding": "leakage-7",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 no longer marks the two candidates of C2 named under data/",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 73.81s (0:01:13)",
+   "seconds": 74.2,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M19": {
+   "finding": "leakage-7",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the analysis no longer lists a marked candidate of C2 apart",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 74.55s (0:01:14)",
+   "seconds": 75.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M20": {
+   "finding": "leakage-14",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on candidates out of scope is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 74.26s (0:01:14)",
+   "seconds": 74.6,
+   "outcome": "caught"
+  },
+  "M21": {
+   "finding": "leakage-14",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 writes 0 for the number of linearly stable candidates out of scope",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 74.67s (0:01:14)",
+   "seconds": 75.1,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M22": {
+   "finding": "leakage-14 statistics-10",
+   "file": "experiments/110_round3_test/r3_tables.py",
+   "what_the_mutation_undoes": "the tables stage no longer hands the counts of stage 1 to the analysis",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 74.23s (0:01:14)",
+   "seconds": 74.6,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M23": {
+   "finding": "leakage-16",
+   "file": "experiments/110_round3_test/r3_lib.py",
+   "what_the_mutation_undoes": "a run folder may be continued under another manifest",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_a_run_folder_keeps_one_manifest"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 74.08s (0:01:14)",
+   "seconds": 74.4,
+   "outcome": "caught"
+  },
+  "M24": {
+   "finding": "leakage-16",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "--conclude no longer asks for one manifest checksum",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_conclusion_of_a_test_run_needs_one_manifest_checksum"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 73.55s (0:01:13)",
+   "seconds": 73.9,
+   "outcome": "caught"
+  },
+  "M25": {
+   "finding": "leakage-16",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 of a test run no longer needs --manifest-sha256",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_rules_of_a_test_run"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 69.99s (0:01:09)",
+   "seconds": 70.3,
+   "outcome": "caught"
+  },
+  "M26": {
+   "finding": "leakage-16",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "the manifest checksum given is no longer compared with the manifest",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_rules_of_a_test_run"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 68.93s (0:01:08)",
+   "seconds": 69.3,
+   "outcome": "caught"
+  },
+  "M27": {
+   "finding": "statistics-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the denominator of bar D3 is taken over all radii inside the ladder, not over the orbits that enter x of P",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 68.84s (0:01:08)",
+   "seconds": 69.2,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M28": {
+   "finding": "statistics-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "a bar whose statistic has no value counts as met",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_bar_D3_cannot_be_met_by_one_radius_and_is_met_by_a_radius_that_follows_the_orbits"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 77.00s (0:01:17)",
+   "seconds": 77.4,
+   "outcome": "caught"
+  },
+  "M29": {
+   "finding": "statistics-2",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on the rules that know X is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_power_law_in_X_and_one_radius_per_band_are_reported_for_H_and_U"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 76.57s (0:01:16)",
+   "seconds": 76.9,
+   "outcome": "caught"
+  },
+  "M30": {
+   "finding": "statistics-4",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the orbits to be reported apart are no longer listed",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 77.23s (0:01:17)",
+   "seconds": 77.6,
+   "outcome": "caught"
+  },
+  "M31": {
+   "finding": "statistics-5",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "pattern 'catalogue families only' as before the repair",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_conclusion_patterns"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 73.30s (0:01:13)",
+   "seconds": 73.6,
+   "outcome": "caught"
+  },
+  "M32": {
+   "finding": "statistics-5",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "pattern 'none' as before the repair",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_conclusion_patterns"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.64s (0:01:12)",
+   "seconds": 73.0,
+   "outcome": "caught"
+  },
+  "M33": {
+   "finding": "statistics-7",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on censored radii is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.30s (0:01:12)",
+   "seconds": 72.7,
+   "outcome": "caught"
+  },
+  "M34": {
+   "finding": "statistics-8",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the 'orbit-weighted' share is the pooled share again",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 72.49s (0:01:12)",
+   "seconds": 72.8,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M35": {
+   "finding": "statistics-10",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "failed predictions no longer count in the 5 % rule",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_a_bar_on_x_is_not_met_when_p_leaves_out_too_many_orbits"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 71.94s (0:01:11)",
+   "seconds": 72.2,
+   "outcome": "caught"
+  },
+  "M36": {
+   "finding": "statistics-10",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "stage 1 writes 0 for the number of failed predictions",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 71.35s (0:01:11)",
+   "seconds": 71.7,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M37": {
+   "finding": "statistics-10",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the 5 % rule no longer acts",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_a_bar_on_x_is_not_met_when_p_leaves_out_too_many_orbits"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 71.15s (0:01:11)",
+   "seconds": 71.5,
+   "outcome": "caught"
+  },
+  "M38": {
+   "finding": "statistics-11",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the open options are no longer refused in a test run",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_analysis_options_that_a_test_run_refuses"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 69.96s (0:01:09)",
+   "seconds": 70.4,
+   "outcome": "caught"
+  },
+  "M39": {
+   "finding": "statistics-11",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "a test config with another number of neighbours per rung is no longer refused",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 70.79s (0:01:10)",
+   "seconds": 71.2,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M40": {
+   "finding": "statistics-11 code-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the planned number of neighbours is again the largest count seen",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_planned_neighbours_and_the_technical_failure_rule"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.62s (0:01:12)",
+   "seconds": 72.9,
+   "outcome": "caught"
+  },
+  "M41": {
+   "finding": "statistics-15",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on the power of bar L2 is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 70.55s (0:01:10)",
+   "seconds": 70.9,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M42": {
+   "finding": "code-1",
+   "file": "experiments/110_round3_test/r3_tables.py",
+   "what_the_mutation_undoes": "an orbit with a missing neighbour record is again complete",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_second_measurement_leaves_out_an_orbit_with_incomplete_main_runs"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 71.94s (0:01:11)",
+   "seconds": 72.3,
+   "outcome": "caught"
+  },
+  "M43": {
+   "finding": "code-2",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "the second measurement stops again when one orbit has incomplete main runs",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_second_measurement_leaves_out_an_orbit_with_incomplete_main_runs"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.45s (0:01:12)",
+   "seconds": 72.8,
+   "outcome": "caught"
+  },
+  "M44": {
+   "finding": "code-3",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "a lost job no longer stops stage 1 (the helper does nothing)",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_a_lost_job_stops_stage_1"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.47s (0:01:12)",
+   "seconds": 72.8,
+   "outcome": "caught"
+  },
+  "M45": {
+   "finding": "code-3",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "a lost prediction job no longer stops stage 1 (one call taken out)",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_a_lost_job_stops_stage_1"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 71.57s (0:01:11)",
+   "seconds": 71.9,
+   "outcome": "caught"
+  },
+  "M46": {
+   "finding": "code-6",
+   "file": "experiments/110_round3_test/r3_workers.py",
+   "what_the_mutation_undoes": "no second pass of the twist",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_prep_worker_computes_the_twist_when_only_the_label_of_the_state_used_says_linearly_stable",
+    "test_second_twist_pass_rule"
+   ],
+   "n_fail": 2,
+   "last_line": "2 failed, 154 passed, 6 deselected in 69.16s (0:01:09)",
+   "seconds": 69.5,
+   "outcome": "caught"
+  },
+  "M47": {
+   "finding": "code-11",
+   "file": "experiments/110_round3_test/r3_lib.py",
+   "what_the_mutation_undoes": "error lines are dropped by rewriting the file in place, as before the repair",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 71.79s (0:01:11)",
+   "seconds": 72.2,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M48": {
+   "finding": "code-11",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "main() no longer logs the start of a stage",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 71.65s (0:01:11)",
+   "seconds": 72.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M49": {
+   "finding": "code-11",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "an out_root outside the campaign folder is no longer refused with a clear message",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_out_root_outside_the_campaign_folder_is_refused"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 73.65s (0:01:13)",
+   "seconds": 74.1,
+   "outcome": "caught"
+  },
+  "M50": {
+   "finding": "code-12",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the margin of the K threshold is no longer reported",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 72.65s (0:01:12)",
+   "seconds": 73.1,
+   "outcome": "caught"
+  },
+  "M51": {
+   "finding": "code-14",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the column lookup reads 'primary' only",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 73.10s (0:01:13)",
+   "seconds": 73.4,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M52": {
+   "finding": "statistics-12",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the share of the distance that closed is no longer filled in",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 59.62s",
+   "seconds": 59.9,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M53": {
+   "finding": "statistics-9",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the in-scope balanced accuracy is no longer filled into the sentence of A3",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 59.35s",
+   "seconds": 59.7,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  },
+  "M54": {
+   "finding": "leakage-15",
+   "file": "experiments/110_round3_test/r3_lib.py",
+   "what_the_mutation_undoes": "check_all_sets_predicted no longer refuses a missing set",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_no_neighbour_run_before_the_predictions_of_all_sets"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 60.01s (0:01:00)",
+   "seconds": 60.3,
+   "outcome": "caught"
+  },
+  "M55": {
+   "finding": "statistics-1",
+   "file": "experiments/110_round3_test/r3_analyse.py",
+   "what_the_mutation_undoes": "the clause on what C3 scored against D1 and D2 is no longer appended",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [
+    "test_clauses_of_the_sentences_and_the_blocks_reported_with_no_bar"
+   ],
+   "n_fail": 1,
+   "last_line": "1 failed, 155 passed, 6 deselected in 53.43s",
+   "seconds": 53.7,
+   "outcome": "caught"
+  },
+  "M56": {
+   "finding": "code-2",
+   "file": "experiments/110_round3_test/r3_run.py",
+   "what_the_mutation_undoes": "the neighbour stage no longer skips an orbit that the plan left out",
+   "occurrences_of_the_text": 1,
+   "tests_that_fail": [],
+   "n_fail": 0,
+   "last_line": "156 passed, 6 deselected in 53.76s",
+   "seconds": 54.0,
+   "outcome": "NOT CAUGHT: every test passes with the repair taken out"
+  }
+ }
+}

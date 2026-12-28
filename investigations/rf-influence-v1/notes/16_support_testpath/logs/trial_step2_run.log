@@ -1,0 +1,236 @@
+DEVELOPMENT PHASE trial in a scratch mirror (T = .env/bin/python -B experiments/110_round3_test/trial_main.py); M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060; workers 8
+Sat 26 Dec 2026 12:28:11 GMT
+
+################ set A, seal as logged: c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set A --stage neighbours --workers 8 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+[12:28:12] STAGE 2 neighbour runs, set A: 3 orbits, 864 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 018924219e4fa9676a3aa4ea4a9b9177bc9776e6068a28bf59d5bb1710e8fa53; seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+STAGE 2 neighbour runs DONE, set A: {"measurement": "STAGE 2 neighbour runs", "jobs": 864, "ran_now": 864, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 224, "close": 602, "escape": 38}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 1253.9401619999992, "cpu_seconds_linear_excursions": 10.814870999999918, "wall_seconds_now": 161.01955723762512, "workers": 8}
+real 161.75
+user 1254.62
+sys 18.01
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set A --stage recheck --workers 8 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+[12:30:54] re-check at another tolerance, set A: 3 orbits, 108 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 018924219e4fa9676a3aa4ea4a9b9177bc9776e6068a28bf59d5bb1710e8fa53; seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+re-check at another tolerance DONE, set A: {"measurement": "re-check at another tolerance", "jobs": 108, "ran_now": 108, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 29, "close": 73, "escape": 6}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 137.114847, "cpu_seconds_linear_excursions": 1.5908499999999997, "wall_seconds_now": 19.531832933425903, "workers": 8}
+real 20.38
+user 141.73
+sys 3.44
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage tables --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+STAGE 3a tables DONE, set A: {"n_orbits": 3, "n_complete": 3, "rho50_code_counts_v2_final": {"0": 2, "-1": 1}, "recheck": {"neighbours_matched": 108, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "6521e02d31f3d49e39914e20ed3d03900a2d66b810f880e56f2c4ef8e5daebc5", "predictions_sha256": "018924219e4fa9676a3aa4ea4a9b9177bc9776e6068a28bf59d5bb1710e8fa53", "seal": "c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage analyse --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set A --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+set A (design A): verdict of the set: uninformative
+fixed predictions of set A: predictions.csv SHA-256 018924219e4fa9676a3aa4ea4a9b9177bc9776e6068a28bf59d5bb1710e8fa53; seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/A/analysis/r3_analysis_A.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/A/analysis/r3_analysis_A.md
+[exit=0]
+
+################ set D, seal as logged: ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set D --stage neighbours --workers 8 --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/D
+[12:31:16] STAGE 2 neighbour runs, set D: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe; seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+STAGE 2 neighbour runs DONE, set D: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 576, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 576}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 857.6555409999999, "cpu_seconds_linear_excursions": 22.995404999999895, "wall_seconds_now": 113.28114295005798, "workers": 8}
+real 114.46
+user 850.63
+sys 37.74
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set D --stage second --workers 8 --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage second, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/D
+[12:33:11] STAGE 2 second measurement (longer horizon), set D: 1 orbits, 288 jobs -> neighbours_long.jsonl (workers 8); predictions.csv SHA-256 448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe; seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+STAGE 2 second measurement (longer horizon) DONE, set D: {"measurement": "STAGE 2 second measurement (longer horizon)", "jobs": 288, "ran_now": 288, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 288}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 1929.931745, "cpu_seconds_linear_excursions": 44.64264699999996, "wall_seconds_now": 261.3879590034485, "workers": 8}
+real 262.51
+user 1835.68
+sys 146.74
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set D --stage recheck --workers 8 --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/D
+[12:37:33] re-check at another tolerance, set D: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe; seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+re-check at another tolerance DONE, set D: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 72}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 95.907588, "cpu_seconds_linear_excursions": 3.0020659999999864, "wall_seconds_now": 13.628724098205566, "workers": 8}
+real 14.59
+user 100.15
+sys 5.68
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set D --stage tables --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/D
+STAGE 3a tables DONE, set D: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"1": 1, "0": 1}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "b22d4776533893cefeeaa7aecd3cf48e9bf58ea9049ef7e63406c33028cbf174", "predictions_sha256": "448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe", "seal": "ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set D --stage analyse --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/D
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set D --seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+set D (design D): verdict of the set: uninformative
+fixed predictions of set D: predictions.csv SHA-256 448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe; seal ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/D/analysis/r3_analysis_D.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/D/analysis/r3_analysis_D.md
+[exit=0]
+
+################ set C2, seal as logged: 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[12:37:49] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 576, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 368, "close": 106, "escape": 102}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 637.775581, "cpu_seconds_linear_excursions": 10.80157699999998, "wall_seconds_now": 83.44120121002197, "workers": 8}
+real 84.38
+user 643.34
+sys 12.72
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[12:39:14] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+re-check at another tolerance DONE, set C2: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 48, "close": 15, "escape": 9}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 68.23700199999999, "cpu_seconds_linear_excursions": 1.4259759999999961, "wall_seconds_now": 9.708200931549072, "workers": 8}
+real 10.57
+user 73.37
+sys 2.75
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "ab1d29efa62d70ab10a658325eab0c23a38dc47bbc2b5fda6a4e7f757ef7f34e", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.md
+[exit=0]
+
+################ set L, seal as logged: 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set L --stage neighbours --workers 8 --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/L
+[12:39:26] STAGE 2 neighbour runs, set L: 6 orbits, 2496 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8; seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+  1000/2496 done, 31 s
+  2000/2496 done, 94 s
+STAGE 2 neighbour runs DONE, set L: {"measurement": "STAGE 2 neighbour runs", "jobs": 2496, "ran_now": 2496, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"close": 1078, "escape": 380, "completed": 1038}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 800.6134879999997, "cpu_seconds_linear_excursions": 52.30747400000034, "wall_seconds_now": 109.00019001960754, "workers": 8}
+real 109.89
+user 832.04
+sys 32.16
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set L --stage recheck --workers 8 --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/L
+[12:41:16] re-check at another tolerance, set L: 6 orbits, 312 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8; seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+re-check at another tolerance DONE, set L: {"measurement": "re-check at another tolerance", "jobs": 312, "ran_now": 312, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"close": 132, "escape": 51, "completed": 129}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 89.85942499999999, "cpu_seconds_linear_excursions": 6.890474000000014, "wall_seconds_now": 13.468711137771606, "workers": 8}
+real 14.40
+user 99.04
+sys 4.77
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set L --stage tables --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/L
+STAGE 3a tables DONE, set L: {"n_orbits": 6, "n_complete": 6, "rho50_code_counts_v2_final": {"0": 5, "-1": 1}, "recheck": {"neighbours_matched": 312, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "a1c190e7a2ca5157e00c5f9aa8d51ad0501815797af50571cb13a460c0d7eb8b", "predictions_sha256": "c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8", "seal": "66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set L --stage analyse --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/L
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set L --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+set L (design L): verdict of the set: uninformative
+fixed predictions of set L: predictions.csv SHA-256 c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8; seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/L/analysis/r3_analysis_L.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/L/analysis/r3_analysis_L.md
+[exit=0]
+
+################ set H, seal as logged: 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set H --stage neighbours --workers 8 --seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set H, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/H
+[12:41:32] STAGE 2 neighbour runs, set H: 6 orbits, 4224 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 744c63cc42867a30f1b145cc041f1412a9d6d9e98be518de3678630204c8ce27; seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+  1000/4224 done, 75 s
+  2000/4224 done, 159 s
+  3000/4224 done, 183 s
+  4000/4224 done, 271 s
+STAGE 2 neighbour runs DONE, set H: {"measurement": "STAGE 2 neighbour runs", "jobs": 4224, "ran_now": 4224, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 2827, "close": 1132, "escape": 265}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 2027.9673030000004, "cpu_seconds_linear_excursions": 165.7023990000004, "wall_seconds_now": 279.9174687862396, "workers": 8}
+real 280.95
+user 2123.60
+sys 88.28
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set H --stage recheck --workers 8 --seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set H, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/H
+[12:46:13] re-check at another tolerance, set H: 6 orbits, 528 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 744c63cc42867a30f1b145cc041f1412a9d6d9e98be518de3678630204c8ce27; seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+re-check at another tolerance DONE, set H: {"measurement": "re-check at another tolerance", "jobs": 528, "ran_now": 528, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 350, "close": 148, "escape": 30}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 226.497363, "cpu_seconds_linear_excursions": 20.53828400000001, "wall_seconds_now": 32.482805013656616, "workers": 8}
+real 33.33
+user 243.43
+sys 11.48
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set H --stage tables --seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set H, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/H
+STAGE 3a tables DONE, set H: {"n_orbits": 6, "n_complete": 6, "rho50_code_counts_v2_final": {"0": 5, "-1": 1}, "recheck": {"neighbours_matched": 528, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "81a65d252df9eba84c31cb47fe631fc576c12e7ae37f6670a909fcb65e1cad61", "predictions_sha256": "744c63cc42867a30f1b145cc041f1412a9d6d9e98be518de3678630204c8ce27", "seal": "9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set H --stage analyse --seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set H, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/H
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set H --seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23
+set H (design H): verdict of the set: uninformative
+fixed predictions of set H: predictions.csv SHA-256 744c63cc42867a30f1b145cc041f1412a9d6d9e98be518de3678630204c8ce27; seal 9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/H/analysis/r3_analysis_H.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/H/analysis/r3_analysis_H.md
+[exit=0]
+
+################ set U, seal as logged: cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set U --stage neighbours --workers 8 --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/U
+[12:46:48] STAGE 2 neighbour runs, set U: 4 orbits, 2816 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 bd581e55a50ab2e8056125a9a500218f3544799ef3b68af640dd11c5b4c3c388; seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+  1000/2816 done, 53 s
+  2000/2816 done, 110 s
+STAGE 2 neighbour runs DONE, set U: {"measurement": "STAGE 2 neighbour runs", "jobs": 2816, "ran_now": 2816, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 1644, "close": 936, "escape": 236}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 1215.844483, "cpu_seconds_linear_excursions": 89.0956390000004, "wall_seconds_now": 166.47240805625916, "workers": 8}
+real 167.34
+user 1268.08
+sys 50.14
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set U --stage second --workers 8 --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage second, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/U
+[12:49:35] STAGE 2 second measurement (longer horizon), set U: 2 orbits, 416 jobs -> neighbours_long.jsonl (workers 8); predictions.csv SHA-256 bd581e55a50ab2e8056125a9a500218f3544799ef3b68af640dd11c5b4c3c388; seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+STAGE 2 second measurement (longer horizon) DONE, set U: {"measurement": "STAGE 2 second measurement (longer horizon)", "jobs": 416, "ran_now": 416, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 237, "close": 154, "escape": 25}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 919.1812620000001, "cpu_seconds_linear_excursions": 103.10850499999992, "wall_seconds_now": 132.73799204826355, "workers": 8}
+real 133.65
+user 973.03
+sys 57.37
+[exit=0]
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set U --stage recheck --workers 8 --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/U
+[12:51:49] re-check at another tolerance, set U: 4 orbits, 352 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 bd581e55a50ab2e8056125a9a500218f3544799ef3b68af640dd11c5b4c3c388; seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+re-check at another tolerance DONE, set U: {"measurement": "re-check at another tolerance", "jobs": 352, "ran_now": 352, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 203, "close": 120, "escape": 29}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 136.168809, "cpu_seconds_linear_excursions": 11.724705999999978, "wall_seconds_now": 19.663514852523804, "workers": 8}
+real 20.65
+user 148.06
+sys 6.96
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set U --stage tables --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/U
+STAGE 3a tables DONE, set U: {"n_orbits": 4, "n_complete": 4, "rho50_code_counts_v2_final": {"0": 3, "-1": 1}, "recheck": {"neighbours_matched": 352, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "edf8cd67b120d9adc21848a1ae6ed9c9d0240b2f186049b4ff2d128ddda430a8", "predictions_sha256": "bd581e55a50ab2e8056125a9a500218f3544799ef3b68af640dd11c5b4c3c388", "seal": "cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set U --stage analyse --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/U
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set U --seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da
+set U (design U): verdict of the set: uninformative
+fixed predictions of set U: predictions.csv SHA-256 bd581e55a50ab2e8056125a9a500218f3544799ef3b68af640dd11c5b4c3c388; seal cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/U/analysis/r3_analysis_U.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/U/analysis/r3_analysis_U.md
+[exit=0]
+
+################ overall conclusion
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+Sat 26 Dec 2026 12:52:11 GMT

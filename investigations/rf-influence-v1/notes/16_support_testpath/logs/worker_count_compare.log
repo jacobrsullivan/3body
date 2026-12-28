@@ -1,0 +1,78 @@
+DEVELOPMENT PHASE: set L of the trial (the rehearsal set dev_L; development orbits) run from an empty folder with 8, 10, 12 and again 8 worker processes, config of phase test in a scratch mirror
+reference 1: the main trial (8 workers); reference 2: the rehearsal on record (3 workers, phase development_rehearsal)
+
+== workers/run1_w8
+  predictions.csv: byte-identical to the main trial
+  selection.json: byte-identical to the main trial
+  orbit_table.csv: byte-identical to the main trial
+  share_curves.csv: byte-identical to the main trial
+  analysis/r3_analysis_L.md: byte-identical to the main trial
+  analysis/r3_analysis_L.json: DIFFERS from the main trial
+  predictions.sha256: the three checksum lines equal those of the main trial (seal 66127d9ae69b1be3...)
+  against the rehearsal: prep digest equal True
+    predictions.csv EQUAL {'rows': [6, 6]}
+    labels.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    prep.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    neighbours.jsonl EQUAL {'trial': 2496, 'rehearsal': 2496, 'equal_outside_timing': 2496}
+    recheck_tol.jsonl EQUAL {'trial': 312, 'rehearsal': 312, 'equal_outside_timing': 312}
+    orbit_table.csv EQUAL {'rows': [6, 6]}
+    share_curves.csv EQUAL {'rows': [156, 156]}
+    selection.json paths that differ: ['/phase', '/set', '/set_info/set', '/status']
+    analysis verdicts equal: True {'set': 'uninformative', 'orbit_level': None, 'horizon': None} ; paths that differ outside /inputs: ['/development_rehearsal (in one only)', '/set_name_in_run', '/verdict/sentence']
+
+== workers/run2_w10
+  predictions.csv: byte-identical to the main trial
+  selection.json: byte-identical to the main trial
+  orbit_table.csv: byte-identical to the main trial
+  share_curves.csv: byte-identical to the main trial
+  analysis/r3_analysis_L.md: byte-identical to the main trial
+  analysis/r3_analysis_L.json: DIFFERS from the main trial
+  predictions.sha256: the three checksum lines equal those of the main trial (seal 66127d9ae69b1be3...)
+  against the rehearsal: prep digest equal True
+    predictions.csv EQUAL {'rows': [6, 6]}
+    labels.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    prep.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    neighbours.jsonl EQUAL {'trial': 2496, 'rehearsal': 2496, 'equal_outside_timing': 2496}
+    recheck_tol.jsonl EQUAL {'trial': 312, 'rehearsal': 312, 'equal_outside_timing': 312}
+    orbit_table.csv EQUAL {'rows': [6, 6]}
+    share_curves.csv EQUAL {'rows': [156, 156]}
+    selection.json paths that differ: ['/phase', '/set', '/set_info/set', '/status']
+    analysis verdicts equal: True {'set': 'uninformative', 'orbit_level': None, 'horizon': None} ; paths that differ outside /inputs: ['/development_rehearsal (in one only)', '/set_name_in_run', '/verdict/sentence']
+
+== workers/run3_w12
+  predictions.csv: byte-identical to the main trial
+  selection.json: byte-identical to the main trial
+  orbit_table.csv: byte-identical to the main trial
+  share_curves.csv: byte-identical to the main trial
+  analysis/r3_analysis_L.md: byte-identical to the main trial
+  analysis/r3_analysis_L.json: DIFFERS from the main trial
+  predictions.sha256: the three checksum lines equal those of the main trial (seal 66127d9ae69b1be3...)
+  against the rehearsal: prep digest equal True
+    predictions.csv EQUAL {'rows': [6, 6]}
+    labels.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    prep.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    neighbours.jsonl EQUAL {'trial': 2496, 'rehearsal': 2496, 'equal_outside_timing': 2496}
+    recheck_tol.jsonl EQUAL {'trial': 312, 'rehearsal': 312, 'equal_outside_timing': 312}
+    orbit_table.csv EQUAL {'rows': [6, 6]}
+    share_curves.csv EQUAL {'rows': [156, 156]}
+    selection.json paths that differ: ['/phase', '/set', '/set_info/set', '/status']
+    analysis verdicts equal: True {'set': 'uninformative', 'orbit_level': None, 'horizon': None} ; paths that differ outside /inputs: ['/development_rehearsal (in one only)', '/set_name_in_run', '/verdict/sentence']
+
+== workers/run4_w8
+  predictions.csv: byte-identical to the main trial
+  selection.json: byte-identical to the main trial
+  orbit_table.csv: byte-identical to the main trial
+  share_curves.csv: byte-identical to the main trial
+  analysis/r3_analysis_L.md: byte-identical to the main trial
+  analysis/r3_analysis_L.json: DIFFERS from the main trial
+  predictions.sha256: the three checksum lines equal those of the main trial (seal 66127d9ae69b1be3...)
+  against the rehearsal: prep digest equal True
+    predictions.csv EQUAL {'rows': [6, 6]}
+    labels.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    prep.jsonl EQUAL {'trial': 8, 'rehearsal': 8, 'equal_outside_timing': 8}
+    neighbours.jsonl EQUAL {'trial': 2496, 'rehearsal': 2496, 'equal_outside_timing': 2496}
+    recheck_tol.jsonl EQUAL {'trial': 312, 'rehearsal': 312, 'equal_outside_timing': 312}
+    orbit_table.csv EQUAL {'rows': [6, 6]}
+    share_curves.csv EQUAL {'rows': [156, 156]}
+    selection.json paths that differ: ['/phase', '/set', '/set_info/set', '/status']
+    analysis verdicts equal: True {'set': 'uninformative', 'orbit_level': None, 'horizon': None} ; paths that differ outside /inputs: ['/development_rehearsal (in one only)', '/set_name_in_run', '/verdict/sentence']

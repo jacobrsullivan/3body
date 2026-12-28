@@ -1,0 +1,1943 @@
+{
+ "_stripped_copy": {
+  "what": "Stripped copy. Every record and every summary that belongs to a lock-box subset (tier 'lockbox' in rfi.catalog.TIERS, src/rfi/catalog.py) was removed, together with pooled summaries built from the stability fields of all subsets. Lists from which items were removed are no longer complete: this copy says nothing about lock-box subsets.",
+  "sealed_original": "data/hristov/sealed/crosscheck.json",
+  "sealed_original_sha256": "8794fdbe70ff9cebd5c7965a45320bab8da27bacde1af796d84330b589d367af",
+  "written_by": "data/strip_sealed_copies.py",
+  "rule": "Do not open the sealed original before the opening of the subset concerned; see data/SEALED_FILES.md and PROTOCOL.md section 4."
+ },
+ "meta": {
+  "created_utc": "2026-12-24T16:47:11Z",
+  "heyoka": "7.15.0",
+  "seed": 20261224,
+  "tstar_key": "T* string rounded to 40 significant digits",
+  "ic_key": "vx and vy rounded to 25 significant digits",
+  "sections_recomputed_later": {
+   "stability": "2026-12-24T17:41:30Z"
+  },
+  "wall_seconds": 5.180620193481445
+ },
+ "files": {
+  "stab971_numbered_copy_identical": true,
+  "stab971_region_files": {
+   "rows_total": 971,
+   "distinct_rows": 971,
+   "rows_in_two_regions": 0,
+   "rows_not_in_main_file": 0,
+   "main_rows_without_region": 0,
+   "is_partition_of_971": true
+  },
+  "stab971_region_files_keep_main_order": {
+   "Shubart_S_num.txt": true,
+   "Intermediate_Moth_num.txt": true,
+   "Eight_num.txt": true,
+   "Broucke_num.txt": true
+  },
+  "per_orbit_files_equal_aggregate_row": {
+   "3body821/datafiles/solN.txt vs all_150_digits.txt": {
+    "n": 821,
+    "equal": 821,
+    "different": 0,
+    "missing": 0
+   },
+   "3bodychor462/datafiles/solN.txt vs digits180.txt": {
+    "n": 462,
+    "equal": 462,
+    "different": 0,
+    "missing": 0
+   },
+   "3body123/datafiles/solN.txt vs all_150_digits_123.txt": {
+    "n": 123,
+    "equal": 123,
+    "different": 0,
+    "missing": 0
+   }
+  },
+  "3bodyeuler_100_free_rows_in_100_12431": 35,
+  "3bodyeuler_100_stable_rows_in_100_12431": 8,
+  "sym4860_euler_and_free_rows_with_identical_Tstar_string": 4860,
+  "3bodysym4860_res_exponents_vs_res_eigen": {
+   "rows": 4860,
+   "col1_equals_max_abs_eigenvalue_of_same_row": 4860,
+   "col2_equals_ln_col1": 4860,
+   "abs_block_equals_modulus_of_eigenvalue_block": 4860
+  },
+  "pdf_3body821_table_all.txt_rows_agree_with_text_file_to_15_digits": {
+   "rows_parsed": 821,
+   "agree": 821
+  },
+  "pdf_3bodychor462_table_all.txt_rows_agree_with_text_file_to_15_digits": {
+   "rows_parsed": 462,
+   "agree": 462
+  },
+  "pdf_3body123_table.txt_rows_agree_with_text_file_to_15_digits": {
+   "rows_parsed": 123,
+   "agree": 123
+  }
+ },
+ "counts": {
+  "stab971": {
+   "n": 971,
+   "distinct_Tstar": 685,
+   "distinct_Tstar_key40": 685,
+   "rows_with_a_same_Tstar_partner": 572,
+   "class_from_given_eigenvalues": {
+    "elliptic-elliptic": 971
+   },
+   "source_flag_linearly_stable": 971,
+   "distinct_Tstar_among_flagged_stable": 685,
+   "flag_vs_class_mismatch": 0,
+   "with_stability_angles": 971,
+   "with_eigenvalues": 971,
+   "with_syzygy_sequence": 971,
+   "with_free_group_word": 0,
+   "syzygy_len_equals_length_column": 971
+  },
+  "sym4860_euler": {
+   "n": 4860,
+   "distinct_Tstar": 4860,
+   "distinct_Tstar_key40": 4860,
+   "rows_with_a_same_Tstar_partner": 0,
+   "class_from_given_eigenvalues": {
+    "hyperbolic-elliptic": 198,
+    "hyperbolic-hyperbolic": 4658,
+    "loxodromic": 4
+   },
+   "source_flag_linearly_stable": 0,
+   "distinct_Tstar_among_flagged_stable": 0,
+   "flag_vs_class_mismatch": 0,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 4860,
+   "with_syzygy_sequence": 4860,
+   "with_free_group_word": 0
+  },
+  "sym4860_free": {
+   "n": 4860,
+   "distinct_Tstar": 4860,
+   "distinct_Tstar_key40": 4860,
+   "rows_with_a_same_Tstar_partner": 0,
+   "class_from_given_eigenvalues": {
+    "hyperbolic-elliptic": 198,
+    "hyperbolic-hyperbolic": 4658,
+    "loxodromic": 4
+   },
+   "source_flag_linearly_stable": 0,
+   "distinct_Tstar_among_flagged_stable": 0,
+   "flag_vs_class_mismatch": 0,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 4860,
+   "with_syzygy_sequence": 4860,
+   "with_free_group_word": 0,
+   "syzygy_properties_of_the_explanation_pdf": {
+    "len_is_twice_half_length": 4860,
+    "palindrome_s_i_eq_s_n+1-i": 4860,
+    "half_length_odd": 4860,
+    "middle_symbol_of_first_half_is_unswapped_body": 4860,
+    "swap_symmetry_inside_first_half": 4860
+   }
+  },
+  "euler12431": {
+   "n": 12431,
+   "distinct_Tstar": 6333,
+   "distinct_Tstar_key40": 6333,
+   "rows_with_a_same_Tstar_partner": 12196,
+   "class_from_given_eigenvalues": {
+    "elliptic-elliptic": 8,
+    "hyperbolic-elliptic": 364,
+    "hyperbolic-hyperbolic": 11886,
+    "loxodromic": 173
+   },
+   "source_flag_linearly_stable": 8,
+   "distinct_Tstar_among_flagged_stable": 7,
+   "flag_vs_class_mismatch": 0,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 12431,
+   "with_syzygy_sequence": 12431,
+   "with_free_group_word": 0,
+   "syzygy_len_equals_length_plus_1_and_starts_ends_with_2": 12431
+  },
+  "euler_add332": {
+   "n": 332,
+   "distinct_Tstar": 332,
+   "distinct_Tstar_key40": 332,
+   "rows_with_a_same_Tstar_partner": 0,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 0,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 0
+  },
+  "fig8sat821": {
+   "n": 821,
+   "distinct_Tstar": 614,
+   "distinct_Tstar_key40": 613,
+   "rows_with_a_same_Tstar_partner": 414,
+   "source_flag_linearly_stable": 82,
+   "distinct_Tstar_among_flagged_stable": 62,
+   "with_stability_angles": 82,
+   "with_eigenvalues": 0,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 821
+  },
+  "chor164_nontriv": {
+   "n": 164,
+   "distinct_Tstar": 129,
+   "distinct_Tstar_key40": 129,
+   "rows_with_a_same_Tstar_partner": 70,
+   "class_from_given_eigenvalues": {
+    "hyperbolic-hyperbolic": 114,
+    "hyperbolic-elliptic": 42,
+    "loxodromic": 8
+   },
+   "with_stability_angles": 0,
+   "with_eigenvalues": 164,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 164
+  },
+  "chor164_triv259": {
+   "n": 259,
+   "distinct_Tstar": 196,
+   "distinct_Tstar_key40": 196,
+   "rows_with_a_same_Tstar_partner": 126,
+   "class_from_given_eigenvalues": {
+    "elliptic-elliptic": 13,
+    "hyperbolic-elliptic": 111,
+    "hyperbolic-hyperbolic": 122,
+    "loxodromic": 13
+   },
+   "source_flag_linearly_stable": 13,
+   "distinct_Tstar_among_flagged_stable": 9,
+   "flag_vs_class_mismatch": 0,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 259,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 259
+  },
+  "chor462": {
+   "n": 462,
+   "distinct_Tstar": 347,
+   "distinct_Tstar_key40": 347,
+   "rows_with_a_same_Tstar_partner": 230,
+   "source_flag_linearly_stable": 150,
+   "distinct_Tstar_among_flagged_stable": 108,
+   "with_stability_angles": 150,
+   "with_eigenvalues": 0,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 462
+  },
+  "new123": {
+   "n": 123,
+   "distinct_Tstar": 114,
+   "distinct_Tstar_key40": 114,
+   "rows_with_a_same_Tstar_partner": 18,
+   "with_stability_angles": 0,
+   "with_eigenvalues": 0,
+   "with_syzygy_sequence": 0,
+   "with_free_group_word": 123
+  }
+ },
+ "stability": {
+  "stab971_same_Tstar_pairs_have_equal_multipliers": {
+   "pairs": 286,
+   "max_relative_distance": 0.0,
+   "pairs_differing_by_more_than_1e-9": 0,
+   "examples": []
+  },
+  "euler12431_same_Tstar_pairs_have_equal_multipliers": {
+   "pairs": 6098,
+   "max_relative_distance": 0.0,
+   "pairs_differing_by_more_than_1e-9": 0,
+   "examples": []
+  },
+  "chor164_nontriv_same_Tstar_pairs_have_equal_multipliers": {
+   "pairs": 35,
+   "max_relative_distance": 0.0,
+   "pairs_differing_by_more_than_1e-9": 0,
+   "examples": []
+  },
+  "chor164_triv259_same_Tstar_pairs_have_equal_multipliers": {
+   "pairs": 63,
+   "max_relative_distance": 0.0,
+   "pairs_differing_by_more_than_1e-9": 0,
+   "examples": []
+  },
+  "stab971_angle_k_equals_arg_of_eigenvalue_pair_k_over_2pi_max_abs_diff": 5.779606230794188e-41,
+  "stab971_angle_order": {
+   "first_angle_larger_than_second": 949,
+   "all_in_(0,0.5)": true,
+   "min_angle": 1.909208813508709e-21,
+   "max_angle": 0.4999483682756627
+  },
+  "stab971_smaller_angle_distribution": {
+   "below_1e-3": 541,
+   "below_1e-6": 278,
+   "below_1e-10": 149,
+   "below_1e-15": 63,
+   "below_1e-20": 12,
+   "note": "an angle of 1e-20 turns means a multiplier pair within about 1e-19 of +1 (numerically marginal)"
+  },
+  "fig8sat821_smaller_angle_distribution": {
+   "n": 82,
+   "below_1e-3": 38,
+   "below_1e-6": 12,
+   "below_1e-10": 5,
+   "min": 2.6150498053570916e-12
+  },
+  "chor462_smaller_angle_distribution": {
+   "n": 150,
+   "below_1e-3": 54,
+   "below_1e-6": 22,
+   "below_1e-10": 4,
+   "min": 7.199648074924066e-13
+  },
+  "stab971_smallest_distance_to_a_resonance_of_order_le_4": {
+   "distance": 1.909208813508709e-21,
+   "where": [
+    "hristov-stab971-0206",
+    0,
+    -1
+   ]
+  },
+  "stab971_distance_to_resonances_of_order_le_4": {
+   "definition": "min over integer (k1,k2), 0<|k1|+|k2|<=4, of the distance of k1*w1+k2*w2 from an integer; w1, w2 = the two given angles in file order (turns); 45-digit arithmetic",
+   "n_rows": 971,
+   "any": {
+    "rows_closer_than_1e-2": 774,
+    "rows_closer_than_1e-3": 553,
+    "rows_closer_than_1e-6": 278,
+    "rows_closer_than_1e-10": 149,
+    "five_closest": [
+     {
+      "id": "hristov-stab971-0206",
+      "distance": 1.909208813508709e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0456",
+      "distance": 2.357372720275711e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0457",
+      "distance": 2.357372720275711e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0156",
+      "distance": 2.8395032491614863e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0144",
+      "distance": 3.9301344965805765e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "single_angle": {
+    "rows_closer_than_1e-2": 711,
+    "rows_closer_than_1e-3": 541,
+    "rows_closer_than_1e-6": 278,
+    "rows_closer_than_1e-10": 149,
+    "five_closest": [
+     {
+      "id": "hristov-stab971-0206",
+      "distance": 1.909208813508709e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0456",
+      "distance": 2.357372720275711e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0457",
+      "distance": 2.357372720275711e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0156",
+      "distance": 2.8395032491614863e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     },
+     {
+      "id": "hristov-stab971-0144",
+      "distance": 3.9301344965805765e-21,
+      "k1_k2": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   "both_angles_involved": {
+    "rows_closer_than_1e-2": 191,
+    "rows_closer_than_1e-3": 60,
+    "rows_closer_than_1e-6": 4,
+    "rows_closer_than_1e-10": 0,
+    "five_closest": [
+     {
+      "id": "hristov-stab971-0910",
+      "distance": 1.8898541804504508e-07,
+      "k1_k2": [
+       1,
+       -3
+      ]
+     },
+     {
+      "id": "hristov-stab971-0911",
+      "distance": 1.8898541804504508e-07,
+      "k1_k2": [
+       1,
+       -3
+      ]
+     },
+     {
+      "id": "hristov-stab971-0853",
+      "distance": 9.664767865412842e-07,
+      "k1_k2": [
+       1,
+       -3
+      ]
+     },
+     {
+      "id": "hristov-stab971-0854",
+      "distance": 9.664767865412842e-07,
+      "k1_k2": [
+       1,
+       -3
+      ]
+     },
+     {
+      "id": "hristov-stab971-0897",
+      "distance": 3.0195195622816644e-06,
+      "k1_k2": [
+       1,
+       -3
+      ]
+     }
+    ]
+   }
+  },
+  "multipliers_euler12431_vs_stab971_same_Tstar": {
+   "common_orbits": 7,
+   "max_relative_distance": 0.0
+  },
+  "multipliers_euler12431_vs_sym4860_euler_same_Tstar": {
+   "common_orbits": 35,
+   "max_relative_distance": 0.0
+  },
+  "multipliers_euler12431_vs_chor164_triv259_same_Tstar": {
+   "common_orbits": 6,
+   "max_relative_distance": 0.0
+  },
+  "multipliers_euler12431_vs_chor164_nontriv_same_Tstar": {
+   "common_orbits": 4,
+   "max_relative_distance": 0.0
+  },
+  "multipliers_stab971_vs_chor164_triv259_same_Tstar": {
+   "common_orbits": 9,
+   "max_relative_distance": 0.0
+  },
+  "stability_angles_fig8sat821_vs_stab971_same_Tstar": {
+   "common_orbits": 62,
+   "max_abs_diff": 0.0
+  },
+  "stability_angles_chor462_vs_stab971_same_Tstar": {
+   "common_orbits": 35,
+   "max_abs_diff": 0.0
+  }
+ },
+ "syzygy": {
+  "stab971": {
+   "scored": 39,
+   "match": 39,
+   "skipped_not_closed_in_double": 21,
+   "mismatches": [],
+   "symbol_to_body_index": {
+    "1": 0,
+    "2": 2,
+    "3": 1
+   },
+   "precision": "double, tol 1e-18"
+  },
+  "euler12431": {
+   "scored": 24,
+   "match": 24,
+   "skipped_not_closed_in_double": 36,
+   "mismatches": [],
+   "symbol_to_body_index": {
+    "1": 0,
+    "2": 2,
+    "3": 1
+   },
+   "precision": "double, tol 1e-18"
+  },
+  "sym4860_free": {
+   "scored": 16,
+   "match": 16,
+   "mismatches": [],
+   "symbol_to_body_index": {
+    "1": 0,
+    "2": 1,
+    "3": 2
+   },
+   "precision": "heyoka.real 268 bit, tol 1e-70",
+   "interval": "(0, T)",
+   "max_closure_of_scored_orbits": 9.375965861129942e-45
+  }
+ },
+ "monodromy": {
+  "stab971": {
+   "tried": 40,
+   "scored_(double_closure<1e-8)": 21,
+   "max_rel_dist_multipliers_away_from_1": 0.003746890081952143,
+   "n_within_1e-5": 20,
+   "outliers_rechecked_in_multiprecision": [
+    {
+     "id": "hristov-stab971-0092",
+     "double": 0.003746890081952143,
+     "closure": 3.5469377814069496e-69,
+     "rel_dist_multipliers_away_from_1": 1.8619903704768537e-41,
+     "precision": "heyoka.real 268 bit, tol 1e-70; mpmath.eig at 70 digits"
+    }
+   ],
+   "max_dist_multipliers_near_1_or_tiny": 6.68017587783766e-05,
+   "rows": [
+    {
+     "id": "hristov-stab971-0001",
+     "closure_double": 1.8096635301390052e-14,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.8502167545036927e-14,
+     "dist_multipliers_near_1_or_tiny": 1.424414038102263e-13
+    },
+    {
+     "id": "hristov-stab971-0002",
+     "closure_double": 2.8066438062523957e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 1.6147700219940144e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0003",
+     "closure_double": 1.2377376901184789e-11,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 2.1648778458903684e-09,
+     "dist_multipliers_near_1_or_tiny": 1.2398958827324005e-08
+    },
+    {
+     "id": "hristov-stab971-0004",
+     "closure_double": 9.890421814873207e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 2.0676305371925773e-09,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0005",
+     "closure_double": 2.1501245228705557e-11,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 3.0012252409080957e-09,
+     "dist_multipliers_near_1_or_tiny": 3.577830875317464e-08
+    },
+    {
+     "id": "hristov-stab971-0006",
+     "closure_double": 6.206146707654625e-14,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.385921866564631e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0007",
+     "closure_double": 2.435151434118358e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 5.5314808891864806e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0008",
+     "closure_double": 1.5357565219531466e-10,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 2.5870646610104227e-08,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0009",
+     "closure_double": 4.018063659572135e-12,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 2.6874213533119628e-09,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0010",
+     "closure_double": 4.552328327999759e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 1.0182877256694134e-09,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0011",
+     "closure_double": 4.439781875476001e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.789908105182375e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0092",
+     "closure_double": 8.696995310242247e-09,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 0.003746890081952143,
+     "dist_multipliers_near_1_or_tiny": 0.0,
+     "multiprecision_recheck": {
+      "closure": 3.5469377814069496e-69,
+      "rel_dist_multipliers_away_from_1": 1.8619903704768537e-41,
+      "precision": "heyoka.real 268 bit, tol 1e-70; mpmath.eig at 70 digits"
+     }
+    },
+    {
+     "id": "hristov-stab971-0212",
+     "closure_double": 9.946068965828403e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 5.4847514143852915e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0275",
+     "closure_double": 8.212690928191728e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 3.297786475600959e-11,
+     "dist_multipliers_near_1_or_tiny": 8.46170357977409e-08
+    },
+    {
+     "id": "hristov-stab971-0368",
+     "closure_double": 5.3845890819821936e-11,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 2.1662052988250203e-07,
+     "dist_multipliers_near_1_or_tiny": 4.082934071362015e-05
+    },
+    {
+     "id": "hristov-stab971-0414",
+     "closure_double": 2.471467475118061e-12,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 1.3930272909405423e-10,
+     "dist_multipliers_near_1_or_tiny": 3.2251742039260915e-10
+    },
+    {
+     "id": "hristov-stab971-0442",
+     "closure_double": 1.2378106622587748e-11,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 9.080049561551952e-08,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0664",
+     "closure_double": 4.3972603336328575e-12,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 9.716260273459957e-10,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-stab971-0778",
+     "closure_double": 8.733291867457638e-12,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 1.917982882241847e-09,
+     "dist_multipliers_near_1_or_tiny": 5.36511193250427e-08
+    },
+    {
+     "id": "hristov-stab971-0923",
+     "closure_double": 1.0953959961312876e-11,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 1.2281686004752005e-09,
+     "dist_multipliers_near_1_or_tiny": 6.68017587783766e-05
+    },
+    {
+     "id": "hristov-stab971-0965",
+     "closure_double": 5.135170066949968e-12,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 6.728891047583037e-10,
+     "dist_multipliers_near_1_or_tiny": 2.752329062128108e-05
+    }
+   ]
+  },
+  "euler12431": {
+   "tried": 40,
+   "scored_(double_closure<1e-8)": 13,
+   "max_rel_dist_multipliers_away_from_1": 3.625240193341067e-05,
+   "n_within_1e-5": 12,
+   "outliers_rechecked_in_multiprecision": [
+    {
+     "id": "hristov-euler12431-03179",
+     "double": 3.625240193341067e-05,
+     "closure": 4.516096610422981e-64,
+     "rel_dist_multipliers_away_from_1": 3.520423434325012e-21,
+     "precision": "heyoka.real 268 bit, tol 1e-70; mpmath.eig at 70 digits"
+    }
+   ],
+   "max_dist_multipliers_near_1_or_tiny": 7.000386641628655e-06,
+   "rows": [
+    {
+     "id": "hristov-euler12431-00001",
+     "closure_double": 1.8096635301390052e-14,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.8502167545036927e-14,
+     "dist_multipliers_near_1_or_tiny": 1.424414038102263e-13
+    },
+    {
+     "id": "hristov-euler12431-00002",
+     "closure_double": 5.98846113719971e-15,
+     "max_abs_given": 1.0958744193785703,
+     "rel_dist_multipliers_away_from_1": 1.4229165934570493e-14,
+     "dist_multipliers_near_1_or_tiny": 4.33603929553371e-14
+    },
+    {
+     "id": "hristov-euler12431-00004",
+     "closure_double": 2.928583727778886e-13,
+     "max_abs_given": 84.88520481384185,
+     "rel_dist_multipliers_away_from_1": 1.457474773868637e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-euler12431-00005",
+     "closure_double": 4.7961855718833867e-14,
+     "max_abs_given": 570.007171766917,
+     "rel_dist_multipliers_away_from_1": 2.565556193296556e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-euler12431-00006",
+     "closure_double": 9.69585578305609e-14,
+     "max_abs_given": 570.007171766917,
+     "rel_dist_multipliers_away_from_1": 1.735273503967201e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-euler12431-00007",
+     "closure_double": 1.7084111902931909e-12,
+     "max_abs_given": 339.323115901572,
+     "rel_dist_multipliers_away_from_1": 1.0236488794884737e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-euler12431-00008",
+     "closure_double": 3.3590319330831197e-12,
+     "max_abs_given": 1594.0625132875302,
+     "rel_dist_multipliers_away_from_1": 1.2683786063849508e-10,
+     "dist_multipliers_near_1_or_tiny": 1.5439041104597928e-10
+    },
+    {
+     "id": "hristov-euler12431-00009",
+     "closure_double": 1.1654046759453176e-11,
+     "max_abs_given": 17865.320164627152,
+     "rel_dist_multipliers_away_from_1": 9.489554925988864e-11,
+     "dist_multipliers_near_1_or_tiny": 8.890569857188894e-11
+    },
+    {
+     "id": "hristov-euler12431-00010",
+     "closure_double": 5.671241254390225e-12,
+     "max_abs_given": 17865.320164627152,
+     "rel_dist_multipliers_away_from_1": 1.0927970761613393e-09,
+     "dist_multipliers_near_1_or_tiny": 1.759190252712396e-10
+    },
+    {
+     "id": "hristov-euler12431-00061",
+     "closure_double": 4.203304371230843e-12,
+     "max_abs_given": 14128.393683547209,
+     "rel_dist_multipliers_away_from_1": 3.018082382274167e-11,
+     "dist_multipliers_near_1_or_tiny": 1.4230333084857064e-12
+    },
+    {
+     "id": "hristov-euler12431-00214",
+     "closure_double": 3.7674120440058735e-09,
+     "max_abs_given": 83179434.12337525,
+     "rel_dist_multipliers_away_from_1": 1.456526272231029e-07,
+     "dist_multipliers_near_1_or_tiny": 2.156464378866591e-08
+    },
+    {
+     "id": "hristov-euler12431-03179",
+     "closure_double": 3.286613874684787e-09,
+     "max_abs_given": 799965479.2048869,
+     "rel_dist_multipliers_away_from_1": 3.625240193341067e-05,
+     "dist_multipliers_near_1_or_tiny": 7.000386641628655e-06,
+     "multiprecision_recheck": {
+      "closure": 4.516096610422981e-64,
+      "rel_dist_multipliers_away_from_1": 3.520423434325012e-21,
+      "precision": "heyoka.real 268 bit, tol 1e-70; mpmath.eig at 70 digits"
+     }
+    },
+    {
+     "id": "hristov-euler12431-11660",
+     "closure_double": 3.570470847374704e-11,
+     "max_abs_given": 109257.10954029825,
+     "rel_dist_multipliers_away_from_1": 9.628155159143803e-10,
+     "dist_multipliers_near_1_or_tiny": 4.7855164373431826e-08
+    }
+   ]
+  },
+  "chor164_triv259": {
+   "tried": 40,
+   "scored_(double_closure<1e-8)": 26,
+   "max_rel_dist_multipliers_away_from_1": 8.384073677568973e-08,
+   "n_within_1e-5": 26,
+   "outliers_rechecked_in_multiprecision": [],
+   "max_dist_multipliers_near_1_or_tiny": 8.643352979564867e-06,
+   "rows": [
+    {
+     "id": "hristov-chor164_triv259-0001",
+     "closure_double": 1.8096635301390052e-14,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.8502167545036927e-14,
+     "dist_multipliers_near_1_or_tiny": 1.424414038102263e-13
+    },
+    {
+     "id": "hristov-chor164_triv259-0002",
+     "closure_double": 2.658352328321997e-11,
+     "max_abs_given": 10631.19178024711,
+     "rel_dist_multipliers_away_from_1": 2.575752194594739e-10,
+     "dist_multipliers_near_1_or_tiny": 4.298284141265006e-10
+    },
+    {
+     "id": "hristov-chor164_triv259-0003",
+     "closure_double": 1.25390007996243e-10,
+     "max_abs_given": 23192.79731338323,
+     "rel_dist_multipliers_away_from_1": 6.519228663848242e-10,
+     "dist_multipliers_near_1_or_tiny": 2.209448727354948e-10
+    },
+    {
+     "id": "hristov-chor164_triv259-0004",
+     "closure_double": 1.434205813520454e-14,
+     "max_abs_given": 13.485641001576726,
+     "rel_dist_multipliers_away_from_1": 1.9694784754492174e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0005",
+     "closure_double": 1.4800693694310847e-13,
+     "max_abs_given": 7.153692289024571,
+     "rel_dist_multipliers_away_from_1": 1.2791032894541633e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0006",
+     "closure_double": 2.524647157997606e-13,
+     "max_abs_given": 7.153692289024571,
+     "rel_dist_multipliers_away_from_1": 6.109750161592388e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0007",
+     "closure_double": 6.206146707654625e-14,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 4.385921866564631e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0008",
+     "closure_double": 2.435151434118358e-13,
+     "max_abs_given": 1.0,
+     "rel_dist_multipliers_away_from_1": 5.5314808891864806e-12,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0009",
+     "closure_double": 2.334511312732125e-11,
+     "max_abs_given": 24110.6248342417,
+     "rel_dist_multipliers_away_from_1": 5.518387032055205e-10,
+     "dist_multipliers_near_1_or_tiny": 3.3858440725667333e-09
+    },
+    {
+     "id": "hristov-chor164_triv259-0010",
+     "closure_double": 6.16086814963856e-10,
+     "max_abs_given": 24110.6248342417,
+     "rel_dist_multipliers_away_from_1": 7.737987437615896e-08,
+     "dist_multipliers_near_1_or_tiny": 1.519971178379155e-08
+    },
+    {
+     "id": "hristov-chor164_triv259-0040",
+     "closure_double": 1.1100583675950075e-10,
+     "max_abs_given": 25357.806073936837,
+     "rel_dist_multipliers_away_from_1": 5.145826602743373e-08,
+     "dist_multipliers_near_1_or_tiny": 2.4876750148906815e-09
+    },
+    {
+     "id": "hristov-chor164_triv259-0080",
+     "closure_double": 5.504982119618293e-10,
+     "max_abs_given": 45587.71079452872,
+     "rel_dist_multipliers_away_from_1": 8.384073677568973e-08,
+     "dist_multipliers_near_1_or_tiny": 4.277588079011106e-08
+    },
+    {
+     "id": "hristov-chor164_triv259-0087",
+     "closure_double": 6.744223660241887e-13,
+     "max_abs_given": 25.96985317055856,
+     "rel_dist_multipliers_away_from_1": 2.081912930571357e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0098",
+     "closure_double": 2.25283485285927e-12,
+     "max_abs_given": 223.31595986968102,
+     "rel_dist_multipliers_away_from_1": 2.3887892532103994e-11,
+     "dist_multipliers_near_1_or_tiny": 2.7418176002629855e-09
+    },
+    {
+     "id": "hristov-chor164_triv259-0137",
+     "closure_double": 2.949424794660476e-12,
+     "max_abs_given": 651.7890203825236,
+     "rel_dist_multipliers_away_from_1": 5.915297155210151e-10,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0139",
+     "closure_double": 1.8065549056700547e-12,
+     "max_abs_given": 19.99551525077606,
+     "rel_dist_multipliers_away_from_1": 1.5503212683560814e-11,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0145",
+     "closure_double": 1.7867374246804957e-12,
+     "max_abs_given": 1.2368049382784234,
+     "rel_dist_multipliers_away_from_1": 1.4445283178706485e-10,
+     "dist_multipliers_near_1_or_tiny": 4.97244629389488e-07
+    },
+    {
+     "id": "hristov-chor164_triv259-0154",
+     "closure_double": 7.049727850728019e-11,
+     "max_abs_given": 378099.1946099055,
+     "rel_dist_multipliers_away_from_1": 2.5500644288233467e-10,
+     "dist_multipliers_near_1_or_tiny": 8.643352979564867e-06
+    },
+    {
+     "id": "hristov-chor164_triv259-0193",
+     "closure_double": 3.3685477902456745e-10,
+     "max_abs_given": 297404.2962601126,
+     "rel_dist_multipliers_away_from_1": 9.203470747807674e-09,
+     "dist_multipliers_near_1_or_tiny": 2.5548763436289704e-09
+    },
+    {
+     "id": "hristov-chor164_triv259-0194",
+     "closure_double": 1.3576831045804305e-11,
+     "max_abs_given": 2140.2284989994846,
+     "rel_dist_multipliers_away_from_1": 9.688394184137472e-10,
+     "dist_multipliers_near_1_or_tiny": 2.0619153959103645e-10
+    },
+    {
+     "id": "hristov-chor164_triv259-0206",
+     "closure_double": 6.8357336576017705e-12,
+     "max_abs_given": 1523.4565030373894,
+     "rel_dist_multipliers_away_from_1": 1.37090550023089e-09,
+     "dist_multipliers_near_1_or_tiny": 2.2097593936967752e-11
+    },
+    {
+     "id": "hristov-chor164_triv259-0217",
+     "closure_double": 1.2774555857575365e-09,
+     "max_abs_given": 7526.966416346507,
+     "rel_dist_multipliers_away_from_1": 3.76826484184047e-08,
+     "dist_multipliers_near_1_or_tiny": 3.0836718930210083e-08
+    },
+    {
+     "id": "hristov-chor164_triv259-0218",
+     "closure_double": 1.0152224994127345e-09,
+     "max_abs_given": 58458.695078407785,
+     "rel_dist_multipliers_away_from_1": 2.764927685503354e-08,
+     "dist_multipliers_near_1_or_tiny": 1.837777081088851e-10
+    },
+    {
+     "id": "hristov-chor164_triv259-0222",
+     "closure_double": 3.4446365611008245e-10,
+     "max_abs_given": 3598.928724577357,
+     "rel_dist_multipliers_away_from_1": 1.7423755334140345e-08,
+     "dist_multipliers_near_1_or_tiny": 5.222116376032213e-09
+    },
+    {
+     "id": "hristov-chor164_triv259-0225",
+     "closure_double": 3.842676177256976e-12,
+     "max_abs_given": 1.641442882725167,
+     "rel_dist_multipliers_away_from_1": 7.150276565814061e-10,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    },
+    {
+     "id": "hristov-chor164_triv259-0247",
+     "closure_double": 1.709841157548908e-10,
+     "max_abs_given": 78338.18136210678,
+     "rel_dist_multipliers_away_from_1": 4.325587787004847e-08,
+     "dist_multipliers_near_1_or_tiny": 2.710561615231025e-10
+    }
+   ]
+  },
+  "chor164_nontriv": {
+   "tried": 40,
+   "scored_(double_closure<1e-8)": 5,
+   "max_rel_dist_multipliers_away_from_1": 7.027536131957302e-07,
+   "n_within_1e-5": 5,
+   "outliers_rechecked_in_multiprecision": [],
+   "max_dist_multipliers_near_1_or_tiny": 2.236357709843783e-07,
+   "rows": [
+    {
+     "id": "hristov-chor164_nontriv-0001",
+     "closure_double": 3.6060468067236765e-10,
+     "max_abs_given": 308566.6949263196,
+     "rel_dist_multipliers_away_from_1": 6.912920120669833e-09,
+     "dist_multipliers_near_1_or_tiny": 2.197375986175963e-10
+    },
+    {
+     "id": "hristov-chor164_nontriv-0002",
+     "closure_double": 6.026738330611181e-09,
+     "max_abs_given": 308566.6949263196,
+     "rel_dist_multipliers_away_from_1": 1.352245429797616e-07,
+     "dist_multipliers_near_1_or_tiny": 2.236357709843783e-07
+    },
+    {
+     "id": "hristov-chor164_nontriv-0003",
+     "closure_double": 6.541007658327146e-09,
+     "max_abs_given": 1559883.2747802425,
+     "rel_dist_multipliers_away_from_1": 2.939908593218333e-08,
+     "dist_multipliers_near_1_or_tiny": 2.0933342694869318e-08
+    },
+    {
+     "id": "hristov-chor164_nontriv-0005",
+     "closure_double": 1.322763010236372e-10,
+     "max_abs_given": 2539.322446752928,
+     "rel_dist_multipliers_away_from_1": 6.778004775578491e-09,
+     "dist_multipliers_near_1_or_tiny": 8.123643298416777e-09
+    },
+    {
+     "id": "hristov-chor164_nontriv-0111",
+     "closure_double": 1.6756148108917622e-09,
+     "max_abs_given": 652.6115777995758,
+     "rel_dist_multipliers_away_from_1": 7.027536131957302e-07,
+     "dist_multipliers_near_1_or_tiny": 0.0
+    }
+   ]
+  },
+  "sym4860_euler": {
+   "tried": 40,
+   "scored_(double_closure<1e-8)": 0,
+   "max_rel_dist_multipliers_away_from_1": null,
+   "n_within_1e-5": 0,
+   "outliers_rechecked_in_multiprecision": [],
+   "max_dist_multipliers_near_1_or_tiny": null,
+   "rows": []
+  },
+  "note": "double precision; every given multiplier is matched to the nearest eigenvalue of the 12x12 monodromy matrix. Multipliers within 0.1 of 1 are reported separately because the eight trivial unit eigenvalues sit in Jordan blocks and scatter numerically; tiny multipliers (1/lambda of a large one) are lost in double."
+ },
+ "twins": {
+  "rows": [
+   {
+    "row": 1,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 5.396436236546766e-100,
+    "scale_alpha_from_energies": 0.034253074916137015,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 1.8634121631535405e-15,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 2.494334541653781e-15
+   },
+   {
+    "row": 2,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 1.8082694229233193e-99,
+    "scale_alpha_from_energies": 0.015097510431361328,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 5.107196794838311e-15,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 7.410538699208532e-15
+   },
+   {
+    "row": 3,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 3.0748323687053203e-99,
+    "scale_alpha_from_energies": 0.014601401817798393,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 1.6620161030008106e-15,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 2.2735055621486064e-15
+   },
+   {
+    "row": 7,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 1.1744204468738481e-94,
+    "scale_alpha_from_energies": 0.5263508832777729,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 2.2218014908997303e-16,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 2.0774558209498831e-16
+   },
+   {
+    "row": 14,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 6.102120898036449e-99,
+    "scale_alpha_from_energies": 0.06020273770897113,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 4.440892098500626e-16,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 4.1099693614508834e-16
+   },
+   {
+    "row": 28,
+    "max_abs_velocity_of_euler_state_at_T_over_4": 1.0734735990474252e-98,
+    "scale_alpha_from_energies": 0.23693475797518157,
+    "max_rel_diff_sorted_sides_(alpha*euler_triangle_at_T/4)_vs_free_triangle": 3.2687748387360263e-16,
+    "rel_diff_T_free_vs_alpha^1.5_T_euler": 3.4838604165357325e-16
+   }
+  ],
+  "precision": "heyoka.real 368 bit, tol 1e-100; side and period comparisons in double"
+ },
+ "near_equal_tstar": {
+  "control_exactly_equal_Tstar": {
+   "rel_diff_vx_image_vs_other_row": 1.6711427663691367e-99,
+   "rel_diff_vx_image_vs_own_row": 0.03585879875977699,
+   "rel_diff_vy_image_vs_other_row": 7.369233157283158e-102,
+   "rel_diff_vy_image_vs_own_row": 0.013517478436432117,
+   "rel_diff_T_image_vs_other_row": 5.3868390813410374e-102,
+   "rel_diff_T_image_vs_own_row": 0.011440048530140447,
+   "relative_Tstar_gap_of_the_two_rows": 0.0,
+   "middle_body_index_at_half_period": 2,
+   "half_distance_of_outer_bodies": "0.992445277459471341055184155641",
+   "euler_defect_middle_body_offset": 1.0544890124577591e-99,
+   "euler_defect_outer_velocity_difference": 1.3406093033365434e-99,
+   "closure_full_period": 1.9870605039265487e-99,
+   "prec_bits": 368,
+   "tol_digits": 100,
+   "from": "hristov-fig8sat821-0603",
+   "other": "hristov-fig8sat821-0604"
+  },
+  "control_published_twin_pair": {
+   "rel_diff_vx_image_vs_other_row": 0.27071664440215687,
+   "rel_diff_vx_image_vs_own_row": 1.812078197377298e-99,
+   "rel_diff_vy_image_vs_other_row": 0.004333496133993202,
+   "rel_diff_vy_image_vs_own_row": 5.062298665457557e-102,
+   "rel_diff_T_image_vs_other_row": 0.23951557761480902,
+   "rel_diff_T_image_vs_own_row": 1.107304021194485e-101,
+   "relative_Tstar_gap_of_the_two_rows": 1.0148318192248109e-25,
+   "middle_body_index_at_half_period": 2,
+   "half_distance_of_outer_bodies": "1.0",
+   "euler_defect_middle_body_offset": 7.778396676597825e-100,
+   "euler_defect_outer_velocity_difference": 1.058207355435161e-99,
+   "closure_full_period": 2.1710973770887067e-99,
+   "prec_bits": 368,
+   "tol_digits": 100,
+   "from": "hristov-fig8sat821-0601",
+   "other": "hristov-fig8sat821-0602"
+  },
+  "Tstar_equal_to_50_digits_only": {
+   "rel_diff_vx_image_vs_other_row": 0.0735958670661215,
+   "rel_diff_vx_image_vs_own_row": 4.076336720016573e-140,
+   "rel_diff_vy_image_vs_other_row": 0.001716096889690893,
+   "rel_diff_vy_image_vs_own_row": 4.8873665216188225e-142,
+   "rel_diff_T_image_vs_other_row": 0.06212686994832648,
+   "rel_diff_T_image_vs_own_row": 3.75033572026885e-142,
+   "relative_Tstar_gap_of_the_two_rows": 1.7662891849720649e-50,
+   "middle_body_index_at_half_period": 2,
+   "half_distance_of_outer_bodies": "1.0",
+   "euler_defect_middle_body_offset": 1.6313075105328122e-140,
+   "euler_defect_outer_velocity_difference": 2.624134249578156e-140,
+   "closure_full_period": 2.726010451850296e-139,
+   "prec_bits": 500,
+   "tol_digits": 140,
+   "from": "hristov-fig8sat821-0607",
+   "other": "hristov-fig8sat821-0608"
+  },
+  "Tstar_equal_to_50_digits_only_reverse": {
+   "rel_diff_vx_image_vs_other_row": 0.0794425072706086,
+   "rel_diff_vx_image_vs_own_row": 6.95179665923048e-139,
+   "rel_diff_vy_image_vs_other_row": 0.0017190469407992312,
+   "rel_diff_vy_image_vs_own_row": 1.159756007664495e-141,
+   "rel_diff_T_image_vs_other_row": 0.06624229648726956,
+   "rel_diff_T_image_vs_own_row": 3.70739797294131e-141,
+   "relative_Tstar_gap_of_the_two_rows": 1.7662891849720649e-50,
+   "middle_body_index_at_half_period": 2,
+   "half_distance_of_outer_bodies": "1.0",
+   "euler_defect_middle_body_offset": 3.770853367207076e-139,
+   "euler_defect_outer_velocity_difference": 4.902154209206955e-139,
+   "closure_full_period": 1.0798976104736707e-138,
+   "prec_bits": 500,
+   "tol_digits": 140,
+   "from": "hristov-fig8sat821-0608",
+   "other": "hristov-fig8sat821-0607"
+  }
+ },
+ "overlap": {
+  "distinct_orbits_Tstar_40_digits": {
+   "stab971": 685,
+   "sym4860_euler": 4860,
+   "sym4860_free": 4860,
+   "euler12431": 6333,
+   "euler_add332": 332,
+   "fig8sat821": 613,
+   "chor164_nontriv": 129,
+   "chor164_triv259": 196,
+   "chor462": 347,
+   "new123": 114,
+   "euler421562": 211524
+  },
+  "shared_orbits": {
+   "stab971 & euler12431": 7,
+   "stab971 & fig8sat821": 64,
+   "stab971 & chor164_triv259": 9,
+   "stab971 & chor462": 35,
+   "stab971 & euler421562": 47,
+   "sym4860_euler & sym4860_free": 4860,
+   "sym4860_euler & euler12431": 35,
+   "sym4860_euler & euler_add332": 1,
+   "sym4860_euler & euler421562": 76,
+   "sym4860_free & euler12431": 35,
+   "sym4860_free & euler_add332": 1,
+   "sym4860_free & euler421562": 76,
+   "euler12431 & fig8sat821": 22,
+   "euler12431 & chor164_nontriv": 4,
+   "euler12431 & chor164_triv259": 6,
+   "euler12431 & chor462": 6,
+   "euler12431 & new123": 26,
+   "euler12431 & euler421562": 6333,
+   "euler_add332 & euler421562": 78,
+   "fig8sat821 & chor164_triv259": 49,
+   "fig8sat821 & chor462": 49,
+   "fig8sat821 & euler421562": 195,
+   "chor164_nontriv & euler421562": 13,
+   "chor164_triv259 & chor462": 50,
+   "chor164_triv259 & euler421562": 21,
+   "chor462 & euler421562": 14,
+   "new123 & euler421562": 111
+  },
+  "shared_starting_states": {
+   "stab971 & euler12431": 8,
+   "stab971 & fig8sat821": 84,
+   "stab971 & chor164_triv259": 13,
+   "stab971 & chor462": 54,
+   "stab971 & euler421562": 56,
+   "sym4860_euler & euler12431": 35,
+   "sym4860_euler & euler_add332": 1,
+   "sym4860_euler & euler421562": 76,
+   "euler12431 & fig8sat821": 33,
+   "euler12431 & chor164_nontriv": 7,
+   "euler12431 & chor164_triv259": 8,
+   "euler12431 & chor462": 8,
+   "euler12431 & new123": 30,
+   "euler12431 & euler421562": 12431,
+   "euler_add332 & euler421562": 78,
+   "fig8sat821 & chor164_triv259": 65,
+   "fig8sat821 & chor462": 65,
+   "fig8sat821 & euler421562": 278,
+   "chor164_nontriv & euler421562": 21,
+   "chor164_triv259 & chor462": 69,
+   "chor164_triv259 & euler421562": 35,
+   "chor462 & euler421562": 19,
+   "new123 & euler421562": 120
+  },
+  "distinct_orbits_in_union_without_euler421562": 25683,
+  "distinct_orbits_in_union_with_sym4860_counted_once": "sym4860_euler and sym4860_free share all 4860 T* keys",
+  "distinct_orbits_in_union_with_euler421562": 230449,
+  "orbits_flagged_stable_in_one_subset_and_unstable_in_another": [
+   {
+    "tstar_key": "3.787306233742936872353037831332480071881e+2",
+    "stable_in": [
+     "stab971"
+    ],
+    "unstable_in": [
+     "fig8sat821"
+    ]
+   },
+   {
+    "tstar_key": "5.080433184722544503434641891866045783854e+2",
+    "stable_in": [
+     "stab971"
+    ],
+    "unstable_in": [
+     "fig8sat821"
+    ]
+   }
+  ],
+  "stable_orbits_of_other_subsets_vs_stab971": {
+   "sym4860_euler": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "sym4860_free": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "euler12431": {
+    "stable_orbits": 7,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "euler_add332": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "fig8sat821": {
+    "stable_orbits": 62,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "chor164_nontriv": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "chor164_triv259": {
+    "stable_orbits": 9,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "chor462": {
+    "stable_orbits": 108,
+    "of_which_absent_from_stab971": 73,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 73,
+    "absent_ids": [
+     "hristov-chor462-203",
+     "hristov-chor462-204",
+     "hristov-chor462-207",
+     "hristov-chor462-208",
+     "hristov-chor462-211",
+     "hristov-chor462-215",
+     "hristov-chor462-216",
+     "hristov-chor462-218",
+     "hristov-chor462-219",
+     "hristov-chor462-226",
+     "hristov-chor462-227",
+     "hristov-chor462-230",
+     "hristov-chor462-231",
+     "hristov-chor462-232",
+     "hristov-chor462-233",
+     "hristov-chor462-238",
+     "hristov-chor462-239",
+     "hristov-chor462-242",
+     "hristov-chor462-243",
+     "hristov-chor462-244",
+     "hristov-chor462-245",
+     "hristov-chor462-246",
+     "hristov-chor462-251",
+     "hristov-chor462-252",
+     "hristov-chor462-255",
+     "hristov-chor462-256",
+     "hristov-chor462-260",
+     "hristov-chor462-264",
+     "hristov-chor462-279",
+     "hristov-chor462-280",
+     "hristov-chor462-283",
+     "hristov-chor462-284",
+     "hristov-chor462-293",
+     "hristov-chor462-299",
+     "hristov-chor462-300",
+     "hristov-chor462-303",
+     "hristov-chor462-304",
+     "hristov-chor462-305",
+     "hristov-chor462-308",
+     "hristov-chor462-311",
+     "hristov-chor462-318",
+     "hristov-chor462-319",
+     "hristov-chor462-322",
+     "hristov-chor462-329",
+     "hristov-chor462-330",
+     "hristov-chor462-331",
+     "hristov-chor462-332",
+     "hristov-chor462-334",
+     "hristov-chor462-341",
+     "hristov-chor462-343",
+     "hristov-chor462-346",
+     "hristov-chor462-348",
+     "hristov-chor462-349",
+     "hristov-chor462-358",
+     "hristov-chor462-360",
+     "hristov-chor462-362",
+     "hristov-chor462-363",
+     "hristov-chor462-364",
+     "hristov-chor462-367",
+     "hristov-chor462-369"
+    ]
+   },
+   "new123": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   },
+   "euler421562": {
+    "stable_orbits": 0,
+    "of_which_absent_from_stab971": 0,
+    "absent_with_Tstar_below_800": 0,
+    "absent_with_Tstar_above_800": 0,
+    "absent_ids": []
+   }
+  },
+  "pairs_of_rows_with_different_Tstar_closer_than_1e-12_relative": [
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0182",
+     "hristov-fig8sat821-0183"
+    ],
+    "relative_Tstar_gap": 3.3687928944898665e-15,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0184",
+     "hristov-fig8sat821-0185"
+    ],
+    "relative_Tstar_gap": 1.847385162149517e-17,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0190",
+     "hristov-fig8sat821-0191"
+    ],
+    "relative_Tstar_gap": 2.467406802695554e-19,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0516",
+     "hristov-fig8sat821-0517"
+    ],
+    "relative_Tstar_gap": 1.1373131940323874e-16,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0567",
+     "hristov-fig8sat821-0568"
+    ],
+    "relative_Tstar_gap": 4.571349300874899e-14,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0602",
+     "hristov-fig8sat821-0601"
+    ],
+    "relative_Tstar_gap": 1.0148318192248109e-25,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0608",
+     "hristov-fig8sat821-0607"
+    ],
+    "relative_Tstar_gap": 1.7662891849720649e-50,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": true
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0667",
+     "hristov-fig8sat821-0668"
+    ],
+    "relative_Tstar_gap": 3.8026171883727284e-14,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0705",
+     "hristov-fig8sat821-0706"
+    ],
+    "relative_Tstar_gap": 3.026602598352981e-20,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0707",
+     "hristov-fig8sat821-0708"
+    ],
+    "relative_Tstar_gap": 1.652581434051239e-23,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0709",
+     "hristov-fig8sat821-0710"
+    ],
+    "relative_Tstar_gap": 6.880940962290693e-17,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0811",
+     "hristov-fig8sat821-0812"
+    ],
+    "relative_Tstar_gap": 2.3455506951939713e-17,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0813",
+     "hristov-fig8sat821-0814"
+    ],
+    "relative_Tstar_gap": 1.1560266940400397e-13,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "fig8sat821",
+    "ids": [
+     "hristov-fig8sat821-0815",
+     "hristov-fig8sat821-0816"
+    ],
+    "relative_Tstar_gap": 9.146680149752136e-31,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor164_triv259",
+    "ids": [
+     "hristov-chor164_triv259-0143",
+     "hristov-chor164_triv259-0142"
+    ],
+    "relative_Tstar_gap": 1.0148318192248109e-25,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-048",
+     "hristov-chor462-047"
+    ],
+    "relative_Tstar_gap": 1.0148318192248109e-25,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-119",
+     "hristov-chor462-120"
+    ],
+    "relative_Tstar_gap": 4.212362493888441e-17,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-125",
+     "hristov-chor462-126"
+    ],
+    "relative_Tstar_gap": 1.9748713940887147e-13,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-136",
+     "hristov-chor462-137"
+    ],
+    "relative_Tstar_gap": 9.297598472140135e-14,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-153",
+     "hristov-chor462-154"
+    ],
+    "relative_Tstar_gap": 1.5161851326130043e-24,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-155",
+     "hristov-chor462-156"
+    ],
+    "relative_Tstar_gap": 5.526377484959367e-13,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-176",
+     "hristov-chor462-177"
+    ],
+    "relative_Tstar_gap": 4.951520693921008e-17,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-229",
+     "hristov-chor462-230"
+    ],
+    "relative_Tstar_gap": 3.230059699041574e-16,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-260",
+     "hristov-chor462-261"
+    ],
+    "relative_Tstar_gap": 1.4366120341318918e-15,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-274",
+     "hristov-chor462-275"
+    ],
+    "relative_Tstar_gap": 3.206137713546519e-13,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-278",
+     "hristov-chor462-279"
+    ],
+    "relative_Tstar_gap": 1.0389413126806927e-13,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-298",
+     "hristov-chor462-299"
+    ],
+    "relative_Tstar_gap": 1.896270387427809e-14,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-320",
+     "hristov-chor462-321"
+    ],
+    "relative_Tstar_gap": 2.1468899638495898e-19,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-322",
+     "hristov-chor462-323"
+    ],
+    "relative_Tstar_gap": 7.331058516639305e-18,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-333",
+     "hristov-chor462-334"
+    ],
+    "relative_Tstar_gap": 2.6711779270319784e-16,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-356",
+     "hristov-chor462-357"
+    ],
+    "relative_Tstar_gap": 1.964849530378299e-17,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-357",
+     "hristov-chor462-358"
+    ],
+    "relative_Tstar_gap": 7.083309397653366e-18,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-364",
+     "hristov-chor462-365"
+    ],
+    "relative_Tstar_gap": 6.190164864105685e-23,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-380",
+     "hristov-chor462-381"
+    ],
+    "relative_Tstar_gap": 1.1652321137923146e-18,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-388",
+     "hristov-chor462-389"
+    ],
+    "relative_Tstar_gap": 1.6968764847205613e-13,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-410",
+     "hristov-chor462-411"
+    ],
+    "relative_Tstar_gap": 1.1185518603567305e-13,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-412",
+     "hristov-chor462-413"
+    ],
+    "relative_Tstar_gap": 7.275856815805212e-17,
+    "flags_linearly_stable": [
+     false,
+     true
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-421",
+     "hristov-chor462-422"
+    ],
+    "relative_Tstar_gap": 1.9670142418701304e-14,
+    "flags_linearly_stable": [
+     false,
+     false
+    ],
+    "same_key40": false
+   },
+   {
+    "subset": "chor462",
+    "ids": [
+     "hristov-chor462-431",
+     "hristov-chor462-432"
+    ],
+    "relative_Tstar_gap": 7.352805834474407e-14,
+    "flags_linearly_stable": [
+     true,
+     false
+    ],
+    "same_key40": false
+   }
+  ],
+  "same_starting_state_with_conflicting_stability_flags": [
+   {
+    "ids_and_flags": [
+     [
+      "hristov-stab971-0197",
+      true
+     ],
+     [
+      "hristov-fig8sat821-0648",
+      false
+     ]
+    ]
+   },
+   {
+    "ids_and_flags": [
+     [
+      "hristov-stab971-0354",
+      true
+     ],
+     [
+      "hristov-fig8sat821-0766",
+      false
+     ]
+    ]
+   }
+  ],
+  "stab971_orbits_by_presence_elsewhere": {
+   "sym4860_euler": 0,
+   "sym4860_free": 0,
+   "euler12431": 7,
+   "euler_add332": 0,
+   "fig8sat821": 64,
+   "chor164_nontriv": 0,
+   "chor164_triv259": 9,
+   "chor462": 35,
+   "new123": 0,
+   "euler421562": 47
+  },
+  "stab971_orbits_found_in_no_other_subset_(excluding_euler421562)": 590
+ }
+}

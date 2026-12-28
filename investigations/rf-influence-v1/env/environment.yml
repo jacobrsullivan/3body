@@ -1,0 +1,20 @@
+name: rf-influence-v1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - sympy
+  - mpmath
+  - heyoka.py
+  - python-flint
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - joblib
+  - pytest
+  - pyarrow
+  - pip
+  - pip:
+      - pysr

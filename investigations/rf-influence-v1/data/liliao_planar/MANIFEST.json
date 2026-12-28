@@ -1,0 +1,121 @@
+{
+ "source": "liliao_planar",
+ "repository": "https://github.com/sjtu-liao/three-body",
+ "pinned_commit": "b96b0193579a9952299d710ed616f529bb7cf898",
+ "local_path_relative_to": "investigation root (the folder holding CHARTER.md)",
+ "n_files": 14,
+ "files": [
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/README.md",
+   "local_path": "data/raw/liliao_planar/README.md",
+   "bytes": 26782,
+   "sha256": "69492d406dd2f1e79ccb361811d83ea01e2b31b0e458b226316aa095ce470c55",
+   "retrieved_utc": "2026-12-24T15:20:55Z",
+   "role": "repository README (description, papers, links)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/three-body-pictures.md",
+   "local_path": "data/raw/liliao_planar/three-body-pictures.md",
+   "bytes": 303267,
+   "sha256": "f77f7e4f6796c28551c8a5da1cc840174532bcab4cf56fc55ecd55e38a7dea4f",
+   "retrieved_utc": "2026-12-24T15:20:56Z",
+   "role": "equal695: v1, v2, T, T*, Lf per orbit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/three-body-free-group-word.md",
+   "local_path": "data/raw/liliao_planar/three-body-free-group-word.md",
+   "bytes": 149151,
+   "sha256": "f60c500cbf3b9cc7b92a94c064f8f98ab2cd849927c1336314fa86299ea53aec",
+   "retrieved_utc": "2026-12-24T15:20:56Z",
+   "role": "equal695: free-group word per orbit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/three-body-unequal-mass-pictures.md",
+   "local_path": "data/raw/liliao_planar/three-body-unequal-mass-pictures.md",
+   "bytes": 649349,
+   "sha256": "3820d7ded6ac847c5c4876fe491a5e64ade035452f9755061f0b4d335f4123af",
+   "retrieved_utc": "2026-12-24T15:20:56Z",
+   "role": "unequal1349: m3, v1, v2, T, T*, Lf per orbit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/three-body-unequal-mass-free-group-word.md",
+   "local_path": "data/raw/liliao_planar/three-body-unequal-mass-free-group-word.md",
+   "bytes": 315289,
+   "sha256": "12c39b1ed274325d294dae30fec29d5c11d6042b160b459c52dd8e8ad4c85f4d",
+   "retrieved_utc": "2026-12-24T15:20:57Z",
+   "role": "unequal1349: free-group word per orbit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/free-fall-3b-pictures.md",
+   "local_path": "data/raw/liliao_planar/free-fall-3b-pictures.md",
+   "bytes": 118767,
+   "sha256": "7fc7b577d609589d0c82ce35cb46964030639d53e8f494a427d66c838d179c81",
+   "retrieved_utc": "2026-12-24T15:20:57Z",
+   "role": "freefall316: masses, x, y, T per orbit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/free-fall-3b-free-group-word.md",
+   "local_path": "data/raw/liliao_planar/free-fall-3b-free-group-word.md",
+   "bytes": 24250,
+   "sha256": "074da671c0cfe57273f0d4dc9361ce21e140ef0c95891075b1a027ab5ec69139",
+   "retrieved_utc": "2026-12-24T15:20:57Z",
+   "role": "freefall316: free-group word per orbit"
+  },
+  {
+   "url": "https://api.github.com/repos/sjtu-liao/three-body/git/trees/b96b0193579a9952299d710ed616f529bb7cf898?recursive=1",
+   "local_path": "data/raw/liliao_planar/repo_tree_recursive.json",
+   "bytes": 1167058,
+   "sha256": "9e8cfd936be4ca0f6f473e59958bc6ab70c42843feb2884c794eda163306fa55",
+   "retrieved_utc": "2026-12-24T15:20:58Z",
+   "role": "recursive listing of the whole repository at the pinned commit"
+  },
+  {
+   "url": "https://api.github.com/repos/sjtu-liao/three-body/commits?per_page=5&sha=main",
+   "local_path": "data/raw/liliao_planar/repo_commits_main.json",
+   "bytes": 10041,
+   "sha256": "1b0a13ec983c5102763fff2520cb3d88d39661cfc290d97483b671b9609b31be",
+   "retrieved_utc": "2026-12-24T15:20:58Z",
+   "role": "last 5 commits of branch main at retrieval time"
+  },
+  {
+   "url": "https://api.github.com/repos/sjtu-liao/three-body",
+   "local_path": "data/raw/liliao_planar/repo_metadata.json",
+   "bytes": 5196,
+   "sha256": "f6accdb5dc8ec91f7f7db080d28e93491c46a14a78ed96aeaa4ec8a32c4d78dc",
+   "retrieved_utc": "2026-12-24T15:20:59Z",
+   "role": "repository metadata (licence field, dates)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/paper/2017-SCPMA-3body.pdf",
+   "local_path": "data/raw/liliao_planar/papers/2017-SCPMA-3body.pdf",
+   "bytes": 2079353,
+   "sha256": "ab2ef5c8cdeb4c01b75ff9ee598fda29073153626e16cf7f56a99cc66232219d",
+   "retrieved_utc": "2026-12-24T15:20:59Z",
+   "role": "Li & Liao 2017 (equal695) journal PDF"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/paper/2018-PASJ-3body.pdf",
+   "local_path": "data/raw/liliao_planar/papers/2018-PASJ-3body.pdf",
+   "bytes": 680927,
+   "sha256": "553d9359d5c44db8bd27b46e0eff11389e3876e0d6ace1f1133ca9ec3be2fb5f",
+   "retrieved_utc": "2026-12-24T15:21:00Z",
+   "role": "Li, Jing & Liao 2018 (unequal1349) journal PDF; Table 1 and Sect. 4 hold the only stability statements"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/paper/2019-NA-3body.pdf",
+   "local_path": "data/raw/liliao_planar/papers/2019-NA-3body.pdf",
+   "bytes": 1128389,
+   "sha256": "acf222bcac70fe846b5430a1d49c5880df0be457f920801bfd77b6a3b7f5ef27",
+   "retrieved_utc": "2026-12-24T15:21:00Z",
+   "role": "Li & Liao 2019 (freefall316) journal PDF"
+  },
+  {
+   "url": "https://arxiv.org/e-print/1709.04775v1",
+   "local_path": "data/raw/liliao_planar/arxiv/arXiv-1709.04775v1.tar.gz",
+   "bytes": 1048782,
+   "sha256": "e5e10692883b6c772ee95c81ef6bba54f2d7bbf5fc2f31771b37696f229bcad3",
+   "retrieved_utc": "2026-12-24T15:21:01Z",
+   "role": "arXiv v1 source (TeX with all 1349 rows, no stability columns)"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage neighbours, config config_round3.json (fbd543d9918d), workers 10 -> results/110_round3_test/test_run/L
+[00:21:20] STAGE 2 neighbour runs, set L: 80 orbits, 43520 jobs -> neighbours.jsonl (workers 10); predictions.csv SHA-256 70a3475809cafa6edece9639a5ed0cf9b730b7eddcf5ace51b303ea95aef6c84; seal f51371313452026bfc251371f717f885a38177927d1706dbf772709cf5c2bfd2
+  1000/43520 done, 12 s
+  2000/43520 done, 48 s
+  3000/43520 done, 64 s
+  4000/43520 done, 80 s
+  5000/43520 done, 140 s
+  6000/43520 done, 181 s
+  7000/43520 done, 223 s
+  8000/43520 done, 235 s
+  9000/43520 done, 247 s
+  10000/43520 done, 302 s
+  11000/43520 done, 308 s
+  12000/43520 done, 354 s
+  13000/43520 done, 430 s
+  14000/43520 done, 487 s
+  15000/43520 done, 552 s
+  16000/43520 done, 614 s
+  17000/43520 done, 678 s
+  18000/43520 done, 745 s
+  19000/43520 done, 796 s
+  20000/43520 done, 864 s
+  21000/43520 done, 922 s
+  22000/43520 done, 982 s
+  23000/43520 done, 1037 s
+  24000/43520 done, 1097 s
+  25000/43520 done, 1149 s
+  26000/43520 done, 1211 s
+  27000/43520 done, 1260 s
+  28000/43520 done, 1309 s
+  29000/43520 done, 1365 s
+  30000/43520 done, 1427 s
+  31000/43520 done, 1474 s
+  32000/43520 done, 1528 s
+  33000/43520 done, 1616 s
+  34000/43520 done, 1693 s
+  35000/43520 done, 1786 s
+  36000/43520 done, 1868 s
+  37000/43520 done, 1932 s
+  38000/43520 done, 2015 s
+  39000/43520 done, 2100 s
+  40000/43520 done, 2171 s
+  41000/43520 done, 2241 s
+  42000/43520 done, 2320 s
+  43000/43520 done, 2372 s
+STAGE 2 neighbour runs DONE, set L: {"measurement": "STAGE 2 neighbour runs", "jobs": 43520, "ran_now": 43520, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"close": 16375, "escape": 5207, "completed": 21938}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 19246.008410999966, "cpu_seconds_linear_excursions": 897.5439779999966, "wall_seconds_now": 2414.8824582099915, "workers": 10}

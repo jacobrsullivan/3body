@@ -1,0 +1,10 @@
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage recheck, config config_round3.json (fbd543d9918d), workers 10 -> results/110_round3_test/test_run/A
+[18:53:24] re-check at another tolerance, set A: 208 orbits, 7488 jobs -> recheck_tol.jsonl (workers 10); predictions.csv SHA-256 2a1dd5f2891578e067809d249b319b1ffc1f3db7c7cca59a4c4259c00dec4e8f; seal 13573e0a570ae723589b8ebae42c04feb02ed9b79b46cffa3f6c3580bf979da5
+  1000/7488 done, 330 s
+  2000/7488 done, 742 s
+  3000/7488 done, 1177 s
+  4000/7488 done, 1740 s
+  5000/7488 done, 2105 s
+  6000/7488 done, 2121 s
+  7000/7488 done, 2133 s
+re-check at another tolerance DONE, set A: {"measurement": "re-check at another tolerance", "jobs": 7488, "ran_now": 7488, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 2368, "close": 4698, "escape": 422}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 12547.327254000018, "cpu_seconds_linear_excursions": 138.056117000004, "wall_seconds_now": 2144.7664382457733, "workers": 10}

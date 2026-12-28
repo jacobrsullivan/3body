@@ -1,0 +1,55 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060; workers 8
+Sat 26 Dec 2026 13:03:48 GMT
+state taken over from trial G2d: neighbours.jsonl 0 records; timing.csv 1 bytes: 0a
+
+# start 4 of the stage neighbours, no fault
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+[13:03:49] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+-> neighbours.jsonl holds 576 of 576 records; timing.csv 1 bytes; lines in stages.jsonl for the stage neighbours: 0
+
+# start 5 of the stage neighbours, no fault
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+[13:05:02] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+-> neighbours.jsonl holds 576 of 576 records; timing.csv 1 bytes; lines in stages.jsonl for the stage neighbours: 0
+
+# the stage recheck in the same folder
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+[13:05:03] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+-> recheck_tol.jsonl holds 72 of 72 records; lines in stages.jsonl for the stage recheck: 0
+
+# tables and analyse
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_
+[exit=0]
+set C2 (design C2): verdict of the set: uninformative
+orbit_table.csv: byte-identical to the main trial
+share_curves.csv: byte-identical to the main trial
+
+# the same after timing.csv is removed by hand
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[13:05:13] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f78
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 576, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 368, "cl
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[13:05:14] re-check at another tolerance, set C2: 2 orbits, 72 jobs -> recheck_tol.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc
+re-check at another tolerance DONE, set C2: {"measurement": "re-check at another tolerance", "jobs": 72, "ran_now": 0, "skipped_done": 72, "failed": 0, "retried_errors": 0, "status_counts": {"complete
+[exit=0]
+Sat 26 Dec 2026 13:05:14 GMT

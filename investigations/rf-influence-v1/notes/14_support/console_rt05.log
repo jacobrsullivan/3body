@@ -1,0 +1,13 @@
+DEVELOPMENT PHASE: development orbits only. An 'oracle' rule (predicted radius = the centre of a fitted share curve, with a stated error) is scored on simulated ladders to see what the ladder alone costs a good rule. Not a test result.
+A: common exponent 2.5; development orbits 117
+   oracle with error 0.00 dex (sd): share of near pairs right 0.951; P(P - C0 >= 0.1) 1.000; median x mean +0.001 (5 %..95 %: -0.010..+0.012); P(abs median x <= 0.1) 1.000; half width of x 0.060
+   oracle with error 0.05 dex (sd): share of near pairs right 0.937; P(P - C0 >= 0.1) 1.000; median x mean +0.001 (5 %..95 %: -0.013..+0.015); P(abs median x <= 0.1) 1.000; half width of x 0.077
+   oracle with error 0.10 dex (sd): share of near pairs right 0.910; P(P - C0 >= 0.1) 1.000; median x mean +0.000 (5 %..95 %: -0.020..+0.021); P(abs median x <= 0.1) 1.000; half width of x 0.115
+   oracle with error 0.15 dex (sd): share of near pairs right 0.874; P(P - C0 >= 0.1) 1.000; median x mean +0.001 (5 %..95 %: -0.027..+0.029); P(abs median x <= 0.1) 1.000; half width of x 0.159
+   oracle with error 0.20 dex (sd): share of near pairs right 0.837; P(P - C0 >= 0.1) 0.989; median x mean -0.001 (5 %..95 %: -0.037..+0.036); P(abs median x <= 0.1) 1.000; half width of x 0.206
+C2: common exponent 2.25; development orbits 42
+   oracle with error 0.00 dex (sd): share of near pairs right 0.923; P(P - C0 >= 0.03) 1.000; median x mean -0.006 (5 %..95 %: -0.021..+0.007); P(abs median x <= 0.2) 1.000; half width of x 0.067
+   oracle with error 0.05 dex (sd): share of near pairs right 0.908; P(P - C0 >= 0.03) 1.000; median x mean -0.005 (5 %..95 %: -0.022..+0.014); P(abs median x <= 0.2) 1.000; half width of x 0.083
+   oracle with error 0.10 dex (sd): share of near pairs right 0.879; P(P - C0 >= 0.03) 1.000; median x mean -0.004 (5 %..95 %: -0.029..+0.023); P(abs median x <= 0.2) 1.000; half width of x 0.118
+   oracle with error 0.15 dex (sd): share of near pairs right 0.848; P(P - C0 >= 0.03) 0.999; median x mean -0.004 (5 %..95 %: -0.038..+0.032); P(abs median x <= 0.2) 1.000; half width of x 0.161
+   oracle with error 0.20 dex (sd): share of near pairs right 0.817; P(P - C0 >= 0.03) 0.981; median x mean -0.003 (5 %..95 %: -0.047..+0.040); P(abs median x <= 0.2) 1.000; half width of x 0.207

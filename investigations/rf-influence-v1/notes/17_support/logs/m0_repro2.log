@@ -1,0 +1,62 @@
+DEVELOPMENT PHASE: reproduction with the UNMODIFIED code in a scratch mirror, development orbits
+### TP-2 worker process ends at an early job; then a start with the fault gone
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main_fault.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[13:33:43] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+STAGE 2 neighbour runs DONE, set C2: {"measurement": "STAGE 2 neighbour runs", "jobs": 576, "ran_now": 0, "skipped_done": 0, "failed": 576, "retried_errors": 0, "status_counts": {}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 0.0, "cpu_seconds_linear_excursions": 0.0, "wall_seconds_now": 0.21711516380310059, "workers": 8}
+some jobs failed, ended with status 'error' or lack a linear excursion; start the same command again to retry them
+[exit=1]
+-rw-r--r--  1 bob  wheel  1 26 Dec 13:33 results/110_round3_test/test_run/C2/timing.csv
+       0 results/110_round3_test/test_run/C2/neighbours.jsonl
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 8 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+[13:33:44] STAGE 2 neighbour runs, set C2: 2 orbits, 576 jobs -> neighbours.jsonl (workers 8); predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+  File "<scratch>/m0/experiments/110_round3_test/trial_main.py", line 74, in <module>
+    sys.exit(RUN.main())
+             ^^^^^^^^^^
+  File "<scratch>/m0/experiments/110_round3_test/r3_run.py", line 830, in main
+    info = stage_neighbours(ctx, "main")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/experiments/110_round3_test/r3_run.py", line 722, in stage_neighbours
+    s = _run_jobs(ctx, todo, path, what, expect)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/experiments/110_round3_test/r3_run.py", line 612, in _run_jobs
+    old = pd.read_csv(tf)
+          ^^^^^^^^^^^^^^^
+  File "<scratch>/m0/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 425, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/.env/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/.env/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 735, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+[exit=1]
+     576 results/110_round3_test/test_run/C2/neighbours.jsonl
+### TP-9 a comment line at the head of the manifest
+
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+  File "<scratch>/m0/experiments/110_round3_test/trial_main.py", line 74, in <module>
+    sys.exit(RUN.main())
+             ^^^^^^^^^^
+  File "<scratch>/m0/experiments/110_round3_test/r3_run.py", line 811, in main
+    freeze = RL.check_freeze(cfg)            # phase 'test': stops here unless the round-3 manifest holds
+             ^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>/m0/experiments/110_round3_test/r3_lib.py", line 361, in check_freeze
+    want = dict(reversed(ln.split("  ", 1)) for ln in MANIFEST.read_text().splitlines() if ln.strip())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: dictionary update sequence element #0 has length 1; 2 is required
+[exit=1]

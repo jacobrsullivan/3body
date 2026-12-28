@@ -1,0 +1,73 @@
+equal   | 7.3: number of rows of the bar table | text: 13 | code or file: 13
+equal   | 7.3 bar A1: set, kind, statistic, direction, threshold | text: ('A', 'second', 'diff_P_C0', '>=', 0.1) | code or file: ('A', 'second', 'diff_P_C0', '>=', 0.1)
+equal   | 7.3 bar A2: set, kind, statistic, direction, threshold | text: ('A', 'level', 'abs_median_x_P', '<=', 0.1) | code or file: ('A', 'level', 'abs_median_x_P', '<=', 0.1)
+equal   | 7.3 bar A3: set, kind, statistic, direction, threshold | text: ('A', 'orbit-level', 'ba_ref_P', '>=', 0.88) | code or file: ('A', 'orbit-level', 'ba_ref_P', '>=', 0.88)
+equal   | 7.3 bar D1: set, kind, statistic, direction, threshold | text: ('D', 'level', 'abs_median_x_P', '<=', 0.15) | code or file: ('D', 'level', 'abs_median_x_P', '<=', 0.15)
+equal   | 7.3 bar D2: set, kind, statistic, direction, threshold | text: ('D', 'second', 'half_width_x_P', '<=', 0.14) | code or file: ('D', 'second', 'half_width_x_P', '<=', 0.14)
+equal   | 7.3 bar D3: set, kind, statistic, direction, threshold | text: ('D', 'second', 'ratio_half_width_x_P_to_radii', '<=', 0.8) | code or file: ('D', 'second', 'ratio_half_width_x_P_to_radii', '<=', 0.8)
+equal   | 7.3 bar C2-1: set, kind, statistic, direction, threshold | text: ('C2', 'level', 'abs_median_x_P', '<=', 0.2) | code or file: ('C2', 'level', 'abs_median_x_P', '<=', 0.2)
+equal   | 7.3 bar C2-2: set, kind, statistic, direction, threshold | text: ('C2', 'second', 'diff_P_C0', '>=', 0.03) | code or file: ('C2', 'second', 'diff_P_C0', '>=', 0.03)
+equal   | 7.3 bar L1: set, kind, statistic, direction, threshold | text: ('L', 'level', 'abs_median_x_P', '<=', 0.2) | code or file: ('L', 'level', 'abs_median_x_P', '<=', 0.2)
+equal   | 7.3 bar L2: set, kind, statistic, direction, threshold | text: ('L', 'second', 'diff_P_C0', '>=', 0.03) | code or file: ('L', 'second', 'diff_P_C0', '>=', 0.03)
+equal   | 7.3 bar H1: set, kind, statistic, direction, threshold | text: ('H', 'level', 'abs_median_x_P', '<=', 0.25) | code or file: ('H', 'level', 'abs_median_x_P', '<=', 0.25)
+equal   | 7.3 bar U1: set, kind, statistic, direction, threshold | text: ('U', 'level', 'abs_median_x_P', '<=', 0.3) | code or file: ('U', 'level', 'abs_median_x_P', '<=', 0.3)
+equal   | 7.3 bar U2: set, kind, statistic, direction, threshold | text: ('U', 'second', 'diff_P_C0', '>=', 0.03) | code or file: ('U', 'second', 'diff_P_C0', '>=', 0.03)
+equal   | 7.3 A3: reference distance 1e-3 | text: 0.001 | code or file: 0.001
+equal   | 7.3 U2: spread of the radii of at least 0.5 decades | text: 0.5 | code or file: 0.5
+equal   | 7.6: least number of in-scope orbits scored (A, D, C2, L, H, U) | text: [90, 64, 64, 40, 40, 40] | code or file: [90, 64, 64, 40, 40, 40]
+equal   | 7.6: radii outside the ladder, more than 1/3 | text: True | code or file: True
+equal   | 7.6: technical failures, more than 10 % | text: True | code or file: True
+equal   | 7.6 U: radii inside the ladder fewer than 30; share above 0.1 at the top rung 0.562 on more than 10 % | text: (30, 0.1, 0.562, '10 %') | code or file: (30, 0.1, 0.562, '10 %')
+equal   | 7.6: smallest class of the orbit-level outcome 20 (15 in L, H, U) | text: True | code or file: True
+equal   | 7.8 U: 12 orbits, at least 8, median change at most 0.1 decades | text: True | code or file: True
+equal   | 7.8 D: uninformative with fewer than 20 scored orbits | text: True | code or file: True
+equal   | 7.7: more than 5 % without a finite radius; the bars on x named | text: True | code or file: True
+equal   | 7.7: 32 planned neighbours on every rung, any missing one is a failure | text: True | code or file: True
+equal   | 7.5: 10,000 resamples, seeds [20261231, 1], [20261231, 2], shuffles [20261231, 3], 2,000; 4 x 4 cells | text: True | code or file: True
+equal   | 7.10: qualification when more than a quarter flagged | text: True | code or file: True
+equal   | 4: angles at least 0.003 from 0 and 1/2; at least 20 turns with N = 2,000; lines of order 4 or less | text: True | code or file: True
+equal   | 6.1 set A: number of rungs and the two ends of the ladder | text: (9, 1e-05, 0.1) | code or file: (9, 1e-05, 0.1)
+equal   | 6.1 set A: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.1 set D: number of rungs and the two ends of the ladder | text: (8, 0.01, 0.56) | code or file: (8, 0.01, 0.56)
+equal   | 6.1 set D: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.1 set C2: number of rungs and the two ends of the ladder | text: (9, 1e-05, 0.1) | code or file: (9, 1e-05, 0.1)
+equal   | 6.1 set C2: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.1 set L: number of rungs and the two ends of the ladder | text: (17, 1e-05, 0.1) | code or file: (17, 1e-05, 0.1)
+equal   | 6.1 set L: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.1 set H: number of rungs and the two ends of the ladder | text: (22, 1e-05, 1.0) | code or file: (22, 1e-05, 1.0)
+equal   | 6.1 set H: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.1 set U: number of rungs and the two ends of the ladder | text: (25, 1e-05, 0.562) | code or file: (25, 1e-05, 0.562)
+equal   | 6.1 set U: 32 neighbours, 2,000 periods | text: (32, 2000) | code or file: (32, 2000)
+equal   | 6.2 A: 223 orbits; st2 15, st3 32, st4 96, un3 16, un4 32, un5 32; seed 20261227; at least 3 grid steps | text: True | code or file: True
+equal   | 6.2 A: stream text | text: True | code or file: True
+equal   | 6.3 D: quotas 96 in scope and 32 short-horizon; no search limit; second measurement 8,000 (read at 4,000) | text: True | code or file: True
+equal   | 6.4 C2: seed 20261229; the earliest 1,024; quota 96 in scope; positions 435 and 765 | text: True | code or file: True
+equal   | 6.5 L: 480 candidates; quotas 64 and 16; search limit 21; band of beta 0.08 to 0.12; 227 exclusion entries | text: True | code or file: True
+equal   | 6.6 H: 1,200 candidates; quota 64 in scope; search limit 0; at most 16; bands of X 1, 1.5, 2.5, 4, 8; 82 exclusion entries | text: True | code or file: True
+equal   | 6.7 U: 600 candidates; quotas 64 and 16; search limit 208; bands of X 3, 4, 5.5, 7, 9; the 12 earliest in-scope orbits to 8,000 periods | text: True | code or file: True
+equal   | 3.3/3.4: f_1 = f_2 = 0.25, f_3 = 0.5, f_4 = 1; 128 directions of seed [20261228, 1]; C_E = 1.41; 180 unit vectors; 1e-6; 1e-4; 8 turning points | text: True | code or file: True
+equal   | 3.7: PN = min(rho_geo, 5.12 x N3); rho_cov x 0.637; 512 directions of seed [20261227, 1]; a L^b with 10^(-1.848417) and -1.68 | text: True | code or file: True
+equal   | 3.6 C3 of set A: number of development orbits and radius (4 digits) | text: (141, 0.001316) | code or file: (141, 0.001316)
+equal   | 3.6 C3 of set A: the number in r3_analyse.REGISTERED equals the file | text: 0.001316074012952492 | code or file: 0.001316074012952492
+equal   | 3.6 C3 of set D: number of development orbits and radius (4 digits) | text: (48, 0.1334) | code or file: (48, 0.1334)
+equal   | 3.6 C3 of set D: the number in r3_analyse.REGISTERED equals the file | text: 0.13341664064126332 | code or file: 0.13341664064126332
+equal   | 3.6 C3 of set C2: number of development orbits and radius (4 digits) | text: (80, 0.002408) | code or file: (80, 0.002408)
+equal   | 3.6 C3 of set C2: the number in r3_analyse.REGISTERED equals the file | text: 0.002408224685280692 | code or file: 0.002408224685280692
+equal   | 3.6 C3 of set L: number of development orbits and radius (4 digits) | text: (55, 0.003896) | code or file: (55, 0.003896)
+equal   | 3.6 C3 of set L: the number in r3_analyse.REGISTERED equals the file | text: 0.0038959562960614804 | code or file: 0.0038959562960614804
+equal   | 3.6 C3 of set H: number of development orbits and radius (4 digits) | text: (53, 0.1283) | code or file: (53, 0.1283)
+equal   | 3.6 C3 of set H: the number in r3_analyse.REGISTERED equals the file | text: 0.12834240872314703 | code or file: 0.12834240872314703
+equal   | 3.6 C3 of set U: number of development orbits and radius (4 digits) | text: (108, 0.01506) | code or file: (108, 0.01506)
+equal   | 3.6 C3 of set U: the number in r3_analyse.REGISTERED equals the file | text: 0.015058015228275377 | code or file: 0.015058015228275377
+equal   | 3.7 NN: 137, 48 and 77 development orbits; far above 10 grid steps | text: [137, 48, 77, 10] | code or file: [137, 48, 77, 10]
+equal   | 10.10: half width of x, NN against P: 0.081 / 0.122 (roadmap_case1), 0.168 / 0.139 (roadmap_case2; one radius 0.432), 0.537 / 0.187 (opened) | text: True | code or file: True
+equal   | 7.3, set D on the test ladder, row 'P' (five pairs) | text: [(0.998, 0.932), (1.0, 0.992), (0.997, 0.878), (0.986, 0.87), (0.973, 0.851)] | code or file: [(0.998, 0.932), (1.0, 0.992), (0.997, 0.878), (0.986, 0.87), (0.973, 0.851)]
+equal   | 7.3, set D on the test ladder, row 'P shuffled among the orbits' (five pairs) | text: [(0.0, 0.015), (0.044, 0.166), (0.0, 0.001), (0.0, 0.0), (0.0, 0.0)] | code or file: [(0.0, 0.015), (0.044, 0.166), (0.0, 0.001), (0.0, 0.0), (0.0, 0.0)]
+equal   | 7.3, set D on the test ladder, row 'C0, one refitted radius' (five pairs) | text: [(0.009, 0.143), (0.944, 0.798), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)] | code or file: [(0.009, 0.143), (0.944, 0.798), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+equal   | 7.3, set D on the test ladder, row 'C3, the fixed radius 0.1334' (five pairs) | text: [(0.009, 0.107), (0.919, 0.681), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)] | code or file: [(0.009, 0.107), (0.919, 0.681), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+equal   | 7.3 bar D1: probability plain / two-stage (stored ladder) | text: (1.0, 0.998) | code or file: (1.0, 0.998)
+equal   | 7.3 bar D2: probability plain / two-stage (stored ladder) | text: (0.997, 0.909) | code or file: (0.997, 0.909)
+equal   | 7.3 bar D3: probability plain / two-stage (stored ladder) | text: (0.997, 0.89) | code or file: (0.997, 0.89)
+equal   | 7.11: A 0.954; D 0.851 to 0.878; C2 0.912; L 0.718 to 0.957; H 1.000; all eleven 0.53 to 0.73 | text: True | code or file: True
+
+lines that differ: 0

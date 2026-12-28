@@ -1,0 +1,82 @@
+DEVELOPMENT PHASE (26 December 2026). Files opened, traced with notes/16_support_repairs/rp07_audit/sitecustomize.py in a scratch clone; summarised by rp07_summarise.py. Paths are relative to the campaign folder. Only paths were logged, never content.
+
+A. The registered test commands of protocol section 8.4 step 0 (one process):
+processes logged: 1; files of the campaign folder read: 4084; opened for writing: 1
+freeze-list files opened for WRITING: []
+freeze-list files read: 91 of 91; not read in this run: 0
+   Python files of the campaign folder read that are not on the freeze list:
+      experiments/110_round3_test/r3_cost.py
+      experiments/112_round3_stats/st01_standins.py
+      experiments/112_round3_stats/st03_dependence.py
+      experiments/112_round3_stats/st04_passmarks.py
+      experiments/112_round3_stats/st05_passmarks_generated.py
+      experiments/112_round3_stats/st07_repair_passmarks.py
+      experiments/116_hier_dev/h_lib.py
+   files opened under results/114_unseen_family/ (by the exclusion scan r3_sets.scan_results, which reads every file under results/ as bytes and keeps only id strings of the three catalogue families):
+         1 results/114_unseen_family/grid_summary.json
+         1 results/114_unseen_family/grid.jsonl
+         1 results/114_unseen_family/identity_roadmap.json
+         1 results/114_unseen_family/lists_summary.json
+         1 results/114_unseen_family/pilot_horizon_neighbours.jsonl
+         1 results/114_unseen_family/pilot_horizon.json
+         1 results/114_unseen_family/pilot_neighbours.jsonl
+         1 results/114_unseen_family/pilot_orbits.csv
+         1 results/114_unseen_family/pilot_prep.jsonl
+         1 results/114_unseen_family/pilot_run.json
+         1 results/114_unseen_family/pilot_scope.json
+         1 results/114_unseen_family/pilot_share_curves.csv
+         1 results/114_unseen_family/pilot_summary.json
+         1 results/114_unseen_family/pilot_tables.md
+        14 results/114_unseen_family/prograde/<one of its files>
+         1 results/114_unseen_family/test_list_records.json
+   written outside temporary folders: results/110_round3_test/dev_checks/made_up_manifest_of_a_test.txt (written and removed by test_manifest_that_holds_opens_the_door; here in the clone, where dev_checks is a copy)
+
+B. The pipeline on development orbits (rp08_behaviour.py, parts A to F: stage 1, neighbour runs, second measurement, re-check, tables, analysis; 26 processes with the workers):
+processes logged: 26; files of the campaign folder read: 260; opened for writing: 187
+freeze-list files opened for WRITING: []
+freeze-list files read: 41 of 91; not read in this run: 50
+   code, config and data files read (outside the run folders and the scratch files of rp08):
+      on the list      data/raw/liliao_large/roadmap/Data/case2_classification.dat
+      on the list      data/raw/liliao_large/roadmap/Data/case2_periodic_orbit.dat
+      on the list      experiments/030_boundary_surrogate/bs_lib.py
+      on the list      experiments/030_boundary_surrogate/bs_run.py
+      on the list      experiments/030_boundary_surrogate/p1_procedure.py
+      on the list      experiments/080_lockbox/config_lockbox.json
+      on the list      experiments/080_lockbox/FREEZE_MANIFEST.txt
+      on the list      experiments/080_lockbox/lockbox_lib.py
+      on the list      experiments/080_lockbox/run_regular_test.py
+      on the list      experiments/080_lockbox/stage_hboundary.py
+      on the list      experiments/080_lockbox/stage_hcompress.py
+      on the list      experiments/100_label_repair/label_v2.py
+      on the list      experiments/110_round3_test/config_rehearsal.json
+      on the list      experiments/110_round3_test/config_round3.json
+      on the list      experiments/110_round3_test/r3_analyse.py
+      on the list      experiments/110_round3_test/r3_candidates.py
+      on the list      experiments/110_round3_test/r3_caps.py
+      on the list      experiments/110_round3_test/r3_lib.py
+      on the list      experiments/110_round3_test/r3_predict.py
+      on the list      experiments/110_round3_test/r3_run.py
+      on the list      experiments/110_round3_test/r3_sets.py
+      on the list      experiments/110_round3_test/r3_tables.py
+      on the list      experiments/110_round3_test/r3_workers.py
+      on the list      results/102_round3_sets/A_candidates.json
+      on the list      results/102_round3_sets/D_candidates.json
+      NOT on the list  results/110_round3_test/sets/A_candidates_rerun.json
+      on the list      results/110_round3_test/sets/C2_candidates.json
+      on the list      results/110_round3_test/sets/C3_radii.json
+      on the list      results/110_round3_test/sets/NN_reference.json
+      NOT on the list  results/116_hier_dev/dev_prep.jsonl
+      on the list      src/rfi_r3/__init__.py
+      on the list      src/rfi_r3/catalog_round3.py
+      on the list      src/rfi/__init__.py
+      on the list      src/rfi/canonical.py
+      on the list      src/rfi/catalog.py
+      on the list      src/rfi/continuation.py
+      on the list      src/rfi/dynamics.py
+      on the list      src/rfi/hill.py
+      on the list      src/rfi/jobs.py
+      on the list      src/rfi/labels.py
+      on the list      src/rfi/neighbourhood.py
+      on the list      src/rfi/normal_form.py
+      on the list      src/rfi/stability.py
+   (pandas reads parquet files through a library that this trace does not see: results/104_dev_master/dev_orbits.parquet is read for the development sets and is missing above.)

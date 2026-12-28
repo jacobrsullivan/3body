@@ -1,0 +1,24 @@
+.env/
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- added 25 December 2026 (notes/11_completeness_review.md, finding 1) ---
+# The parent repository ignores env/, data/, results/ and *.parquet at any depth.
+# Without the lines below a commit of this folder would carry no output file, no data
+# script, no manifest and no environment file, and the freeze check of a clone would fail.
+!/env/
+!/data/
+/data/raw/
+!/results/
+# Kept out on purpose:
+# - copies of stability data of subsets that are still sealed (see data/SEALED_FILES.md);
+/data/*/sealed/
+# - the derived orbit index, until the owner settles the redistribution terms of the
+#   catalogues (REPLICATION.md section 2); it is rebuilt by experiment 012;
+/data/derived/
+# - two files above GitHub's 100 MB limit; the first can be regenerated (experiment 012),
+#   the second is the neighbour output of opening 1 and must be archived another way.
+/results/012_canonical/fp/liliao_large__nonhier135445.jsonl
+/results/080_lockbox/liliao_large__nonhier135445/neighbours.jsonl

@@ -1,0 +1,150 @@
+# FREEZE_FILES.txt: the files that the freeze of round 3 must hash.
+#
+# Written 26 December 2026 by the protocol agent of round 3, in the DEVELOPMENT PHASE, and extended
+# the same day by the repair agent after three adversarial reviews
+# (notes/15_round3_review_response.md) and after the last check before the freeze
+# (notes/17_prefreeze_response.md: two files, group 1i). Nothing is frozen by this file. The coordinator writes ROUND3_FREEZE_MANIFEST.txt in the campaign folder,
+# one line per file of this list, in the form "<SHA-256><two spaces><path>" (PROTOCOL_ROUND3.md
+# section 8.3 gives the command). Paths are relative to the campaign folder
+# investigations/rf-influence-v1. Lines that begin with # are comments.
+#
+# PART 1 holds the files that the pipeline itself requires in the manifest
+# (r3_lib.FREEZE_FILES; the test test_r3_protocol.py shows that PART 1 equals that tuple): no
+# stage of a test run starts unless each of them is listed with its present SHA-256.
+# PART 2 holds files that a test run does not execute and that are pinned so that the checks made
+# before the freeze can be repeated after it. The pipeline verifies every line of the manifest,
+# so a changed file of PART 2 also stops a test run. PART 2 pins the test files and the modules
+# named below, not every file that those tests read.
+# The manifest holds one line per file of this list and nothing else (no comment, no heading).
+#
+# Not on the list, by decision: LOGBOOK.md and results/registry.csv (they are written during the
+# test), the README files, the review notes and the response to them (notes/14_*.md,
+# notes/15_round3_review_response.md), the raw catalogue files of families that no test set uses,
+# and every file under a sealed/ folder.
+# On the list since the repair (PART 1, group 1h): the five raw catalogue files from which the
+# frozen loader builds the records of sets A, D and C2. The loader counts their rows and compares
+# no checksum, so nothing else pins the starting states and masses of those test orbits.
+
+# PART 1 ----------------------------------------------------------------------------------
+# 1a. protocol, list file, and the documents cited for definitions and statistics
+PROTOCOL_ROUND3.md
+experiments/110_round3_test/FREEZE_FILES.txt
+notes/13_round3_statistics.md
+results/118_cap_judge/frozen_candidates_v2.md
+results/106_refine_judge/frozen_candidates.md
+
+# 1b. code of the test pipeline, its config, the guard module, the label code
+experiments/110_round3_test/r3_lib.py
+experiments/110_round3_test/r3_candidates.py
+experiments/110_round3_test/r3_caps.py
+experiments/110_round3_test/r3_predict.py
+experiments/110_round3_test/r3_sets.py
+experiments/110_round3_test/r3_run.py
+experiments/110_round3_test/r3_workers.py
+experiments/110_round3_test/r3_tables.py
+experiments/110_round3_test/r3_analyse.py
+experiments/110_round3_test/config_round3.json
+src/rfi_r3/__init__.py
+src/rfi_r3/catalog_round3.py
+experiments/100_label_repair/label_v2.py
+
+# 1c. candidate lists of the catalogue sets A, D, C2 and what they were drawn from
+results/102_round3_sets/A_candidates.json
+results/102_round3_sets/D_candidates.json
+results/110_round3_test/sets/C2_candidates.json
+results/080_lockbox/liliao_large__nonhier135445/labels.jsonl
+data/derived/orbit_index.parquet
+
+# 1d. generated sets L, H, U: generator modules, stored copies of the lists, exclusion lists
+experiments/111_lagrange_rehearsal/lagrange_family.py
+experiments/114_unseen_family/unseen_family.py
+experiments/114_unseen_family/unseen_family_pro.py
+results/114_unseen_family/test_list_records.json
+results/114_unseen_family/prograde/test_list_records.json
+results/113_lagrange_dev/dev_exclusion_list.json
+results/116_hier_dev/dev_exclusion_list.json
+
+# 1e. comparator C3 (one radius per set, fixed from development data)
+results/110_round3_test/sets/C3_radii.json
+
+# 1f. environment: unpinned definition (the two lock files are in 1g)
+env/environment.yml
+
+# 1g. the manifest of the freeze of protocol 1.0 and its 35 files other than PROTOCOL.md
+#     (frozen code that the pipeline imports, the frozen config, the catalogue loader and its
+#     manifest of raw files, the environment lock files)
+experiments/080_lockbox/FREEZE_MANIFEST.txt
+experiments/080_lockbox/run_all.sh
+experiments/080_lockbox/verify_freeze.py
+experiments/080_lockbox/run_regular_test.py
+experiments/080_lockbox/lockbox_lib.py
+experiments/080_lockbox/stage_hcompress.py
+experiments/080_lockbox/stage_hboundary.py
+experiments/080_lockbox/postfreeze.py
+experiments/080_lockbox/analyse_lockbox.py
+experiments/080_lockbox/config_lockbox.json
+experiments/080_lockbox/config_smoke.json
+src/rfi/__init__.py
+src/rfi/canonical.py
+src/rfi/catalog.py
+src/rfi/continuation.py
+src/rfi/dynamics.py
+src/rfi/hill.py
+src/rfi/jobs.py
+src/rfi/labels.py
+src/rfi/neighbourhood.py
+src/rfi/normal_form.py
+src/rfi/stability.py
+src/rfi_b/__init__.py
+src/rfi_b/dp853.py
+src/rfi_b/jacobi.py
+src/rfi_b/labeller.py
+src/rfi_b/reduce.py
+src/rfi_b/taylor_fp.py
+experiments/030_boundary_surrogate/p1_procedure.py
+experiments/030_boundary_surrogate/p1_definition.json
+experiments/030_boundary_surrogate/bs_run.py
+experiments/030_boundary_surrogate/bs_lib.py
+data/liliao_large/loader.py
+data/liliao_large/MANIFEST.json
+env/lock.yml
+env/explicit-lock.txt
+
+# 1h. added by the repair of 26 December 2026: the raw catalogue files behind the records of sets
+#     A, D and C2 (review finding leakage-2), and the table of measured development orbits behind
+#     the reported comparator NN (review finding leakage-3)
+data/raw/liliao_large/non-hierarchical-3b-supplementary_data.txt
+data/raw/liliao_large/roadmap/Data/case1_periodic_orbit.dat
+data/raw/liliao_large/roadmap/Data/case2_periodic_orbit.dat
+data/raw/liliao_large/roadmap/Data/case1_classification.dat
+data/raw/liliao_large/roadmap/Data/case2_classification.dat
+results/110_round3_test/sets/NN_reference.json
+
+# 1i. added after the last check before the freeze (notes/17_prefreeze_response.md, finding
+#     repairs-R12): the two stored files of opening 1 that stage 1 of set A reads when it
+#     rebuilds its candidate list (r3_sets.rerun_A)
+results/080_lockbox/liliao_large__nonhier135445/config_used.json
+results/080_lockbox/liliao_large__nonhier135445/sample.json
+
+# PART 2 ----------------------------------------------------------------------------------
+# tests of the pipeline, of the guard and of the analysis script, and what the latter import
+experiments/110_round3_test/test_r3_pipeline.py
+experiments/110_round3_test/test_r3_ext.py
+experiments/110_round3_test/test_r3_protocol.py
+experiments/110_round3_test/test_r3_repair.py
+tests/test_catalog_round3.py
+experiments/112_round3_stats/test_r3_analyse.py
+experiments/112_round3_stats/st_lib.py
+experiments/112_round3_stats/st02_reproduce.py
+experiments/112_round3_stats/st06_end_to_end.py
+experiments/110_round3_test/config_rehearsal.json
+
+# the originals against which the tests show the copies in experiments/110_round3_test equal,
+# and the script that wrote the C3 file
+experiments/106_refine_judge/candidates.py
+experiments/118_cap_judge/final_candidates.py
+experiments/105_refine_geometry/g01_cmodes.py
+experiments/105_refine_geometry/g06_primitive.py
+experiments/104_dev_master/m_lib.py
+experiments/116_hier_dev/h04_horizon.py
+experiments/110_round3_test/r3_dev_checks.py

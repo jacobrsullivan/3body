@@ -1,0 +1,28 @@
+{
+ "n_repo": 1349,
+ "n_tex_number_rows": 1347,
+ "n_tex_word_rows": 1345,
+ "missing_in_tex_numbers": [
+  "liliao_planar:unequal1349:I.C-1_m3=2",
+  "liliao_planar:unequal1349:I.C-2_m3=2"
+ ],
+ "missing_in_tex_words": [
+  "liliao_planar:unequal1349:I.C-1_m3=2",
+  "liliao_planar:unequal1349:I.C-2_m3=2",
+  "liliao_planar:unequal1349:II.D-1_m3=2",
+  "liliao_planar:unequal1349:II.D-2_m3=2"
+ ],
+ "number_differences": [],
+ "word_differences": [],
+ "in_tex_not_in_repo": [],
+ "summary": {
+  "n_repo": 1349,
+  "n_tex_number_rows": 1347,
+  "n_tex_word_rows": 1345,
+  "missing_in_tex_numbers": 2,
+  "missing_in_tex_words": 4,
+  "number_differences": 0,
+  "word_differences": 0,
+  "in_tex_not_in_repo": 0
+ }
+}

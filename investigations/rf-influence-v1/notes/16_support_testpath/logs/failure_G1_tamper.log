@@ -1,0 +1,178 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+Sat 26 Dec 2026 12:33:42 GMT
+config_used.json
+labels.jsonl
+predict.jsonl
+predictions.csv
+predictions.sha256
+prep.jsonl
+selection.json
+stage_starts.jsonl
+stages.jsonl
+
+######## G1a one byte of predictions.csv of set C2 changed
+changed 1 byte of predictions.csv at offset 3812: b'0' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+# the same state, neighbours of ANOTHER set (A), whose own files are intact
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage neighbours --workers 1 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/A
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage recheck --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage recheck, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+# stage predict started again in this state
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 1 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage predict, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+results/110_round3_test/test_run/C2/predictions.csv /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/keepF/predictions.csv differ: char 3813, line 3
+(cmp exit 1: 1 = the changed file was not rewritten by stage 1)
+
+######## G1b one byte of selection.json of set C2 changed
+changed 1 byte of selection.json at offset 3883: b'4' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/selection.json does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/selection.json does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+######## G1c one byte of a preparation row of a selected orbit of set C2 changed (inside its field orb)
+changed 1 byte of prep.jsonl at offset 10885: b'9' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: the preparation rows of the selected orbits in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/prep.jsonl do not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: the preparation rows of the selected orbits in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/prep.jsonl do not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+# stage predict started again in this state
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 1 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage predict, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.sha256 exists and what stage 1 computes now differs from it in ['prep_rows_of_selected_orbits']. Predictions are fixed when they are first written, before any neighbour run of the set, and are never replaced by a later start of stage 1. Nothing was written. (In a development rehearsal the folder of the set can be emptied by hand; in a test run a changed prediction is a deviation that the protocol asks to be recorded, not repaired.)
+[exit=1]
+# for comparison: one byte of the same row OUTSIDE the field orb (not part of the seal by design); stage tables only
+changed 1 byte of prep.jsonl at offset 10769: b'5' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 0, "rho50_code_counts_v2_final": {}, "recheck": null, "orbit_table_sha256": "e9546f418f6010143128f15356acb213b583f64d2c1d43898aa8e2ac46efb94c", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+######## G1d wrong seal (the seal of set A given to set C2), seal in capitals, seal missing
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: the seal given (--seal) is not the seal of the fixed predictions in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2. The seal is the checksum that stage 1 printed and that was written into LOGBOOK.md.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: the seal given (--seal) is not the seal of the fixed predictions in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2. The seal is the checksum that stage 1 printed and that was written into LOGBOOK.md.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables
+REFUSED: stage tables of a test run needs --seal with the seal of set C2 written into LOGBOOK.md after stage 1. Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5FC3738F7864F905C2BE9957AC6A893E60266498FA983CC106AEA398220810DD
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 0, "rho50_code_counts_v2_final": {}, "recheck": null, "orbit_table_sha256": "e9546f418f6010143128f15356acb213b583f64d2c1d43898aa8e2ac46efb94c", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+######## G1e one byte appended to a file on the manifest: PART 2 (the mirror's copy of test_r3_ext.py)
+changed 1 byte of test_r3_ext.py at offset 48675: b'' -> b' '
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 1 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/test_r3_ext.py']. Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/test_r3_ext.py']. Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/test_r3_ext.py']. Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/test_r3_ext.py']. Nothing was computed.
+[exit=1]
+# PART 1: the protocol text (the link of the mirror replaced by a changed copy)
+changed 1 byte of PROTOCOL_ROUND3.md at offset 161085: b'' -> b' '
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['PROTOCOL_ROUND3.md']. Nothing was computed.
+[exit=1]
+# PART 1: a file of the freeze of protocol 1.0 is missing from the folder (link removed)
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/trial_main.py", line 33, in <module>
+    import r3_lib as RL  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_lib.py", line 121, in <module>
+    FIRST_FREEZE_FILES = tuple(ln.split("  ", 1)[1] for ln in (DIR080 / "FREEZE_MANIFEST.txt").read_text().splitlines()
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/080_lockbox/FREEZE_MANIFEST.txt'
+[exit=1]
+
+######## G1f the manifest rewritten after stage 1: same files, same checksums, two lines exchanged (it still holds)
+checksum of the rewritten manifest: c8d823f9c3bab6e911b7d05aa2bcdefd3178936447c5d0c5a455950c6fbef1da
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage neighbours --workers 1 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage neighbours, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2 was started under another freeze manifest (SHA-256 d0e61c74a320...) than the one that holds now (c8d823f9c3ba...). Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 1 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+REFUSED: ROUND3_FREEZE_MANIFEST.txt does not have the SHA-256 given with --manifest-sha256 (the value logged at the freeze). Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 1 --manifest-sha256 c8d823f9c3bab6e911b7d05aa2bcdefd3178936447c5d0c5a455950c6fbef1da
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage predict, config config_round3.json (4a876e58b4fe), workers 1 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2 was started under another freeze manifest (SHA-256 d0e61c74a320...) than the one that holds now (c8d823f9c3ba...). Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2 was started under another freeze manifest (SHA-256 d0e61c74a320...) than the one that holds now (c8d823f9c3ba...). Nothing was computed.
+[exit=1]
+# a manifest with a comment line
+    want = dict(reversed(ln.split("  ", 1)) for ln in MANIFEST.read_text().splitlines() if ln.strip())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: dictionary update sequence element #0 has length 1; 2 is required
+[exit=1]
+d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060  ROUND3_FREEZE_MANIFEST.txt
+
+######## state at the end: every file of the six folders except stage logs and config_used.json against the snapshot taken after stage 1
+compared
+Sat 26 Dec 2026 12:33:56 GMT

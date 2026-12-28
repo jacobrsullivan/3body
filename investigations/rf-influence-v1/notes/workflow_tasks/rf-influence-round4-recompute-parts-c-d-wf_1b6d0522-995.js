@@ -1,0 +1,75 @@
+export const meta = {
+  name: 'rf-influence-round4-recompute-parts-c-d',
+  description: 'Round 4: parts (c) and (d) of the registered independent recomputation (the two sealed prediction files against each other; the second code with its own directions; every bar again with those radii), built on development records, checked, then run on the test',
+  phases: [
+    { title: 'Build', detail: 'script from the protocol text, tried on the development rehearsal' },
+    { title: 'Check', detail: 'adversarial read before it is run on the test' },
+    { title: 'Run', detail: 'run on the test run and report' },
+  ],
+}
+const ROOT = '/Users/bob/Developer/3body/wp1-wp4-demo-v1/investigations/rf-influence-v1'
+const SCR = '/private/tmp/claude-501/s/728465154207/scratchpad/r4partscd'
+const COMMON = (label) => `
+You are one agent of a research campaign on the planar three-body problem (campaign folder ROOT = ${ROOT}). Your label: ${label}. The coordinator is another AI (Claude). Run NO git command. Python: ROOT/.env/bin/python -B with PYTHONDONTWRITEBYTECODE=1 exported and RFI_UNSEAL_LOCKBOX unset. Scratch folder: ${SCR}/${label}/ (create it). At most 4 processes.
+STATE (28 December 2026, about 09:15 GMT). Round 4, the last round, was frozen, run and concluded (LOGBOOK.md entries 36 to 42; the result: entry 42 with the corrections of entry 43). The independent recomputation of PROTOCOL_ROUND4.md section 13.5 has four parts; (a) and (b) were made by two passes (experiments/141_round4_recompute/recompute.py and raw_pass.py, both in agreement with the pipeline); PARTS (c) AND (d) WERE RUN BY NEITHER (entry 43, correction 3): "(c) the two sealed prediction files against each other (T_text), and the second code with its own directions (T_own) and its own linear stability quantities, on every selected orbit; (d) every bar again with those radii." Your work closes that gap. It is done AFTER the result is known; say so in everything you write. Read protocol sections 7 (the five evaluations, T_text = 1e-4, T_own = 1.11 %, the second code and its limits), 8 (bars), 9 (words), 13.5, and experiments/136_round4_second_code/code/README.md (the second code r4second.py, version 1.2: what "text directions", "own directions" and "own linear stability quantities" are and which columns of its output hold them), experiments/137_round4_test/INTERFACE.md (formats of predictions.csv, second_input.jsonl, second_code.csv), and experiments/141_round4_recompute/README.md (the first pass: what recompute.py computes and its command line).
+HARD RULES:
+1. NO LISTED FILE CHANGES: edit nothing that ROUND4_FREEZE_MANIFEST.txt lists (grep before you touch a file; everything under experiments/137_round4_test, experiments/136_round4_second_code/code/r4second.py, experiments/132_round4_rule/ rule files are listed), nothing under results/137_round4_test/ (READ-ONLY), nothing in experiments/141_round4_recompute/recompute.py, rc_compare.py or raw_pass.py (their checksums stand in the logbook: import them, do not change them), never LOGBOOK.md. Run no stage of the pipeline, no builder of experiments/139_round4_freeze, no test file of experiments/137_round4_test, no neighbour integration. Python with -B always. The second code MAY be run (it computes predictions from the sealed input file; the test is over).
+2. Wording: plain declarative English; "regular over 2,000 periods"; "linearly stable" / "linearly unstable"; no "proves", "validated", "confirmed", "works"; no softening of a bar ("nearly", "almost", "close"). Report faithfully what you did and did not check.
+`
+const RESULT = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    files_written: { type: 'array', items: { type: 'string' } },
+    numbers_a_coordinator_needs: { type: 'array', items: { type: 'string' } },
+    open_points: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['summary', 'files_written', 'numbers_a_coordinator_needs', 'open_points'],
+}
+const FIND = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string' },
+    findings: { type: 'array', items: { type: 'object', properties: {
+      severity: { type: 'string', enum: ['blocker', 'major', 'minor'] }, where: { type: 'string' }, what: { type: 'string' }, evidence: { type: 'string' }, proposed_fix: { type: 'string' } },
+      required: ['severity', 'where', 'what', 'evidence', 'proposed_fix'] } },
+    not_checked: { type: 'array', items: { type: 'string' } },
+    ready: { type: 'string' },
+  },
+  required: ['summary', 'findings', 'not_checked', 'ready'],
+}
+phase('Build')
+const build = await agent(COMMON('parts-cd-build') + `
+YOUR TASK: build the script for parts (c) and (d) and try it on the DEVELOPMENT rehearsal record only (results/137_round4_test/rehearsal_dev/, config experiments/137_round4_test/config_rehearsal.json). Do NOT read or run anything on results/137_round4_test/test_run/ in this task: a later agent runs the script there after a check. You own the new files ROOT/experiments/141_round4_recompute/parts_c_d.py and PARTS_C_D_README.md and the new folder ROOT/results/141_round4_recompute/parts_c_d/.
+WHAT THE SCRIPT DOES for a run folder, per set that is run:
+ (c1) THE TWO SEALED PREDICTION FILES AGAINST EACH OTHER: for every selected orbit and each form (R, V) the library's radius of predictions.csv (cloud seed 1) against the second code's radius with the text directions of second_code.csv: status (radius / abstain / not regular / failed) equal or not; the relative difference; the count beyond T_text (1e-4 from the config); the largest difference with its orbit; orbits on which one code alone gives a radius. Written from the protocol text and INTERFACE.md; compare your counts with the columns that stage seal wrote (second_beyond_T_text, second_only_one_code, largest_second_rel_diff in stages.jsonl) and report any difference.
+ (c2) THE SECOND CODE WITH ITS OWN DIRECTIONS AND ITS OWN LINEAR STABILITY QUANTITIES: read in the second code's README and source how these are obtained (r4second.py forms a cloud of own directions with its own seed; find out whether second_code.csv already holds those radii as columns, and whether "its own linear stability quantities" (the second code's own computation of the stability angles, signs, K and m from the orbit, in place of the values handed to it) are in the output or need another call or option). If the sealed second_code.csv holds what part (c) asks, use it and say so; if a run of r4second.py is needed, run it on the sealed second_input.jsonl of each set into your results folder (never into the run folder), with its console output kept. For every selected linearly stable orbit and form: the own-direction radius against the library radius: relative difference, the count beyond T_own (0.0111), the largest with its orbit; the second code's own linear stability quantities against those of the library (angles, signs, K, m; which orbits differ in a scope flag or a case).
+ (d) EVERY BAR AGAIN WITH THOSE RADII: import the first pass (recompute.py: do not change it; load it as a module) and form T1, T2, T3, the 5 % rule, the uninformative conditions, the word and class of each form on each set, bar C on U4, the control check on K, patterns, the mark and the combination, with the predicted radii of EVERY evaluation replaced by the second code's own-direction radii (one evaluation in place of five: say exactly how you put the radii in: the protocol's bars read five evaluations; this part reads one further set of radii; state the reading you take for "met in all five" when only one evaluation is given, and ALSO give the result when the own-direction radii take the place of evaluation 2 alone and the other four stay). If recompute.py cannot be driven that way without a change, write the substitution in your own script around its functions and say which functions you call. Output: per set and form the bar statistics and words with the own-direction radii beside the registered ones (from the pipeline's analysis files), and a list of every bar that falls on the other side of its threshold or changes its word. By protocol 13.5 "a decided bar that the recomputation finds on the other side is a deviation": the script lists such bars and decides nothing.
+ OUTPUT: parts_c_d_<set>.json, PARTS_C_D_REPORT.md, exit code 0 if no status differs, nothing lies beyond T_text or T_own and no bar changes its side or word; 1 otherwise (the report still written). It must refuse to write inside the run folder or under results/137_round4_test/.
+COMMAND LINE: experiments/141_round4_recompute/parts_c_d.py --run-folder <folder> --config <config> --out <folder> [--workers N].
+TRY IT on the rehearsal record (five development stand-in sets). Explain every difference you find there. Keep a frozen copy of the script as first tried, with its SHA-256, in your results folder.
+Return: what second_code.csv holds and whether a new run of r4second.py is needed; the readings you took where the protocol does not determine part (c) or (d); the counts on the rehearsal; the SHA-256 of parts_c_d.py; the exact one-line command for the test run (run folder results/137_round4_test/test_run, config experiments/137_round4_test/config_round4.json, --out results/141_round4_recompute/parts_c_d/test_run, console output kept beside it), its expected running time, and its exit codes.`, { label: 'parts-cd-build', phase: 'Build', schema: RESULT })
+
+phase('Check')
+const check = await agent(COMMON('parts-cd-check') + `
+YOUR TASK: an adversarial read of experiments/141_round4_recompute/parts_c_d.py (with PARTS_C_D_README.md and results/141_round4_recompute/parts_c_d/) BEFORE it is run on the test. You edit nothing in the campaign folder and you do not read or run anything on results/137_round4_test/test_run/. The builder's return: ${JSON.stringify(build)}
+1. Does it do what protocol 13.5 (c) and (d) ask, read against the TEXT of protocol sections 7, 8, 9 and 13.5 and the second code's README: the right columns (library seed 1 against second code with text directions for T_text; second code with OWN directions against the library for T_own; the second code's OWN linear stability quantities, not the ones handed to it); relative differences formed the right way round and against the right tolerance; orbits that abstain or fail treated as the protocol says? Is "its own linear stability quantities" really covered, or only the directions? If a part of (c) is not covered, that is a major finding with the exact gap.
+2. Part (d): are the bars formed with the own-direction radii by the first pass's functions without changing them (shasum of recompute.py must still be 18fc9f33fb8c58eb3094873b728cd5b4002fff33c7e967f5b23eab08a504c2e4)? Check the substitution on a made-up table with a hand answer (a set where the own-direction radii push a median across 0.25; a set where they do not). Are the two readings (one evaluation alone; own directions in the place of evaluation 2) both given and clearly named?
+3. Run it yourself on the rehearsal record (output to your scratch folder) and confirm the reported counts. Plant faults in scratch copies of one rehearsal set (a radius of second_code.csv changed by 2e-4 relative; a status changed; an own-direction radius changed by 2 %; a radius changed so that a bar crosses) and say whether each is reported and with which exit code.
+4. The command for the test run: will it write only under results/141_round4_recompute/parts_c_d/test_run; what does it do with set N1 (not_run.json only), with the 12 hierarchical members of N2 and with linearly unstable orbits (no radius asked of the second code)?
+5. shasum -a 256 -c ROUND4_FREEZE_MANIFEST.txt from ROOT: every line OK.
+Severity: blocker = the script would report agreement where there is none, or cannot run on the test; major = must be repaired before the run; minor = the rest. Return "ready: yes" only with no blocker and no major finding; for each blocker or major finding give the exact repair.`, { label: 'parts-cd-check', phase: 'Check', schema: FIND })
+
+phase('Run')
+const blocking = (check && check.findings || []).filter(f => f.severity === 'blocker' || f.severity === 'major')
+const run = await agent(COMMON('parts-cd-run') + `
+YOUR TASK: bring parts (c) and (d) of the recomputation to the test run and report. You own experiments/141_round4_recompute/parts_c_d.py, PARTS_C_D_README.md and results/141_round4_recompute/parts_c_d/ (and nothing else).
+The builder's return: ${JSON.stringify(build)}
+The check's return: ${JSON.stringify(check)}
+1. ${blocking.length ? 'The check found ' + blocking.length + ' blocker or major finding(s). Verify each against the protocol text and the files (a finding can be wrong); repair each one that holds, in parts_c_d.py, by the smallest change; run the script again on the development rehearsal record and show that the repair does what the finding asks; list every change with its reason.' : 'The check found no blocker and no major finding. Change nothing in parts_c_d.py unless a minor finding shows a fault that would mislead on the test; if you change anything, list it with its reason and run the rehearsal again.'}
+2. Write the SHA-256 of parts_c_d.py as it will be run into results/141_round4_recompute/parts_c_d/SCRIPT_SHA256_BEFORE_THE_TEST_RUN.txt with the GMT time, BEFORE you run it on the test, and do not change the script afterwards.
+3. Run it on the test: --run-folder results/137_round4_test/test_run --config experiments/137_round4_test/config_round4.json --out results/141_round4_recompute/parts_c_d/test_run, console output kept in results/141_round4_recompute/parts_c_d/test_run.console.txt. If it runs r4second.py, that run reads the sealed second_input.jsonl of each set and writes only under your results folder.
+4. Read the output and report, per set (K, U4, N2, N3) and form: (c1) orbits compared, status differences, the count beyond T_text, the largest relative difference; (c2) orbits compared, the count beyond T_own, the largest relative difference with its orbit, differences in the second code's own linear stability quantities; (d) each bar statistic and word with the own-direction radii beside the registered value and word, under both readings; and THE LIST OF EVERY BAR THAT FALLS ON THE OTHER SIDE OR CHANGES ITS WORD (protocol 13.5: such a bar is a deviation; you list, the coordinator records). State plainly what the pattern, the mark and the combination are with those radii.
+5. Then shasum -a 256 -c ROUND4_FREEZE_MANIFEST.txt (375 of 375 expected) and shasum of recompute.py, rc_compare.py, raw_pass.py against the values in LOGBOOK.md entry 40.
+Return: the numbers of point 4 in full; the SHA-256 of parts_c_d.py and of PARTS_C_D_REPORT.md of the test run; the exit code; what parts (c) and (d) still do not cover, if anything; and two or three sentences, in plain words and marked as written after the result, that the coordinator can use on the owner page in the place of "one registered part of the check was run by neither".`, { label: 'parts-cd-run', phase: 'Run', schema: RESULT })
+return { build, check, run }

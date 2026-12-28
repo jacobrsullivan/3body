@@ -1,0 +1,48 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze): development orbits or made-up inputs only; where a line says 'ROUND 3 TEST RUN' or names a set A, D, C2, L, H or U, it comes from a scratch copy of the campaign folder whose six sets are the DEVELOPMENT sets of the rehearsal under those names. Nothing here is a test result.
+A1   as claimed | stage 1 through main() from an empty folder: predictions.csv, selection.json, predictions.sha256 (three lines and the seal) written; the columns NN, NN_grid_steps, NN_band are in predictions.csv; seal printed
+A2   as claimed | stage 1 started again with unchanged rows: 'nothing was rewritten', the three files keep their bytes (also their times of writing)
+A3   as claimed | one predicted radius doubled in predict.jsonl, stage 1 started again: REFUSED, nothing written (leakage-1, code-4)
+A3b  as claimed | the refused start left a line in stage_starts.jsonl and none in stages.jsonl: starts ['predict', 'predict', 'predict'], ends ['predict', 'predict'] (code-11)
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_R4 (design C2): verdict of the set: uninformative
+fixed predictions of set dev_R4: predictions.csv SHA-256 445717f712040cbe12ee61fcc29152cd5a96354d2dbda76124b03150bdd748e8; seal e9108169042f3c84bba0b55cade5b20c6e0b0c11eb8cd07b7b8a961338ede920; manifest SHA-256 None
+wrote <scratch>/clone/results/110_round3_test/trial_a/dev_R4/analysis/r3_analysis_C2.json and <scratch>/clone/results/110_round3_test/trial_a/dev_R4/analysis/r3_analysis_C2.md
+A4   as claimed | neighbours (72 records), recheck, tables, analyse through main(): all returned 0; report written
+A5   as claimed | this run from empty folders gives the bytes of the rehearsal on record for predictions, selection, orbit table and share curves, and the same seal
+A6   as claimed | the report carries the seal and the comparison of the orbit table with predictions.csv (columns ['group', 'in_scope', 'out_of_scope_only_turns', 'verdict', 'P', 'PE', 'rho_geo', 'rho_S2', 'C3', 'NN'])
+REFUSED: orbit_table.csv or share_curves.csv does not have the checksum that tables_meta.json records
+A7   NOT AS CLAIMED | P of one row doubled in orbit_table.csv, stage analyse: the analysis refused (return code 0 of r3_analyse.py), the report was not rewritten
+A7b  as claimed | ... and r3_run.py --stage analyse itself reports the refusal through its own return value (it returned None, SystemExit 'STOPPED: r3_analyse.py ended with return code 1 for set dev_R4; no report of this start was written (a report of an earlier analysis, if one exists, is not the report of this start)')
+A8   as claimed | the same changed table with its checksum in tables_meta.json brought into line: the analysis still refuses, by comparing the columns with predictions.csv
+A9   as claimed | one character of predictions.csv changed: the tables stage and the neighbour stage refuse
+A10  as claimed | the scale ell of one selected orbit changed by a relative 1e-12 in prep.jsonl: the tables stage refuses (the checksum of the preparation rows)
+A11  as claimed | one of 72 neighbour records removed (a rung with 3 of 4): the table marks the orbit not complete and writes no share; the analysis counts 1 technical failure and scores 1 of 2 in-scope orbits (code-1)
+B1   as claimed | the worker process of one prediction job ends itself on both attempts: stage 1 STOPPED (STOPPED: 1 prediction jobs of set dev_R4 were lost (a worker process died twice)); no selection, no predictions, no checksum file (files in the folder: ['labels.jsonl', 'predict.jsonl', 'prep.jsonl']) (code-3)
+B2   as claimed | the same command started again finishes stage 1; the seal is that of the rehearsal on record (stored labels and preparation rows, predictions computed now)
+C1   as claimed | one main record of the earlier of the two orbits removed, plan on file kept: the second measurement refuses to replace the plan
+C2   as claimed | plan computed anew: the orbit is left out and named (position 0, 703 of 704 main records), the other orbit keeps its 224 long runs (all on file, none run again) (code-2)
+C3   as claimed | tables and analysis: 1 orbit left out of the second measurement, 1 technical failure, 1 orbit with a curve at the long horizon (1 scored); the orbit left out is not scored
+D1   as claimed | a linearly stable development orbit of the opened family whose computed label is missing, the stored label (linearly stable) carried beside: verdict None, prediction 'abstain', group 'undecided' (leakage-6)
+D2   as claimed | only with label_source = stored_opened_family (not used by any set of the test config) does the stored label stand in
+E0   as claimed | before anything is replaced: a config of phase 'test' is refused, no manifest exists in the clone
+E1   as claimed | main(), phase 'test': --stage all REFUSED (leakage-15)
+E2   as claimed | main(), phase 'test': every later stage without --seal REFUSED {'neighbours': True, 'second': True, 'recheck': True, 'tables': True, 'analyse': True} (code-4)
+E3   as claimed | main(), phase 'test': stage predict without --manifest-sha256 REFUSED; with a value that is not the checksum of the manifest REFUSED (leakage-16)
+E3b  as claimed | with the right value stage predict goes on to the list and stops there: a development set is refused in a config of phase 'test' (so stage 1 of a test run cannot be rehearsed this way)
+E4   as claimed | main(), phase 'test': neighbour stage with a wrong seal REFUSED
+E5   as claimed | with the right seal (upper case accepted) and the predictions of all six rehearsal sets fixed, the neighbour stage runs (all records on file; nothing run again)
+E6   as claimed | one other set without predictions.sha256: the neighbour stage of dev_H REFUSED (leakage-15)
+E6b  as claimed | one other set whose selection.json no longer carries its checksum: the neighbour stage of dev_H REFUSED
+E7   as claimed | tables stage: wrong seal REFUSED, right seal runs
+E8   as claimed | the manifest answer changes between two stages of a set: REFUSED (leakage-16)
+E9   as claimed | r3_analyse.py, phase 'test': without --seal REFUSED; with a wrong seal REFUSED
+REFUSED: phase 'test' and ROUND3_FREEZE_MANIFEST.txt does not exist in the campaign folder. No orbit of a test set (A, D, C2, L, H, U) is prepared, predicted or measured before the round-3 freeze. Nothing was computed.
+E10  NOT AS CLAIMED | stage analyse through main() with the seal: report written with seal, manifest checksum and phase 'test' (verdict printed for the 5 in-scope development orbits: uninformative)
+E11  as claimed | NOTE: r3_analyse.py itself never asked whether a manifest exists or holds (no manifest file exists in the clone); in a test run only r3_run.py asks
+E12  as claimed | --conclude with phase 'test' and no report named A ... U: pattern 'incomplete' (the rehearsal sets carry other names); it ran without asking for the manifest
+E13  as claimed | check_freeze put back: the same command is refused again (no manifest)
+F1   as claimed | a rehearsal set given the key of set C2: stage 1 writes the column named_under_data (1 for the marked orbit, 0 for the 4 others) and the counts into selection.json; the analysis lists the orbit apart (1 orbit, 1 in scope) with the bar statistics without it ({'H1': 0.183}); the block is in the Markdown report: True (leakage-7)
+F2   as claimed | the prediction of one linearly stable development orbit reports an error in stage 1: group predict_failed, not measured; stage 1 counts 1; the analysis counts it with the in-scope orbits without a finite radius (share 0.20 = 1 of 4 scored + 1) and bar H1 counts as not met although the observed value 0.205 is inside the bar (statistics-10)
+F3   as claimed | the counts of stage 1 reach the report through tables_meta.json: {'linearly_stable_candidates_examined': 4, 'of_them_out_of_scope': 0, 'of_them_out_of_scope_and_measured': 0, 'predictions_failed_on_a_candidate_not_found_linearly_unstable': 1} (leakage-14; the clause itself is appended only to an informative verdict)
+
+39 checks; not as claimed: 2

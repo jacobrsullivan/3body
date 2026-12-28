@@ -1,0 +1,612 @@
+{
+ "status": "DEVELOPMENT PHASE of round 4, before the round-4 freeze: parameters, labels and scope flags only; no neighbour and no radius",
+ "list_lengths": {
+  "N1_test": 320,
+  "N1_pilot": 112,
+  "N2_test": 400,
+  "N2_pilot": 80,
+  "N3_test": 1500,
+  "N3_pilot": 240,
+  "K_test": 300,
+  "U4_test": 200
+ },
+ "candidates_formed_again": 3152,
+ "draws_not_reproduced": {},
+ "scout_orbits": 259,
+ "nearest_scout": {
+  "N1_test": [
+   0.011681879697538259,
+   0.010252227493737397
+  ],
+  "N1_pilot": [
+   0.05019372801845031,
+   0.019053365483047875
+  ],
+  "N2_test": [
+   0.004585244734708533,
+   0.004577818043303342
+  ],
+  "N2_pilot": [
+   0.014020751816234016,
+   0.013723033820873599
+  ],
+  "N3_test": [
+   0.00810889247540112,
+   0.004652524344821431
+  ],
+  "N3_pilot": [
+   0.009409608161131549,
+   0.009354064470919023
+  ],
+  "K_test": [
+   0.8801392948135844,
+   0.009191463977303187
+  ],
+  "U4_test": [
+   0.029791060125151474,
+   0.0033290176691110496
+  ]
+ },
+ "nearest_pair_of_lists": [
+  "N2_test|N3_test",
+  0.0011512185282928405
+ ],
+ "nearest_inside_a_list": {
+  "N1_test": 0.004910083309545176,
+  "N1_pilot": 0.0003478495589359715,
+  "N2_test": 0.005603208335097371,
+  "N2_pilot": 0.0020132403164125467,
+  "N3_test": 0.001690230318149769,
+  "N3_pilot": 0.0007604445733320049,
+  "K_test": 0.008229589302193068,
+  "U4_test": 0.0035216032363889747
+ },
+ "nearest_single_light_mass": [
+  "N2_test|N3_test",
+  1.1182657460578163e-08
+ ],
+ "standin_draws": {
+  "n": 136,
+  "inside_region_of_K": 66,
+  "nearest_to_K_relative": 0.02071443046638536,
+  "nearest_to_K_unit_box": 0.019613498782510088,
+  "nearest_by_mass_shares": {
+   "N1_test": 0.005366458438821735,
+   "N1_pilot": 0.026000775377699965,
+   "N2_test": 0.0021845215504118806,
+   "N2_pilot": 0.014243487994337405,
+   "N3_test": 0.001957605182231511,
+   "N3_pilot": 0.0009513980383499349,
+   "K_test": 0.0068334482148426304,
+   "U4_test": 0.7131670214961215
+  }
+ },
+ "counts": {
+  "N1": {
+   "groups": {
+    "not_closed": 63,
+    "in_scope": 146,
+    "stable_out_of_scope": 20,
+    "short_horizon": 17,
+    "not_built": 53,
+    "unstable": 21
+   },
+   "closure_states": {
+    "not_closed_after_preparation": 63,
+    "closed_as_generated": 165,
+    "closed_by_preparation": 39,
+    "not_built": 53
+   },
+   "used": 204,
+   "linearly_stable": 183,
+   "deciding": 146,
+   "deciding_ratio": 2.281,
+   "unstable": 21,
+   "in_scope_hierarchical": 0,
+   "deciding_quota_full_at": 129,
+   "unstable_quota_full_at": 147,
+   "walk_stops_at": 147,
+   "taken": {
+    "deciding": 64,
+    "unstable": 8,
+    "hierarchical_in_scope": 0
+   },
+   "taken_closed_by_preparation": [
+    "r4n1-T0005",
+    "r4n1-T0014",
+    "r4n1-T0016",
+    "r4n1-T0050",
+    "r4n1-T0057",
+    "r4n1-T0062",
+    "r4n1-T0093",
+    "r4n1-T0107",
+    "r4n1-T0109",
+    "r4n1-T0110",
+    "r4n1-T0120",
+    "r4n1-T0132"
+   ],
+   "multiplier_of_taken_unstable_smallest_to_largest": [
+    1.0010849420672083,
+    7.144132709875545
+   ],
+   "multipliers_below_1p03_among_taken_unstable": [
+    1.0010849420672083,
+    1.0026209993704613
+   ],
+   "multipliers_of_taken_unstable_sorted": [
+    1.0010849420672083,
+    1.0026209993704613,
+    1.170508416327649,
+    1.3575113073887513,
+    1.405881459798655,
+    2.3795135652663495,
+    3.751314998544077,
+    7.144132709875545
+   ],
+   "horizon_list": [
+    "r4n1-T0002",
+    "r4n1-T0005",
+    "r4n1-T0013",
+    "r4n1-T0014",
+    "r4n1-T0015",
+    "r4n1-T0016",
+    "r4n1-T0020",
+    "r4n1-T0022"
+   ]
+  },
+  "N2": {
+   "groups": {
+    "unstable": 22,
+    "not_built": 75,
+    "in_scope": 186,
+    "short_horizon": 99,
+    "stable_out_of_scope": 17,
+    "not_closed": 1
+   },
+   "closure_states": {
+    "closed_as_generated": 320,
+    "not_built": 75,
+    "not_closed_after_preparation": 1,
+    "closed_by_preparation": 4
+   },
+   "used": 324,
+   "linearly_stable": 302,
+   "deciding": 164,
+   "deciding_ratio": 2.562,
+   "unstable": 22,
+   "in_scope_hierarchical": 22,
+   "deciding_quota_full_at": 150,
+   "unstable_quota_full_at": 199,
+   "walk_stops_at": 199,
+   "taken": {
+    "deciding": 64,
+    "unstable": 8,
+    "hierarchical_in_scope": 12
+   },
+   "taken_closed_by_preparation": [
+    "r4n2-T0127"
+   ],
+   "multiplier_of_taken_unstable_smallest_to_largest": [
+    1.0298289309191504,
+    2.670047131418016
+   ],
+   "multipliers_below_1p03_among_taken_unstable": [
+    1.0298289309191504
+   ],
+   "multipliers_of_taken_unstable_sorted": [
+    1.0298289309191504,
+    1.0594096146992036,
+    1.1255478531745324,
+    1.722197128766769,
+    2.110926653009829,
+    2.247284799299632,
+    2.5980272646203075,
+    2.670047131418016
+   ],
+   "horizon_list": [
+    "r4n2-T0002",
+    "r4n2-T0003",
+    "r4n2-T0008",
+    "r4n2-T0009",
+    "r4n2-T0010",
+    "r4n2-T0011",
+    "r4n2-T0012",
+    "r4n2-T0015",
+    "r4n2-T0016",
+    "r4n2-T0022",
+    "r4n2-T0023",
+    "r4n2-T0025",
+    "r4n2-T0026",
+    "r4n2-T0027",
+    "r4n2-T0029",
+    "r4n2-T0031",
+    "r4n2-T0035",
+    "r4n2-T0038",
+    "r4n2-T0042",
+    "r4n2-T0044",
+    "r4n2-T0047",
+    "r4n2-T0048",
+    "r4n2-T0058",
+    "r4n2-T0066"
+   ]
+  },
+  "N3": {
+   "groups": {
+    "not_built": 357,
+    "unstable": 705,
+    "in_scope": 328,
+    "not_closed": 5,
+    "short_horizon": 96,
+    "stable_out_of_scope": 9
+   },
+   "closure_states": {
+    "not_built": 357,
+    "closed_as_generated": 1135,
+    "not_closed_after_preparation": 5,
+    "closed_by_preparation": 3
+   },
+   "used": 1138,
+   "linearly_stable": 433,
+   "deciding": 328,
+   "deciding_ratio": 5.125,
+   "unstable": 705,
+   "in_scope_hierarchical": 0,
+   "deciding_quota_full_at": 304,
+   "unstable_quota_full_at": 26,
+   "walk_stops_at": 304,
+   "taken": {
+    "deciding": 64,
+    "unstable": 16,
+    "hierarchical_in_scope": 0
+   },
+   "taken_closed_by_preparation": [
+    "r4n3-T0155"
+   ],
+   "multiplier_of_taken_unstable_smallest_to_largest": [
+    1.030051386611238,
+    905.0646175986122
+   ],
+   "multipliers_below_1p03_among_taken_unstable": [],
+   "multipliers_of_taken_unstable_sorted": [
+    1.030051386611238,
+    1.061377501249656,
+    1.0624591528201284,
+    1.0754269352057901,
+    1.1071460075659973,
+    1.1242473436782043,
+    1.1583202932092456,
+    1.2167706413482176,
+    1.2208419022966497,
+    1.2265892866248327,
+    1.2475921554954232,
+    1.5141668226738922,
+    1.6422587154364907,
+    2.4490133933286473,
+    2.521022853437599,
+    905.0646175986122
+   ],
+   "horizon_list": [
+    "r4n3-T0022",
+    "r4n3-T0026",
+    "r4n3-T0033",
+    "r4n3-T0046",
+    "r4n3-T0050",
+    "r4n3-T0051",
+    "r4n3-T0053",
+    "r4n3-T0057",
+    "r4n3-T0059",
+    "r4n3-T0060",
+    "r4n3-T0077",
+    "r4n3-T0080",
+    "r4n3-T0081",
+    "r4n3-T0088",
+    "r4n3-T0090",
+    "r4n3-T0091",
+    "r4n3-T0093",
+    "r4n3-T0095",
+    "r4n3-T0096",
+    "r4n3-T0102",
+    "r4n3-T0103",
+    "r4n3-T0105",
+    "r4n3-T0109",
+    "r4n3-T0111"
+   ]
+  },
+  "K": {
+   "groups": {
+    "in_scope": 55,
+    "unstable": 245
+   },
+   "closure_states": {
+    "closed_as_generated": 300
+   },
+   "used": 300,
+   "linearly_stable": 55,
+   "deciding": 55,
+   "deciding_ratio": 1.719,
+   "unstable": 245,
+   "in_scope_hierarchical": 0,
+   "deciding_quota_full_at": 195,
+   "unstable_quota_full_at": 10,
+   "walk_stops_at": 195,
+   "taken": {
+    "deciding": 32,
+    "unstable": 8,
+    "hierarchical_in_scope": 0
+   },
+   "taken_closed_by_preparation": [],
+   "multiplier_of_taken_unstable_smallest_to_largest": [
+    1.307486531313021,
+    15.090502227571045
+   ],
+   "multipliers_below_1p03_among_taken_unstable": [],
+   "multipliers_of_taken_unstable_sorted": [
+    1.307486531313021,
+    1.4104751893872312,
+    2.9740838922160244,
+    3.6074752371444174,
+    4.732668441225937,
+    10.606467683859456,
+    12.167331517547636,
+    15.090502227571045
+   ],
+   "horizon_list": null
+  },
+  "U4": {
+   "groups": {
+    "in_scope": 182,
+    "unstable": 18
+   },
+   "closure_states": {
+    "closed_as_generated": 200
+   },
+   "used": 200,
+   "linearly_stable": 182,
+   "deciding": 182,
+   "deciding_ratio": 5.688,
+   "unstable": 18,
+   "in_scope_hierarchical": 0,
+   "deciding_quota_full_at": 34,
+   "unstable_quota_full_at": 102,
+   "walk_stops_at": 102,
+   "taken": {
+    "deciding": 32,
+    "unstable": 8,
+    "hierarchical_in_scope": 0
+   },
+   "taken_closed_by_preparation": [],
+   "multiplier_of_taken_unstable_smallest_to_largest": [
+    1.1011264552764413,
+    2.3557713020163678
+   ],
+   "multipliers_below_1p03_among_taken_unstable": [],
+   "multipliers_of_taken_unstable_sorted": [
+    1.1011264552764413,
+    1.135436772121635,
+    1.2604304082480442,
+    1.437921782293105,
+    1.5643149972944832,
+    1.8137530478275254,
+    2.1349494931009145,
+    2.3557713020163678
+   ],
+   "horizon_list": null
+  }
+ },
+ "N2_hierarchy": {
+  "used": 324,
+  "hierarchical": 45,
+  "hierarchical_in_scope": 22,
+  "hierarchical_unstable": 22,
+  "unstable": 22,
+  "not_hierarchical": 279,
+  "not_hierarchical_unstable": 0,
+  "h_of_unstable": [
+   1.1684671836640619,
+   3.609968569176288
+  ],
+  "in_scope_hier_swinging": 14,
+  "in_scope_within_0p05_of_threshold": [
+   [
+    "r4n2-T0334",
+    1.0004137024703277
+   ]
+  ],
+  "h_of_deciding": [
+   0.3428406215461377,
+   0.9390424388430221
+  ]
+ },
+ "rows_of_unused_records_with_a_stability_quantity": [],
+ "pilot_N1": {
+  "walked": 41,
+  "same": true,
+  "gate": [
+   "r4n1-E000",
+   "r4n1-P001"
+  ],
+  "gate_same": true,
+  "hier": [],
+  "taken": {
+   "plain": [
+    "r4n1-P001",
+    "r4n1-P002",
+    "r4n1-P005",
+    "r4n1-P006",
+    "r4n1-P010",
+    "r4n1-P013",
+    "r4n1-P015",
+    "r4n1-P020"
+   ],
+   "edge": [
+    "r4n1-E000",
+    "r4n1-E005",
+    "r4n1-E007",
+    "r4n1-E008",
+    "r4n1-E011",
+    "r4n1-E013",
+    "r4n1-E015",
+    "r4n1-E017"
+   ],
+   "unstable": [
+    "r4n1-E001",
+    "r4n1-E003"
+   ]
+  },
+  "order": [
+   "r4n1-E000",
+   "r4n1-P001",
+   "r4n1-P002",
+   "r4n1-P005",
+   "r4n1-E005",
+   "r4n1-P006",
+   "r4n1-E007",
+   "r4n1-E008",
+   "r4n1-P010",
+   "r4n1-E011",
+   "r4n1-P013",
+   "r4n1-E013",
+   "r4n1-P015",
+   "r4n1-E015",
+   "r4n1-E017",
+   "r4n1-P020"
+  ],
+  "counts": {
+   "used": 65,
+   "in_scope": 45,
+   "unstable": 10,
+   "in_scope_not_hierarchical": 45
+  },
+  "closed_by_preparation": [
+   "r4n1-E005",
+   "r4n1-P010",
+   "r4n1-E015"
+  ]
+ },
+ "pilot_N2": {
+  "walked": 40,
+  "same": true,
+  "gate": [
+   "r4n2-E001",
+   "r4n2-P002"
+  ],
+  "gate_same": true,
+  "hier": [
+   "r4n2-P009",
+   "r4n2-E015"
+  ],
+  "taken": {
+   "plain": [
+    "r4n2-P002",
+    "r4n2-P003",
+    "r4n2-P005",
+    "r4n2-P006",
+    "r4n2-P007",
+    "r4n2-P008",
+    "r4n2-P010",
+    "r4n2-P011"
+   ],
+   "edge": [
+    "r4n2-E001",
+    "r4n2-E007",
+    "r4n2-E009",
+    "r4n2-E010",
+    "r4n2-E013",
+    "r4n2-E016",
+    "r4n2-E018",
+    "r4n2-E019"
+   ],
+   "unstable": [
+    "r4n2-E000",
+    "r4n2-P016"
+   ]
+  },
+  "order": [
+   "r4n2-E001",
+   "r4n2-P002",
+   "r4n2-P003",
+   "r4n2-P005",
+   "r4n2-P006",
+   "r4n2-P007",
+   "r4n2-E007",
+   "r4n2-P008",
+   "r4n2-E009",
+   "r4n2-P010",
+   "r4n2-E010",
+   "r4n2-P011",
+   "r4n2-E013",
+   "r4n2-E016",
+   "r4n2-E018",
+   "r4n2-E019"
+  ],
+  "counts": {
+   "used": 65,
+   "in_scope": 40,
+   "unstable": 8,
+   "in_scope_not_hierarchical": 36
+  },
+  "closed_by_preparation": []
+ },
+ "pilot_N3": {
+  "walked": 74,
+  "same": true,
+  "gate": [
+   "r4n3-P007",
+   "r4n3-P008"
+  ],
+  "gate_same": true,
+  "hier": [],
+  "taken": {
+   "plain": [
+    "r4n3-P007",
+    "r4n3-P008",
+    "r4n3-P009",
+    "r4n3-P025",
+    "r4n3-P027",
+    "r4n3-P032",
+    "r4n3-P034",
+    "r4n3-P036"
+   ],
+   "edge": [
+    "r4n3-E008",
+    "r4n3-E010",
+    "r4n3-E011",
+    "r4n3-E023",
+    "r4n3-E024",
+    "r4n3-E027",
+    "r4n3-E029",
+    "r4n3-E036"
+   ],
+   "unstable": [
+    "r4n3-P001",
+    "r4n3-E001"
+   ]
+  },
+  "order": [
+   "r4n3-P007",
+   "r4n3-P008",
+   "r4n3-E008",
+   "r4n3-P009",
+   "r4n3-E010",
+   "r4n3-E011",
+   "r4n3-E023",
+   "r4n3-E024",
+   "r4n3-P025",
+   "r4n3-P027",
+   "r4n3-E027",
+   "r4n3-E029",
+   "r4n3-P032",
+   "r4n3-P034",
+   "r4n3-P036",
+   "r4n3-E036"
+  ],
+  "counts": {
+   "used": 179,
+   "in_scope": 56,
+   "unstable": 113,
+   "in_scope_not_hierarchical": 56
+  },
+  "closed_by_preparation": []
+ },
+ "failed": []
+}

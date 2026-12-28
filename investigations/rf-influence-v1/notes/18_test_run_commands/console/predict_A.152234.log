@@ -1,0 +1,16 @@
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage predict, config config_round3.json (fbd543d9918d), workers 10 -> results/110_round3_test/test_run/A
+  50/223 done, 1 s
+  100/223 done, 1 s
+  150/223 done, 2 s
+  200/223 done, 2 s
+  50/223 done, 20 s
+  100/223 done, 39 s
+  150/223 done, 53 s
+  200/223 done, 55 s
+  50/223 done, 10 s
+  100/223 done, 20 s
+  150/223 done, 26 s
+  200/223 done, 27 s
+STAGE 1 DONE, set A: {"n_candidates": 223, "n_walked": 223, "n_selected": 208, "selected_by_group": {"in_scope": 128, "linearly_unstable": 80}, "walked_by_group": {"short_horizon": 9, "out_of_scope_other": 6, "in_scope": 128, "linearly_unstable": 80}, "quota_state": null, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 15, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 128, "not_regular": 80}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 0, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {}, "K_values": {"1": 128, "None": 80}, "cpu_label_seconds": 18.312072000000004, "cpu_prep_seconds": 515.269764, "cpu_predict_seconds": 266.514854, "for_the_sentences": {"linearly_stable_candidates_examined": 143, "of_them_out_of_scope": 15, "of_them_out_of_scope_and_measured": 0, "predictions_failed_on_a_candidate_not_found_linearly_unstable": 0}, "candidates_named_in_files_under_data": null, "predictions_sha256": "2a1dd5f2891578e067809d249b319b1ffc1f3db7c7cca59a4c4259c00dec4e8f", "selection_sha256": "a3c991258a97adab60b50299dd51eb4f886fc3186edda61afc7fe5ff72adc9d2", "prep_rows_of_selected_orbits_sha256": "f739a94a1c57b7327bad3d2df1a5cc37318830203b83e7cf7e40066b1855da66", "seal": "13573e0a570ae723589b8ebae42c04feb02ed9b79b46cffa3f6c3580bf979da5"}
+SHA-256 of predictions.csv (set A), recorded before any neighbour run: 2a1dd5f2891578e067809d249b319b1ffc1f3db7c7cca59a4c4259c00dec4e8f
+SEAL of set A (predictions, selection and preparation rows of the selected orbits; write this into LOGBOOK.md and give it to every later stage with --seal): 13573e0a570ae723589b8ebae42c04feb02ed9b79b46cffa3f6c3580bf979da5

@@ -1,0 +1,121 @@
+{
+ "source": "liliao_planar",
+ "subsets": {
+  "equal695": {
+   "n_records": 695,
+   "classes": {
+    "I.A": 190,
+    "I.B": 191,
+    "II.A": 4,
+    "II.B": 10,
+    "II.C": 300
+   },
+   "mass_sets": {
+    "1,1,1": 695
+   },
+   "decimals_given": {
+    "v1:10 decimals": 695,
+    "v2:10 decimals": 695,
+    "T:10 decimals": 695
+   },
+   "period_min": 6.2346748391,
+   "period_max": 199.8953995457,
+   "word_length_min": 4,
+   "word_length_max": 250,
+   "com_abs_max": 0.0,
+   "total_momentum_abs_max": 0.0,
+   "angular_momentum_abs_max": 0.0,
+   "n_energy_not_negative": 0,
+   "Tstar_checked": 695,
+   "Tstar_abs_diff_max": 0.0004994776825810732,
+   "Tstar_n_diff_above_0.00051": 0,
+   "word_length_mismatches": [],
+   "n_with_stability_from_supplement": 0,
+   "n_with_stability_pasj_table1": 0
+  },
+  "unequal1349": {
+   "n_records": 1349,
+   "classes": {
+    "I.A": 358,
+    "I.B": 379,
+    "II.A": 16,
+    "II.B": 25,
+    "II.C": 566,
+    "I.C": 3,
+    "II.D": 2
+   },
+   "mass_sets": {
+    "1,1,0.5": 565,
+    "1,1,0.75": 401,
+    "1,1,2": 237,
+    "1,1,4": 85,
+    "1,1,5": 35,
+    "1,1,8": 17,
+    "1,1,10": 9
+   },
+   "decimals_given": {
+    "v1:10 decimals": 1349,
+    "v2:10 decimals": 1349,
+    "T:10 decimals": 1349
+   },
+   "period_min": 4.176129219,
+   "period_max": 199.9369167063,
+   "word_length_min": 4,
+   "word_length_max": 448,
+   "com_abs_max": 0.0,
+   "total_momentum_abs_max": 2.220446049250313e-16,
+   "angular_momentum_abs_max": 0.0,
+   "n_energy_not_negative": 0,
+   "Tstar_checked": 1349,
+   "Tstar_abs_diff_max": 0.0004993806950324142,
+   "Tstar_n_diff_above_0.00051": 0,
+   "word_length_mismatches": [
+    {
+     "id": "liliao_planar:unequal1349:I.B-33_m3=2",
+     "Lf": 138,
+     "len_word": 137
+    }
+   ],
+   "n_with_stability_from_supplement": 0,
+   "n_with_stability_pasj_table1": 6
+  },
+  "freefall316": {
+   "n_records": 316,
+   "classes": {
+    "None": 316
+   },
+   "mass_sets": {
+    "1,1,1": 30,
+    "1,0.8,0.8": 29,
+    "1,0.8,0.6": 69,
+    "1,0.8,0.4": 44,
+    "1,0.8,0.2": 32,
+    "0.6,0.8,1": 30,
+    "1,0.412,0.267": 15,
+    "0.393,0.288,0.662": 19,
+    "1,0.1,0.01": 48
+   },
+   "decimals_given": {
+    "x:10 decimals": 316,
+    "y:10 decimals": 316,
+    "T:10 decimals": 316
+   },
+   "period_min": 1.6896364928,
+   "period_max": 31.0259570558,
+   "word_length_min": 4,
+   "word_length_max": 74,
+   "com_abs_max": 6.876381346214369e-17,
+   "total_momentum_abs_max": 0.0,
+   "angular_momentum_abs_max": 0.0,
+   "n_energy_not_negative": 0,
+   "Tstar_checked": 0,
+   "Tstar_abs_diff_max": null,
+   "Tstar_n_diff_above_0.00051": 0,
+   "word_length_mismatches": [],
+   "n_with_stability_from_supplement": 0,
+   "n_with_stability_pasj_table1": 0
+  }
+ },
+ "n_records": 2360,
+ "ids_unique": true
+}

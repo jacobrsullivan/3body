@@ -1,0 +1,89 @@
+DEVELOPMENT PHASE trial in a scratch mirror (T = .env/bin/python -B experiments/110_round3_test/trial_main.py); M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+### F1 stage predict without --manifest-sha256
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage predict --workers 8
+REFUSED: stage predict of a test run needs --manifest-sha256 with the SHA-256 of ROUND3_FREEZE_MANIFEST.txt as it was written into LOGBOOK.md at the freeze. Nothing was computed.
+[exit=1]
+### F2 stage predict with a wrong --manifest-sha256
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage predict --workers 8 --manifest-sha256 0000000000000000000000000000000000000000000000000000000000000000
+REFUSED: ROUND3_FREEZE_MANIFEST.txt does not have the SHA-256 given with --manifest-sha256 (the value logged at the freeze). Nothing was computed.
+[exit=1]
+### F2b stage predict with a value that is no checksum
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage predict --workers 8 --manifest-sha256 garbage
+REFUSED: ROUND3_FREEZE_MANIFEST.txt does not have the SHA-256 given with --manifest-sha256 (the value logged at the freeze). Nothing was computed.
+[exit=1]
+### F3 --stage all, with and without the checksum
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage all --workers 8
+REFUSED: --stage all is not allowed in a test run. Run --stage predict for all six sets, write the six seals into LOGBOOK.md, then run the later stages with --seal (PROTOCOL_ROUND3.md section 8.4). Nothing was computed.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage all --workers 8 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060 --seal aaaa
+REFUSED: --stage all is not allowed in a test run. Run --stage predict for all six sets, write the six seals into LOGBOOK.md, then run the later stages with --seal (PROTOCOL_ROUND3.md section 8.4). Nothing was computed.
+[exit=1]
+### F3b no --stage option at all (the default of the option is 'all')
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --workers 8 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+REFUSED: --stage all is not allowed in a test run. Run --stage predict for all six sets, write the six seals into LOGBOOK.md, then run the later stages with --seal (PROTOCOL_ROUND3.md section 8.4). Nothing was computed.
+[exit=1]
+### F4 neighbours without --seal, before any prediction
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage neighbours --workers 8
+REFUSED: stage neighbours of a test run needs --seal with the seal of set A written into LOGBOOK.md after stage 1. Nothing was computed.
+[exit=1]
+### F4b neighbours with a made-up --seal, before any prediction
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage neighbours --workers 8 --seal aaaa
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage neighbours, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/A/predictions.sha256 does not exist. Stage 1 (predict) must write the predictions and their SHA-256 before any neighbour run of the set.
+[exit=1]
+### F4c tables and analyse with a made-up seal before any prediction
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage tables --seal aaaa
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/A/predictions.sha256 does not exist. Stage 1 (predict) must write the predictions and their SHA-256 before any neighbour run of the set.
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage analyse --seal aaaa
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set A, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/A
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/experiments/110_round3_test/config_round3.json --set A --seal aaaa
+NOT ANALYSED: orbit_table.csv or share_curves.csv is missing in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/A; run the stage 'tables' of r3_run.py for this set before the stage 'analyse'
+[exit=0]
+### F5 13 workers
+
+$ T --config experiments/110_round3_test/config_round3.json --set A --stage predict --workers 13 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+REFUSED: 13 workers; this config allows 1 to 12 worker processes
+[exit=1]
+### state of the output folder after these refusals
+-rw-r--r--  1 bob  wheel  24528 26 Dec 12:24 results/110_round3_test/test_run/A/config_used.json
+-rw-r--r--  1 bob  wheel    236 26 Dec 12:24 results/110_round3_test/test_run/A/stage_starts.jsonl
+-rw-r--r--  1 bob  wheel    223 26 Dec 12:24 results/110_round3_test/test_run/A/stages.jsonl
+-- results/110_round3_test/test_run/A/stages.jsonl
+{"script": "r3_run.py", "stage": "analyse", "wall_seconds": 0.3940439224243164, "started": "2026-12-26 12:24:50", "load_average": [2.701171875, 2.57275390625, 2.86328125], "nice": 5, "info": {"ran": true, "returncode": 1}}
+-- results/110_round3_test/test_run/A/stage_starts.jsonl
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 12:24:50"}
+{"script": "r3_run.py", "stage": "tables", "started": "2026-12-26 12:24:50"}
+{"script": "r3_run.py", "stage": "analyse", "started": "2026-12-26 12:24:50"}
+### F6 conclude before any report
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: not analysed; A-orbit: not analysed; D: not analysed; C2: not analysed; L: not analysed; H: not analysed; U: not analysed)
+manifest SHA-256 by set: {}
+seal by set: {}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+# Round 3: the overall conclusion
+
+Written by `experiments/110_round3_test/r3_analyse.py --conclude` (r3_analyse 2.1 (development phase; binding once listed in the round-3 manifest)). The pattern is chosen by the fixed rule of `conclude()`; the sentences are those of `PROTOCOL_ROUND3.md`, sections 7.10 and 11.
+
+**Pattern: incomplete.** No overall conclusion is drawn: A: not analysed; A-orbit: not analysed; D: not analysed; C2: not analysed; L: not analysed; H: not analysed; U: not analysed.
+
+Verdicts: A: not analysed; A-orbit: not analysed; D: not analysed; C2: not analysed; L: not analysed; H: not analysed; U: not analysed.
+
+Checksum of the freeze manifest under which each set was run (to be compared with the value in `LOGBOOK.md`): none.
+Seal of the fixed predictions of each set (to be compared with the six values logged after stage 1): none.
+
+## The sets, each by its own sentence
+

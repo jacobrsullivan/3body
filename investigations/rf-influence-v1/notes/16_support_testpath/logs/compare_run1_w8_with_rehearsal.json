@@ -1,0 +1,174 @@
+{
+ "status": "DEVELOPMENT PHASE: trial of the test-run path on development orbits against the rehearsal on record; not a test result",
+ "trial": "workers/run1_w8",
+ "rehearsal": "/Users/bob/Developer/3body/wp1-wp4-demo-v1/investigations/rf-influence-v1/results/110_round3_test/rehearsal_dev_v3",
+ "sets": {
+  "L": {
+   "rehearsal_set": "dev_L",
+   "neighbours_per_rung": "32 in both",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     119,
+     119
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 8,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 8,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 2496,
+    "rehearsal": 2496,
+    "ids_in_both": 2496,
+    "equal_outside_timing": 2496,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 312,
+    "rehearsal": 312,
+    "ids_in_both": 312,
+    "equal_outside_timing": 312,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     183,
+     183
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     156,
+     156
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_L.json",
+    "rehearsal_file": "r3_analysis_L.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  }
+ }
+}

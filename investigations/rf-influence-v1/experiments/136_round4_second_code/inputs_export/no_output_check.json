@@ -1,0 +1,164 @@
+[
+ {
+  "file": "dev_prep.jsonl",
+  "lines": 855,
+  "table": "dev_per_orbit.csv",
+  "lines_with_a_table_row": 855,
+  "key_paths_with_line_counts": {
+   "id": 855,
+   "orb": 855,
+   "orb.masses": 855,
+   "orb.state0": 855,
+   "orb.period": 855,
+   "orb.relative_rotation": 855,
+   "orb.ell": 855,
+   "orb.u": 855,
+   "twist": 855,
+   "twist.status": 855,
+   "twist.omega": 855,
+   "twist.sigma": 855,
+   "twist.tau": 855,
+   "twist.action_unit": 855,
+   "K": 855,
+   "m": 855
+  },
+  "key_names_equal_to_a_column_name": [
+   "K",
+   "status"
+  ],
+  "key_names_equal_to_a_column_that_is_not_an_echo": [
+   "status"
+  ],
+  "numbers_with_a_fraction_looked_up": 16754,
+  "matches_of_values": [],
+  "matches_in_a_column_that_is_not_an_echo": 0
+ },
+ {
+  "file": "standin_prep.jsonl",
+  "lines": 24,
+  "table": "standin_per_orbit.csv",
+  "lines_with_a_table_row": 24,
+  "key_paths_with_line_counts": {
+   "id": 24,
+   "orb": 24,
+   "orb.id": 24,
+   "orb.dim": 24,
+   "orb.masses": 24,
+   "orb.state0": 24,
+   "orb.period": 24,
+   "orb.relative_rotation": 24,
+   "orb.ell": 24,
+   "orb.u": 24,
+   "orb.d_min": 24,
+   "orb.r_max": 24,
+   "orb.energy": 24,
+   "orb.angular_momentum": 24,
+   "orb.scale_free_period": 24,
+   "orb.closure": 24,
+   "orb.com_shift": 24,
+   "orb.steps_per_period": 24,
+   "orb.rigid": 24,
+   "orb.cpu_per_period": 24,
+   "orb.k_lead": 24,
+   "orb.k_tail": 24,
+   "orb.samples_per_period": 24,
+   "twist": 24,
+   "twist.status": 24,
+   "twist.omega": 24,
+   "twist.sigma": 24,
+   "twist.tau": 24,
+   "twist.action_unit": 24,
+   "K": 24,
+   "m": 24,
+   "class": 24,
+   "draw": 24,
+   "m2": 24,
+   "m3": 24,
+   "e": 24,
+   "beta": 24,
+   "q": 24,
+   "in_scope": 24
+  },
+  "key_names_equal_to_a_column_name": [
+   "K",
+   "beta",
+   "class",
+   "draw",
+   "e",
+   "id",
+   "in_scope",
+   "m2",
+   "m3",
+   "period",
+   "q",
+   "status"
+  ],
+  "key_names_equal_to_a_column_that_is_not_an_echo": [
+   "status"
+  ],
+  "numbers_with_a_fraction_looked_up": 935,
+  "matches_of_values": [
+   {
+    "entry_of_the_line": "beta",
+    "column_of_the_table": "beta",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "e",
+    "column_of_the_table": "e",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "m2",
+    "column_of_the_table": "m2",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "m3",
+    "column_of_the_table": "m3",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "orb.masses",
+    "column_of_the_table": "m2",
+    "lines": 10,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "orb.masses",
+    "column_of_the_table": "m3",
+    "lines": 10,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "orb.period",
+    "column_of_the_table": "period",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "q",
+    "column_of_the_table": "q",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "twist.omega",
+    "column_of_the_table": "omega_1",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   },
+   {
+    "entry_of_the_line": "twist.omega",
+    "column_of_the_table": "omega_2",
+    "lines": 24,
+    "column_is_an_echo_of_an_input": true
+   }
+  ],
+  "matches_in_a_column_that_is_not_an_echo": 0
+ }
+]

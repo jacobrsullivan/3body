@@ -1,0 +1,45 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060; workers 7
+Sat 26 Dec 2026 13:00:56 GMT
+$ .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set L --stage neighbours --workers 7 --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0   (own process group; SIGKILL to the group after 30 s)
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/L
+[13:00:57] STAGE 2 neighbour runs, set L: 6 orbits, 2496 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8; seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+[killed; exit=137]
+processes of the killed group still alive: 0
+neighbours.jsonl after the kill: 993 lines; last byte is a newline: yes
+-- stage_starts.jsonl
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:45"}
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:51"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:00:57"}
+-- stages.jsonl holds 0 line(s) for the stage neighbours
+# cut the last line in half as well, as a kill in the middle of a write would leave it
+file cut from 1138028 to 1137171 bytes
+# resume: the same command
+
+$ /usr/bin/time -p .env/bin/python -B experiments/110_round3_test/trial_main.py --config experiments/110_round3_test/config_round3.json --set L --stage neighbours --workers 7 --seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set L, stage neighbours, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/L
+[13:01:28] STAGE 2 neighbour runs, set L: 6 orbits, 2496 jobs -> neighbours.jsonl (workers 7); predictions.csv SHA-256 c4e79b9dfc7c9e68fe8d089a2c7fbd2275c9f2fd893cb5491b16ee69588908b8; seal 66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0
+  1000/1504 done, 64 s
+STAGE 2 neighbour runs DONE, set L: {"measurement": "STAGE 2 neighbour runs", "jobs": 2496, "ran_now": 1504, "skipped_done": 992, "failed": 0, "retried_errors": 0, "status_counts": {"close": 1078, "escape": 380, "completed": 1038}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 693.2189620000001, "cpu_seconds_linear_excursions": 46.40594900000016, "wall_seconds_now": 79.2654640674591, "workers": 7}
+real 80.07
+user 532.71
+sys 18.45
+[exit=0]
+neighbours.jsonl after the resume: 2496 lines
+-- stage_starts.jsonl
+{"script": "r3_run.py", "stage": "predict", "started": "2026-12-26 12:27:51"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:00:57"}
+{"script": "r3_run.py", "stage": "neighbours", "started": "2026-12-26 13:01:28"}
+-- stages.jsonl, lines of the stage neighbours
+{"script": "r3_run.py", "stage": "neighbours", "wall_seconds": 79.86879396438599, "started": "2026-12-26 13:01:28", "load_average": [8.24267578125, 8.60107421875, 9.7685546875], "nice": 5, "info": {"measurement": "STAGE 2 neighbour runs", "jobs": 2496, "ran_now": 1504, "skipped_done": 992, "failed": 0, "retried_errors": 0, "stat
+config_used.json
+labels.jsonl
+neighbours.jsonl
+predict.jsonl
+predictions.csv
+predictions.sha256
+prep.jsonl
+selection.json
+stage_starts.jsonl
+stages.jsonl
+timing.csv
+Sat 26 Dec 2026 13:02:48 GMT

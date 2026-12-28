@@ -1,0 +1,5 @@
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set U, stage second, config config_round3.json (fbd543d9918d), workers 10 -> results/110_round3_test/test_run/U
+[03:36:08] STAGE 2 second measurement (longer horizon), set U: 12 orbits, 2880 jobs -> neighbours_long.jsonl (workers 10); predictions.csv SHA-256 6defd559e0fb3441e1db3728e7ee1e5a2f51b9ee751a790a32c86aba088c151d; seal 9110bf70baf2cc9d979170af0a92b7316d6e5dd152d99e3770e0ce668244ec66
+  1000/2880 done, 648 s
+  2000/2880 done, 1294 s
+STAGE 2 second measurement (longer horizon) DONE, set U: {"measurement": "STAGE 2 second measurement (longer horizon)", "jobs": 2880, "ran_now": 2880, "skipped_done": 0, "failed": 0, "lost_and_run_again_in_pieces": 0, "retried_errors": 0, "status_counts": {"completed": 2185, "escape": 564, "close": 131}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 12033.016062999997, "cpu_seconds_linear_excursions": 909.8386269999996, "wall_seconds_now": 1769.2740869522095, "workers": 10}

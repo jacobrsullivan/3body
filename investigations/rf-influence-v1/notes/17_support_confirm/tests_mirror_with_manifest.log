@@ -1,0 +1,19 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze; label prefreeze-confirm). The two registered test commands in a scratch mirror in which a manifest written by the command of protocol section 8.3 holds (the state after the freeze). Nothing here is a test result.
+Sat 26 Dec 2026 14:55:06 UTC
+......s.....................................................ssssssssssss [ 49%]
+s....................................................................... [ 99%]
+.                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] experiments/110_round3_test/test_r3_pipeline.py:190: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [6] experiments/110_round3_test/test_r3_ext.py:460: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [6] experiments/110_round3_test/test_r3_ext.py:492: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [1] experiments/110_round3_test/test_r3_ext.py:515: a round-3 manifest exists: this test of the time before the freeze no longer applies
+131 passed, 14 skipped in 61.40s (0:01:01)
+EXIT1=0
+.........................................                                [100%]
+41 passed in 1.91s
+EXIT2=0
+Sat 26 Dec 2026 14:56:11 UTC
+tripwire: none
+test_run in mirror: absent
+0

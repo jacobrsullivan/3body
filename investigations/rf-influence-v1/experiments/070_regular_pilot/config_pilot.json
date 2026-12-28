@@ -1,0 +1,116 @@
+{
+  "config_name": "pilot_v1",
+  "comment": "Every numeric choice of run_regular_test.py and analyse_regular_test.py. Nothing here was tuned on pilot outcomes (README section 9).",
+  "seed": 20261224,
+  "workers": {"neighbours": 9, "other": 4},
+
+  "labels": {
+    "max_rung": 0,
+    "tol_pair": [1e-15, 1e-18],
+    "chunksize": 16,
+    "compare_file": {
+      "liliao_large/roadmap_case2": "results/labels_rung0/liliao_large__roadmap_case2.jsonl"
+    }
+  },
+
+  "sample": {
+    "n_per_stratum": 8,
+    "strata": [
+      {"name": "st1", "text": "linearly stable, margin in (0, 1e-4]",       "lo": 0.0,    "hi": 1e-4,  "lo_closed": false, "hi_closed": true},
+      {"name": "st2", "text": "linearly stable, margin in (1e-4, 1e-3]",    "lo": 1e-4,   "hi": 1e-3,  "lo_closed": false, "hi_closed": true},
+      {"name": "st3", "text": "linearly stable, margin in (1e-3, 1e-2]",    "lo": 1e-3,   "hi": 1e-2,  "lo_closed": false, "hi_closed": true},
+      {"name": "st4", "text": "linearly stable, margin above 1e-2",         "lo": 1e-2,   "hi": null,  "lo_closed": false, "hi_closed": false},
+      {"name": "un1", "text": "linearly unstable, margin in [-1e-4, 0)",    "lo": -1e-4,  "hi": 0.0,   "lo_closed": true,  "hi_closed": false},
+      {"name": "un2", "text": "linearly unstable, margin in [-1e-3, -1e-4)", "lo": -1e-3, "hi": -1e-4, "lo_closed": true,  "hi_closed": false},
+      {"name": "un3", "text": "linearly unstable, margin in [-1e-2, -1e-3)", "lo": -1e-2, "hi": -1e-3, "lo_closed": true,  "hi_closed": false},
+      {"name": "un4", "text": "linearly unstable, margin in [-1e-1, -1e-2)", "lo": -1e-1, "hi": -1e-2, "lo_closed": true,  "hi_closed": false},
+      {"name": "un5", "text": "linearly unstable, margin below -1e-1",      "lo": null,   "hi": -1e-1, "lo_closed": false, "hi_closed": false}
+    ]
+  },
+
+  "refine": {
+    "closure_bound": 1e-12,
+    "max_state_shift": 1e-6,
+    "collinear_mode": "half",
+    "max_iter": 12
+  },
+
+  "scores": {
+    "q": 8,
+    "nu": 2.0,
+    "q_twist": 4,
+    "res_tol": 1e-4,
+    "err_tol": 1e-3,
+    "tols": [1e-15, 1e-18],
+    "multi_on_ill_conditioned": true,
+    "multi_shifts": [0.0, 0.19, 0.43, 0.71]
+  },
+
+  "o3": {
+    "rho_ladder": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2],
+    "n_neighbours": 32,
+    "run": {
+      "n_periods": 2000,
+      "horizons": [1000, 2000],
+      "samples_per_period": null,
+      "chunk_periods": 4,
+      "tol": 1e-18,
+      "prec": 0,
+      "close_factor": 0.01,
+      "escape_factor": 10.0,
+      "phase_mode": "uniform",
+      "n_lines": 5,
+      "n_clean": 2,
+      "track_bins": 2.0,
+      "base_seed": 20261224,
+      "tangent_seed": 0,
+      "max_steps_factor": 400
+    },
+    "thresholds": {"drift": 1e-7, "megno": 3.0, "energy": 1e-9},
+    "amplification_primary": 10.0,
+    "primary_horizon": 2000,
+    "check_horizon": 1000,
+    "y_share_level": 0.9,
+    "regular_radius_level": 0.9,
+    "chunksize": 2
+  },
+
+  "recheck_tol": {"enabled": true, "k_below": 4, "tol": 1e-15},
+
+  "recheck_mp": {
+    "enabled": true,
+    "orbit_fraction": 0.02,
+    "rho_indices": [0, 2],
+    "k_below": 4,
+    "prec": 113,
+    "tol": 1e-30,
+    "n_periods": 500,
+    "horizons": [500]
+  },
+
+  "modewise": {
+    "enabled": true,
+    "n_per_stratum": 3,
+    "types": ["mode1", "mode2", "mixed"],
+    "rho_ladder": [1e-4, 3e-4, 1e-3, 3e-3, 1e-2],
+    "n_per_rung": 16
+  },
+
+  "analysis": {
+    "bootstrap_n": 2000,
+    "bootstrap_seed": 20261224,
+    "interval": 0.95,
+    "censor_factor": 3.0,
+    "drift_variants": [0.1, 10.0],
+    "blocks": {"rule": "family_quantile_grid", "n_m1": 3, "n_m2": 2},
+    "baselines": {
+      "logistic": {"features": ["log_Tstar", "dmin_over_rmax", "log_m1_over_m3", "log_m2_over_m3"], "C": 1.0, "class_weight": "balanced"},
+      "knn": {"features": ["log_m1_over_m3", "log_m2_over_m3"], "k": 3}
+    },
+    "graded_scores": ["S0_margin", "S1_resdist", "S2_twist_reach", "S3_nf_radius", "S4_combined", "S5_twist_cond"],
+    "graded_differences": [["S2_twist_reach", "S0_margin"], ["S3_nf_radius", "S0_margin"], ["S4_combined", "S0_margin"], ["S2_twist_reach", "S1_resdist"]],
+    "calibration_scores": ["S2_twist_reach", "S3_nf_radius", "S4_combined"],
+    "pooled_logistic_ridge": 1e-3,
+    "figure_orbits_per_stratum": 4
+  }
+}

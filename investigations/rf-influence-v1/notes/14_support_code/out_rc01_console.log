@@ -1,0 +1,23 @@
+DEVELOPMENT PHASE: dev_opened
+   K, m own: 1 [0, 0]  pipeline: 1.0 0.0 0.0
+   basis own {'rho_geo': '+1.71e-02', 'rho_S2': '+2.49e-07', 'kappa_exact': '-4.98e-07', 'E_perp_every_phase': '+1.24e-04', 'E_perp_every_second_phase': '+5.63e-05', 'P_every_phase': '+1.71e-02'}
+   basis frozen {'rho_geo': '-5.41e-03', 'rho_S2': '+5.23e-07', 'kappa_exact': '-1.05e-06', 'E_perp_every_phase': '-2.97e-03', 'E_perp_every_second_phase': '-2.98e-03', 'P_every_phase': '-5.41e-03'}
+DEVELOPMENT PHASE: dev_R4
+   K, m own: 1 [0, 0]  pipeline: 1.0 0.0 0.0
+   basis own {'rho_geo': '+1.32e-02', 'rho_S2': '-6.76e-11', 'kappa_exact': '+1.35e-10', 'E_perp_every_phase': '-7.17e-03', 'E_perp_every_second_phase': '-7.17e-03', 'P_every_phase': '+1.32e-02'}
+   basis frozen {'rho_geo': '-4.48e-04', 'rho_S2': '-6.76e-11', 'kappa_exact': '+1.35e-10', 'E_perp_every_phase': '+2.15e-03', 'E_perp_every_second_phase': '+2.15e-03', 'P_every_phase': '-4.48e-04'}
+DEVELOPMENT PHASE: dev_R3
+   K, m own: 3 [2, 1]  pipeline: 3.0 2.0 1.0
+   basis own {'rho_geo': '+5.44e-03', 'rho_S2': '+1.84e-14', 'kappa_exact': '-3.54e-14', 'E_perp_every_phase': '+4.07e-03', 'E_perp_every_second_phase': '+4.07e-03', 'P_every_phase': '+5.44e-03'}
+   basis frozen {'rho_geo': '+6.74e-04', 'rho_S2': '+1.38e-14', 'kappa_exact': '-2.63e-14', 'E_perp_every_phase': '-2.06e-03', 'E_perp_every_second_phase': '-2.06e-03', 'P_every_phase': '+6.74e-04'}
+DEVELOPMENT PHASE: dev_L
+   K, m own: 1 [0, 0]  pipeline: 1.0 0.0 0.0
+   basis own {'rho_geo': '-2.58e-02', 'rho_S2': '+3.46e-12', 'kappa_exact': '-6.93e-12', 'E_perp_every_phase': '+2.57e-02', 'E_perp_every_second_phase': '+2.57e-02', 'P_every_phase': '-2.51e-02'}
+   basis frozen {'rho_geo': '+2.99e-02', 'rho_S2': '+3.53e-12', 'kappa_exact': '-7.07e-12', 'E_perp_every_phase': '-2.66e-02', 'E_perp_every_second_phase': '-2.66e-02', 'P_every_phase': '+2.74e-02'}
+DEVELOPMENT PHASE: dev_H
+   K, m own: 1 [0, 0]  pipeline: 1.0 0.0 0.0
+   basis own {'rho_geo': '-2.95e-03', 'rho_S2': '-1.13e-13', 'kappa_exact': '+2.26e-13', 'E_perp_every_phase': '+8.57e-03', 'E_perp_every_second_phase': '+8.57e-03', 'P_every_phase': '-2.95e-03'}
+   basis frozen {'rho_geo': '+6.71e-03', 'rho_S2': '-1.40e-13', 'kappa_exact': '+2.82e-13', 'E_perp_every_phase': '+5.19e-04', 'E_perp_every_second_phase': '+5.19e-04', 'P_every_phase': '+6.71e-03'}
+real 13.57
+user 13.85
+sys 1.41

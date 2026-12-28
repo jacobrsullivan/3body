@@ -1,0 +1,21 @@
+DEVELOPMENT PHASE: development orbits only (set R3 of roadmap_case1); nothing here is a test result.
+ML common exponent (per-orbit centre refitted): 5.25  95 % profile range 4.75 5.75  (experiment 112 model: 4.7 with centre = stored rho_50)
+stored rho_50 vs refitted centre: median log10(centre/stored), 9-rung orbits 0.064 (n=12), 13-rung orbits 0.003 (n=14)
+half width of log10 radius: stored 0.155, refitted centres 0.129; median stored 0.1143, refitted 0.1116
+x of P: 9-rung orbits median -0.152, 13-rung -0.030; with refitted centres: median -0.050, half width 0.069
+experiment-112 model: centre = stored rho_50, exponent 4.7 | plain: [D1, D2] and both -> P [1.0, 0.998] 0.998; C3 [0.808, 0.012] 0.01; C0 [0.999, 0.012] 0.012; shuf [1.0, 0.0] 0.0
+      mean half width of log rho_50 (=half width of x of any one radius) 0.155, of x of P 0.095, median x of P -0.078, share outside ladder 0.0, median x of C3 -0.085
+experiment-112 model: centre = stored rho_50, exponent 4.7 | two-stage: [D1, D2] and both -> P [0.997, 0.937] 0.935; C3 [0.671, 0.129] 0.102; C0 [0.999, 0.129] 0.129; shuf [0.952, 0.026] 0.025
+      mean half width of log rho_50 (=half width of x of any one radius) 0.157, of x of P 0.096, median x of P -0.078, share outside ladder 0.0, median x of C3 -0.099
+centre refitted per orbit, common exponent 5.25 | plain: [D1, D2] and both -> P [1.0, 1.0] 1.0; C3 [0.97, 0.941] 0.913; C0 [1.0, 0.941] 0.941; shuf [1.0, 0.041] 0.041
+      mean half width of log rho_50 (=half width of x of any one radius) 0.129, of x of P 0.084, median x of P -0.055, share outside ladder 0.0, median x of C3 -0.074
+centre refitted per orbit, common exponent 5.25 | two-stage: [D1, D2] and both -> P [1.0, 0.993] 0.993; C3 [0.838, 0.814] 0.697; C0 [1.0, 0.814] 0.814; shuf [0.997, 0.189] 0.189
+      mean half width of log rho_50 (=half width of x of any one radius) 0.131, of x of P 0.084, median x of P -0.057, share outside ladder 0.0, median x of C3 -0.079
+centre refitted, exponent at low end of range | plain: [D1, D2] and both -> P [1.0, 1.0] 1.0; C3 [0.966, 0.902] 0.871; C0 [1.0, 0.902] 0.902; shuf [1.0, 0.032] 0.032
+      mean half width of log rho_50 (=half width of x of any one radius) 0.131, of x of P 0.084, median x of P -0.058, share outside ladder 0.0, median x of C3 -0.077
+centre refitted, exponent at low end of range | two-stage: [D1, D2] and both -> P [1.0, 0.991] 0.991; C3 [0.823, 0.771] 0.647; C0 [1.0, 0.771] 0.771; shuf [0.997, 0.15] 0.149
+      mean half width of log rho_50 (=half width of x of any one radius) 0.132, of x of P 0.084, median x of P -0.058, share outside ladder 0.0, median x of C3 -0.082
+centre refitted, exponent at high end | plain: [D1, D2] and both -> P [1.0, 1.0] 1.0; C3 [0.972, 0.972] 0.945; C0 [1.0, 0.972] 0.972; shuf [1.0, 0.056] 0.056
+      mean half width of log rho_50 (=half width of x of any one radius) 0.127, of x of P 0.085, median x of P -0.054, share outside ladder 0.0, median x of C3 -0.072
+centre refitted, exponent at high end | two-stage: [D1, D2] and both -> P [1.0, 0.997] 0.997; C3 [0.826, 0.836] 0.703; C0 [1.0, 0.836] 0.836; shuf [0.997, 0.187] 0.187
+      mean half width of log rho_50 (=half width of x of any one radius) 0.129, of x of P 0.084, median x of P -0.055, share outside ladder 0.0, median x of C3 -0.079

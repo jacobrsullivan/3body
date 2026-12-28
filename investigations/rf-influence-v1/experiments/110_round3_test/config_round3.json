@@ -1,0 +1,634 @@
+{
+ "config_name": "round3_test_v1",
+ "phase": "test",
+ "status": "Config of the round-3 test (PROTOCOL_ROUND3.md). Written in the development phase on 26 December 2026 and repaired the same day after three adversarial reviews (notes/15_round3_review_response.md); after the last check before the freeze (notes/17_prefreeze_response.md) one sentence of the key candidates.rule was completed and no number was changed. It binds only once ROUND3_FREEZE_MANIFEST.txt in the campaign folder lists its SHA-256: r3_run.py refuses every stage except 'sets' until that file exists and holds. No number in this file is a test result.",
+ "comment": "Every number of the round-3 design as decided in LOGBOOK.md entries 14 to 17 and in the coordinator's decisions U1 to U7 of 26 December 2026: sets, ladders, neighbours, horizons, seeds, candidates, label, scope, strata. Iteration round 3 of 4; no lock-box opening (openings stay at 1 of 3).",
+ "out_root": "results/110_round3_test/test_run",
+ "workers": 8,
+ "max_workers": 12,
+ "nice": 5,
+ "log_every": 1000,
+ "frozen_config": {
+  "file": "experiments/080_lockbox/config_lockbox.json",
+  "sha256": "ca2bcb71238e4f7229af1fdd873e8f8b5671f0801e2685abe0547d90c7442c92",
+  "sections_used": [
+   "labels (labeller A at rung 0: max_rung 0, tolerances 1e-15 and 1e-18)",
+   "refine (closure bound 1e-12, largest state shift 1e-6)",
+   "scores (the twist calculation: tolerances, order 8, res_tol 1e-4, err_tol 1e-3, the four start points of a repeated pass)",
+   "o3.run (neighbour runs: tolerance 1e-18, double precision, stops, base seed 20261224, phase uniform)"
+  ],
+  "comment": "These numbers are NOT repeated here: they are read at run time from the frozen file, checked against its SHA-256 and against experiments/080_lockbox/FREEZE_MANIFEST.txt, exactly as experiments/090_replication did for R3 and R4."
+ },
+ "label": {
+  "name": "label v2: candidate c of experiment 100 (experiments/100_label_repair/label_v2.py), unchanged",
+  "regular": "the neighbour reaches the horizon; relative energy error at most energy_max; MEGNO finite and at most megno_max; stored excursion at most c_linear times the excursion of the linearised motion over the first P* periods (P* = N when mu^N <= g_growth)",
+  "c_linear": 3.0,
+  "g_growth": 3.0,
+  "megno_max": 3.0,
+  "energy_max": 1e-09
+ },
+ "rho50": {
+  "rule": "rfi.neighbourhood.regular_radius: the first pair of consecutive rungs at which the share of regular neighbours goes from at least `level` to below it, interpolated linearly in log rho (first downward crossing)",
+  "level": 0.5,
+  "censor_factor": 3.0,
+  "censoring": "code -1: share below level at the smallest rung, value = smallest rung / censor_factor; code +1: the share never falls through level, value = largest rung x censor_factor"
+ },
+ "scope": {
+  "rule": "an orbit is IN SCOPE when it is linearly stable, its twist status is ok, it does not sit on a line of order <= max_line_order, both stability angles as stored are at least min_angle_distance_from_0_and_half away from 0 and from 1/2 (turns per period), and N x min(omega_j, 1 - omega_j) >= min_turns_in_horizon for both j (N = horizon in periods). All of it is computed from the orbit alone, in stage 1.",
+  "min_angle_distance_from_0_and_half": 0.003,
+  "min_turns_in_horizon": 20,
+  "max_line_order": 4,
+  "deciding_statistics": "in-scope orbits. Linearly stable orbits out of scope are counted and not measured, except the 32 short-horizon orbits of set D (decision U5). A linearly unstable orbit gets the prediction 'not regular at any rung' (every radius column 0).",
+  "K_and_m_disagree": "when the calculations of K and m disagree, the condition 'does not sit on a line' is evaluated with the K and m of each calculation and holds only if it holds for all; the orbit can then be in scope, the primary abstains for it and the abstention is counted"
+ },
+ "candidates": {
+  "definitions": "results/118_cap_judge/frozen_candidates_v2.md, read with its head note and its section 13 (the primary is PE, LOGBOOK.md entry 17), and results/106_refine_judge/frozen_candidates.md; code: experiments/110_round3_test/r3_candidates.py (copy of experiments/106_refine_judge/candidates.py) and r3_caps.py (copy of experiments/118_cap_judge/final_candidates.py)",
+  "rule": "at least half of a cloud of neighbours at distance rho is regular over the measurement horizon exactly when the orbit is linearly stable and rho <= predicted radius",
+  "primary_P": {
+   "name": "PE",
+   "column": "P",
+   "formula": "min(rho_geo, C_E / E_perp)",
+   "C_E": 1.41,
+   "E_perp": "lowest-order excursion of the shape per unit displacement, orthogonal to the shape curve of the orbit, reached by half of the cloud of rho_geo (frozen_candidates_v2.md section 5)",
+   "n_shape_directions": 180,
+   "turning_point_floor": 1e-06,
+   "eigenvalue_tolerance": 0.0001,
+   "turning_points_reported_apart_above": 8,
+   "cloud": "the cloud of rho_geo: 128 directions of seed [20261228, 1] on every second of 2,048 phases",
+   "columns_beside": [
+    "PE",
+    "E_perp",
+    "cap_E",
+    "PE_binds",
+    "E_perp_turning_points",
+    "E_perp_report_apart"
+   ]
+  },
+  "comparator_C1_rho_S2": {
+   "column": "rho_S2",
+   "c": 1.0,
+   "conversion": "kappa_exact",
+   "order_cap": 4
+  },
+  "comparator_C2_rho_geo": {
+   "column": "rho_geo",
+   "f1_f2": 0.25,
+   "f3": 0.5,
+   "f4": 1.0,
+   "order_cap": 4,
+   "share": 0.5,
+   "lines": "lines of the primitive orbit, on both sides of k . omega (K and m from three calculations that must agree)",
+   "n_directions": 128,
+   "direction_seed": [
+    20261228,
+    1
+   ],
+   "phase_step": 2,
+   "n_phases": 2048,
+   "role": "rho_geo unchanged from frozen_candidates.md section 2: comparator C2 and base of the primary"
+  },
+  "comparator_C3": {
+   "column": "C3",
+   "rule": "one radius per set, fixed from development data before the freeze: the median measured rho_50 of all linearly stable development orbits of the same family (sets A, D, C2, L, H); for set U, where no development orbit exists, the median over the hier114 and the Lagrange development orbits together. r3_analyse.py holds the same six numbers",
+   "file": "results/110_round3_test/sets/C3_radii.json",
+   "sha256": "00a348563ad12f8c466eb32f0c85b668949545876a617217f276c761a437f2e0",
+   "written_by": "experiments/110_round3_test/r3_dev_checks.py c3"
+  },
+  "comparator_C0": {
+   "rule": "one radius for every orbit of the set, refitted on the test sample (computed by r3_analyse.py from the outcomes; it has no column in predictions.csv)"
+  },
+  "reported_no_bar": {
+   "PN": {
+    "column": "PN",
+    "formula": "min(rho_geo, C_N x N3), N3 = 1 / sqrt(h3_max x kappa_exact)",
+    "C_N": 5.12,
+    "h3_max": "the field twist.h3_max of the frozen preparation, at the record's starting state",
+    "record_conventions": "frozen_candidates_v2.md section 2.1: the state of the catalogue record (A, D, C2); pericentre, m1 >= m2 >= m3 (L); bodies on the x axis, body 1 the outer body (H, U)"
+   },
+   "PEN": {
+    "column": "PEN",
+    "formula": "min(rho_geo, C_E / E_perp, C_N x N3): the smaller of both caps"
+   },
+   "rho_cov_c": {
+    "column": "rho_cov_c",
+    "constant": 0.637,
+    "n_directions": 512,
+    "direction_seed": [
+     20261227,
+     1
+    ],
+    "phase_step": 1
+   },
+   "rho_cov_c_PE": {
+    "column": "rho_cov_c_PE",
+    "formula": "min(rho_cov x 0.637, C_E / E_perp)"
+   },
+   "rho_cov_c_PN": {
+    "column": "rho_cov_c_PN",
+    "formula": "min(rho_cov x 0.637, C_N x N3)"
+   },
+   "rho_self": {
+    "column": "rho_self"
+   },
+   "aLb": {
+    "column": "aLb",
+    "log10_a": -1.848417029456494,
+    "b": -1.68,
+    "seed": 20261226,
+    "seed_rule": "L is the median over 512 draws of numpy.random.default_rng([seed, lin_seed_index]); lin_seed_index is the position of the orbit in the list of its set before anything is computed (set A: position in the proposed sample, strata in the order st1 .. un5; sets D, C2: position in the candidate list in draw order; sets L, H, U: position in the list of the generator)",
+    "horizon": "L is taken at the horizon N of the measurement (column aLb), and at the longer horizon for a second measurement (column aLb_long)"
+   },
+   "rho_geo_dense": {
+    "column": "rho_geo_dense",
+    "reading": "rho_geo with 512 directions of seed [20261227, 1] on all 2,048 phases"
+   },
+   "P_dense": {
+    "column": "P_dense",
+    "reading": "min(rho_geo_dense, C_E / E_perp_dense), E_perp with the same dense cloud"
+   },
+   "rho_geo_K1": {
+    "column": "rho_geo_K1",
+    "reading": "rho_geo with every record treated as one circuit (K = 1, m = (0, 0))"
+   },
+   "rho_first_prim": {
+    "column": "rho_first_prim",
+    "reading": "rho_geo with no fraction (f1 = f2 = f3 = f4 = 1)"
+   },
+   "NN": {
+    "column": "NN",
+    "rule": "sets A, D and C2 (catalogue families on a mass grid): the measured rho_50 of the nearest development orbit of the same family with a radius inside its ladder; distance = the larger of the two mass differences, each divided by the grid step of the family; ties by the smaller sum of the two differences, then by the smaller mass of body 1, then of body 2. It uses the two masses of the orbit and nothing else. Reported beside P with no bar (review finding leakage-3). Columns beside: NN_grid_steps, NN_band (far: more than far_above_grid_steps steps).",
+    "file": "results/110_round3_test/sets/NN_reference.json",
+    "sha256": "dbc97567a4f18a8b86c660009b167e55c4e539187a8714f7a07a0a37ff3df10e",
+    "far_above_grid_steps": 10,
+    "written_by": "experiments/110_round3_test/r3_dev_checks.py nn"
+   }
+  },
+  "tuned_numbers": {
+   "f1_f2": "0.25, tuned on 137 orbits of the opened family (experiment 105)",
+   "f3": "0.5, tuned on the same orbits",
+   "f4": "1, a choice",
+   "C_E": "1.41, tuned on 24 elliptic Lagrange orbits (experiment 115)",
+   "choices_made_with_outcomes_in_view": [
+    "the form of the cap",
+    "the choice between the two caps",
+    "the departure from the tie clause recorded in LOGBOOK.md entry 17"
+   ]
+  },
+  "primitive_orbit": {
+   "K_max": 6,
+   "method_A_state_mismatch_below": 0.0001,
+   "method_B_off_class_amplitude_below": 0.0001,
+   "method_B_eigenvalue_distance_below": 1e-06,
+   "method_B_samples": 4096,
+   "disagreement": "the three calculations must give the same K and the same m modulo K; otherwise P and every radius built on rho_geo abstain (NaN) and the orbit is counted (column km_agree = 0)",
+   "method_C": "copy of final_candidates.cover_of_record of experiment 118: the map of T / K is diagonalised and matched to the record's mode through the eigenvector; same K_max and state mismatch bound as method A"
+  },
+  "abstentions": "P abstains (column P_abstains = 1) when K and m disagree, when the orbit sits on a line of order <= 4, when an input of rho_geo is not finite, or when E_perp is undefined; every candidate abstains (prediction_kind = abstain) when the verdict is undecided or the twist status is not ok; rho_geo = infinity (P_infinite = 1) means no limit found by rho_geo (P is then the cap) and is counted apart"
+ },
+ "strata": {
+  "rule": "strata are computed in stage 1, before any neighbour run of the set, and written into predictions.csv. Deciding statistics use all in-scope orbits of a set; every stratum is reported beside them. No orbit is filtered by a family parameter.",
+  "large_displacement_threshold": 0.05,
+  "large_displacement": "sets H and U: the median, over the n_neighbours draws of the frozen sampler at the rung of the set's ladder nearest P in log distance (the lower rung on a tie), of the level shift of the draw (the size of the correction that puts the drawn neighbour on the energy and angular-momentum level of the orbit, divided by rho) is above the threshold (results/118_cap_judge/verdict.md section 8.3)"
+ },
+ "recheck_tol": {
+  "enabled": true,
+  "k_step": 8,
+  "tol": 1e-15,
+  "text": "decision U5: every neighbour whose index k is a multiple of k_step (4 of 32 per rung) is run again at integrator tolerance tol (the main runs use 1e-18); reported as the number of neighbours that change between regular and not regular under label v2; never used to change a label; no bar"
+ },
+ "order_of_operations": "for all six sets: stage predict writes predictions.csv, selection.json and predictions.sha256 (three checksums and their seal) before any neighbour run of ANY set, and the six seals are written into LOGBOOK.md; then, set by set: stages neighbours, second, recheck, tables, analyse, each with --seal; then the overall conclusion. Stage 1 never replaces fixed predictions. Nothing is tuned after the freeze.",
+ "order_of_sets": [
+  "A",
+  "D",
+  "C2",
+  "L",
+  "H",
+  "U"
+ ],
+ "sets": {
+  "A": {
+   "role": "IN-FAMILY: a fresh sample of the opened family liliao_large/nonhier135445; the two tuned fractions of P come from this family",
+   "kind": "opened_family_stratified",
+   "source": "liliao_large",
+   "subset": "nonhier135445",
+   "candidates_file": "results/102_round3_sets/A_candidates.json",
+   "candidates_sha256": "10db76bfb220966028bfd4faa89eeb5d19126fdd0dacb934edea0670300cc8cb",
+   "seed": 20261227,
+   "stream_text": "liliao_large:nonhier135445:round3",
+   "orbits_per_stratum": {
+    "st2": 15,
+    "st3": 32,
+    "st4": 96,
+    "un3": 16,
+    "un4": 32,
+    "un5": 32
+   },
+   "guard_grid_steps": 3,
+   "spacing_grid_steps": 3,
+   "guard_not_applied_to": [
+    "st2"
+   ],
+   "exclusion_scan": {
+    "skip_folders": [
+     "102_round3_sets",
+     "110_round3_test"
+    ],
+    "comment": "results/102_round3_sets holds the candidate list itself (as in the original script); results/110_round3_test is this experiment's own folder and will hold the ids of the test orbits"
+   },
+   "expected": {
+    "n_orbits": 223,
+    "linearly_stable_by_stored_label": 143,
+    "linearly_unstable_by_stored_label": 80
+   },
+   "label_source": "labeller_A_rung0_direct",
+   "label_source_text": "decision U5: the verdict is computed in stage 1, after the freeze. rfi.labels.label_record refuses a record of this family while RFI_UNSEAL_LOCKBOX is unset, and round 3 never sets it; the pipeline calls the labeller's rung-0 functions one by one (r3_workers.label_direct). The rung-0 label that opening 1 stored (results/080_lockbox/liliao_large__nonhier135445/labels.jsonl), from whose margins the list of set A was drawn, is carried beside it for comparison (columns verdict_stored, verdict_equals_stored). Fallback, one word: label_source = stored_opened_family.",
+   "selection": "every orbit of the list is labelled, prepared and predicted; orbits in scope and linearly unstable orbits are measured; linearly stable orbits out of scope are counted and not measured (decision U5)",
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "rho_ladder": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+   ],
+   "n_neighbours": 32,
+   "stored_labels_for_comparison": true,
+   "measure_groups": [
+    "in_scope",
+    "linearly_unstable"
+   ],
+   "C3_key": "A",
+   "NN_key": "A"
+  },
+  "D": {
+   "role": "TRANSFER OF THE NUMBERS to a family seen in development: fresh orbits of liliao_large/roadmap_case1",
+   "kind": "candidate_walk",
+   "source": "liliao_large",
+   "subset": "roadmap_case1",
+   "n_family": 29150,
+   "candidates_file": "results/102_round3_sets/D_candidates.json",
+   "candidates_sha256": "7ee11db2a34e68d63251feed4d6f7e51f38fafe38c1cd028c4b09a7b317f72c0",
+   "exclusion_scan": {
+    "skip_folders": [
+     "110_round3_test"
+    ],
+    "skip_files": [
+     "results/102_round3_sets/D_candidates.json",
+     "results/102_round3_sets/design.json",
+     "results/102_round3_sets/tables.md"
+    ]
+   },
+   "label_source": "labeller_A_rung0",
+   "quota": {
+    "in_scope": 96,
+    "short_horizon": 32
+   },
+   "selection": "walk the 256 candidates in draw order: the first 96 that pass preparation and are in scope, plus the first 32 that pass preparation and are linearly stable but out of scope only because of the 20-turn condition; other candidates are counted and not measured",
+   "pool_initial": 176,
+   "pool_step": 16,
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "second_measurement": {
+    "groups": [
+     "short_horizon"
+    ],
+    "n_periods": 8000,
+    "mid": 4000,
+    "text": "the 32 short-horizon orbits are measured a second time at 8,000 periods with the same neighbours (same base seed, rung index and draw index), for the horizon hypothesis",
+    "rungs": "all"
+   },
+   "rho_ladder": [
+    0.01,
+    0.018,
+    0.03,
+    0.056,
+    0.1,
+    0.178,
+    0.3,
+    0.56
+   ],
+   "n_neighbours": 32,
+   "C3_key": "D",
+   "NN_key": "D"
+  },
+  "C2": {
+   "role": "TRANSFER OF THE NUMBERS to a family seen in development: fresh orbits of liliao_large/roadmap_case2; the primary is expected to be slightly worse than C1 here",
+   "kind": "candidate_walk",
+   "source": "liliao_large",
+   "subset": "roadmap_case2",
+   "n_family": 35895,
+   "candidates_file": "results/110_round3_test/sets/C2_candidates.json",
+   "candidates_sha256": "bc7e6ff44dcbb1e24451ac4821d68f4235b4a919926883d86776e9978b88d81a",
+   "draw": {
+    "seed": 20261229,
+    "stream_text": "liliao_large/roadmap_case2:round3",
+    "orbit_index": "data/derived/orbit_index.parquet",
+    "list_max": 1024
+   },
+   "exclusion_scan": {
+    "skip_folders": [
+     "110_round3_test"
+    ]
+   },
+   "label_source": "labeller_A_rung0",
+   "quota": {
+    "in_scope": 96
+   },
+   "selection": "walk the candidates in draw order: the first 96 that are linearly stable by labeller A at rung 0 (computed in stage 1), pass preparation and are in scope. No stored label is read (decision U5).",
+   "pool_initial": 240,
+   "pool_step": 16,
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "rho_ladder": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+   ],
+   "n_neighbours": 32,
+   "C3_key": "C2",
+   "ladder_text": "decision U5: nine half-decade rungs 1e-5 to 1e-1, 32 neighbours per rung",
+   "expected": "16,739 of the 35,895 records of the family are linearly stable (LOGBOOK.md entries 3 and 5) and 42 of the 48 linearly stable orbits of R4 are in scope: about 0.41 of the candidates, so the 96th in-scope orbit is expected near candidate 235 of 1,024",
+   "NN_key": "C2",
+   "candidates_named_in_files_under_data": {
+    "draw_positions": [
+     435,
+     765
+    ],
+    "files": [
+     "data/liliao_large/validation.json",
+     "data/liliao_large/validation_full.json"
+    ],
+    "text": "the exclusion search of the draw reads files under results/ as text; these two candidates (positions counted from 0) are named in files of the data acquisition of 24 December 2026 under data/. They lie beyond the expected stop of the walk near candidate 235. If the walk reaches one, stage 1 marks it (column named_under_data) and the report lists it apart; it stays in every statistic."
+   }
+  },
+  "L": {
+   "role": "TRANSFER to a FAMILY SEEN IN DEVELOPMENT: elliptic Lagrange (equilateral homographic) solutions generated in closed form; the cap constant C_E was tuned on 24 development orbits of this family",
+   "kind": "generated_walk",
+   "generator": {
+    "module": "experiments/111_lagrange_rehearsal/lagrange_family.py",
+    "function": "test_list",
+    "sha256": "b5d1757c9823716d012d14b6750ef1ea3f0f67bb8312288c3f0994d31440bf86"
+   },
+   "n_candidates_expected": 480,
+   "parameters": {
+    "names": [
+     "beta",
+     "q",
+     "e"
+    ],
+    "given_keys": [
+     "beta",
+     "q_m3_over_m2",
+     "eccentricity"
+    ]
+   },
+   "exclusion_list": {
+    "file": "results/113_lagrange_dev/dev_exclusion_list.json",
+    "sha256": "0f63c97f9b8a6ca86f6357287212f2641fe090b7571f11b63af9620220a85de3",
+    "text": "every candidate with the three parameters of an entry (each within a relative 1e-9) is dropped"
+   },
+   "label_source": "labeller_A_rung0",
+   "quota": {
+    "in_scope": 64,
+    "linearly_unstable": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 21
+   },
+   "search_limits_text": "561 of the 720 grid points of experiment 111 with e >= 0.10 are linearly unstable (0.779; results/111_lagrange_rehearsal/grid_summary.json) and 171 of the 219 development draws of experiment 113 (0.781): 16 are expected among the earliest 21 candidates. The limit does not bind in practice: the walk for 64 in-scope orbits is expected to be about 290 candidates long (in-scope share 0.221 on the grid, 48 of 219 on the development draws).",
+   "selection": "walk the list in draw order: the first 64 in-scope orbits and the first 16 linearly unstable orbits met are measured; linearly stable orbits out of scope are counted and not measured",
+   "pool_initial": 288,
+   "pool_step": 32,
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "rho_ladder": [
+    1e-05,
+    1.78e-05,
+    3.16e-05,
+    5.62e-05,
+    0.0001,
+    0.000178,
+    0.000316,
+    0.000562,
+    0.001,
+    0.00178,
+    0.00316,
+    0.00562,
+    0.01,
+    0.0178,
+    0.0316,
+    0.0562,
+    0.1
+   ],
+   "ladder_text": "17 quarter-decade rungs from 1e-5 to 0.1 (experiment 111, section 8)",
+   "n_neighbours": 32,
+   "strata": {
+    "beta_band": [
+     0.08,
+     0.12
+    ],
+    "expected": "beta from 0.08 to 0.12: P too strict, median x about +0.47 (frozen_candidates_v2.md section 13, item 3)"
+   },
+   "C3_key": "L"
+  },
+  "H": {
+   "role": "TRANSFER to a FAMILY SEEN IN DEVELOPMENT: retrograde hierarchical family hier114 (it contains the catalogue set R3); a test of level along the nominal period ratio X, not of ranking (no bar of the form 'P beats one refitted radius')",
+   "kind": "generated_walk",
+   "generator": {
+    "module": "experiments/114_unseen_family/unseen_family.py",
+    "function": "test_list",
+    "sha256": "2d11ef6630a117a89b806fe420ad6b286ee39fc419ccb1c2755d84ef7ecac66e",
+    "snapshot_file": "results/114_unseen_family/test_list_records.json",
+    "snapshot_sha256": "11838e618c8caca0fd8e8804be0087979cd857d549f0729ecad4da951be17aec"
+   },
+   "n_candidates_expected": 1200,
+   "parameters": {
+    "names": [
+     "q_in",
+     "q_out",
+     "X"
+    ],
+    "given_keys": [
+     "q_in_m3_over_m2",
+     "q_out_m1_over_pair",
+     "X_nominal_period_ratio"
+    ]
+   },
+   "exclusion_list": {
+    "file": "results/116_hier_dev/dev_exclusion_list.json",
+    "sha256": "bbfc93ff1ac56991f5a97eef461445ae8d4e1f0681ee4d3ae8bbf8d240143eb1",
+    "text": "every candidate with the three parameters of an entry (each within a relative 1e-9) is dropped"
+   },
+   "label_source": "labeller_A_rung0",
+   "quota": {
+    "in_scope": 64,
+    "linearly_unstable": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 0
+   },
+   "search_limits_text": "linearly unstable members are rare (12 of 640 grid points of experiment 114, 0.019): the walk does not wait for them; those met before the 64th in-scope orbit are measured (about 1 is expected among about 66 candidates)",
+   "selection": "walk the list in draw order: the first 64 in-scope orbits are measured, and the linearly unstable orbits met on the way (at most 16); linearly stable orbits out of scope are counted and not measured",
+   "pool_initial": 68,
+   "pool_step": 4,
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "rho_ladder": [
+    1e-05,
+    3.16e-05,
+    0.0001,
+    0.000316,
+    0.001,
+    0.00178,
+    0.00316,
+    0.00562,
+    0.01,
+    0.0178,
+    0.0316,
+    0.0422,
+    0.0562,
+    0.075,
+    0.1,
+    0.133,
+    0.178,
+    0.237,
+    0.316,
+    0.422,
+    0.562,
+    1.0
+   ],
+   "ladder_text": "the 22 rungs that experiment 114 recommends for hier114 (its README section 9): half decades 1e-5 to 3.16e-4, quarter decades 1e-3 to 0.0178, eighth decades 0.0316 to 0.562, and 1",
+   "n_neighbours": 32,
+   "strata": {
+    "X_band_edges": [
+     1.0,
+     1.5,
+     2.5,
+     4.0,
+     8.0
+    ],
+    "large_displacement": true,
+    "expected": "median x of rho_geo on the development set (results/116_hier_dev/scores.md): +0.19 for X from 1 to 1.5, -0.12 for 1.5 to 2.5, -0.09 for 2.5 to 4, -0.23 for 4 to 8; large displacement expected for every orbit with X from 4 to 8 and about half of those with X from 2.5 to 4 (verdict.md section 8.3)"
+   },
+   "C3_key": "H"
+  },
+  "U": {
+   "role": "TRANSFER to the FAMILY NOT SEEN in development: prograde hierarchical family hpro114. Blind before the freeze: nothing is computed, stored or printed for any of its orbits (decision U4)",
+   "kind": "generated_walk",
+   "generator": {
+    "module": "experiments/114_unseen_family/unseen_family_pro.py",
+    "function": "test_list",
+    "sha256": "c6afdf24dd83c3087869a2abedd4ab0473624f7cc0a3eed00cbfe3e9c493e410",
+    "snapshot_file": "results/114_unseen_family/prograde/test_list_records.json",
+    "snapshot_sha256": "6a14214c1ccabdccaf91c36a1da61689bd2a434e3d7e0485339158a930d81dc0"
+   },
+   "n_candidates_expected": 600,
+   "parameters": {
+    "names": [
+     "q_in",
+     "q_out",
+     "X"
+    ],
+    "given_keys": [
+     "q_in_m3_over_m2",
+     "q_out_m1_over_pair",
+     "X_nominal_period_ratio"
+    ]
+   },
+   "label_source": "labeller_A_rung0",
+   "quota": {
+    "in_scope": 64,
+    "linearly_unstable": 16
+   },
+   "search_limits": {
+    "linearly_unstable": 208
+   },
+   "search_limits_text": "32 of the 416 grid points of experiment 114 with X below 9 are linearly unstable (0.077; README of experiment 114, section 12): 16 are expected among the earliest 208 candidates. After the 64th in-scope orbit the walk goes on to candidate 208 at most, measuring linearly unstable orbits only.",
+   "selection": "walk the list in draw order: the first 64 in-scope orbits are measured; linearly unstable orbits met among the candidates walked are measured, at most 16; the walk stops when both groups are full, or at candidate 208 if the 64 in-scope orbits are complete by then; linearly stable orbits out of scope, and in-scope orbits after the 64th, are counted and not measured",
+   "pool_initial": 72,
+   "pool_step": 8,
+   "horizon": {
+    "n_periods": 2000,
+    "mid": 1000
+   },
+   "rho_ladder": [
+    1e-05,
+    3.16e-05,
+    0.0001,
+    0.000316,
+    0.001,
+    0.00178,
+    0.00316,
+    0.00422,
+    0.00562,
+    0.0075,
+    0.01,
+    0.0133,
+    0.0178,
+    0.0237,
+    0.0316,
+    0.0422,
+    0.0562,
+    0.075,
+    0.1,
+    0.133,
+    0.178,
+    0.237,
+    0.316,
+    0.422,
+    0.562
+   ],
+   "ladder_text": "the 25 rungs that experiment 114 recommends for hpro114 (its README section 14): half decades 1e-5 to 3.16e-4, quarter decades 1e-3 and 1.78e-3, eighth decades 0.00316 to 0.562",
+   "n_neighbours": 32,
+   "second_measurement": {
+    "groups": [
+     "in_scope"
+    ],
+    "first_n": 12,
+    "rungs": "around_the_fall",
+    "n_periods": 8000,
+    "mid": 4000,
+    "horizons": [
+     2000,
+     4000,
+     8000
+    ],
+    "text": "the earliest 12 selected in-scope orbits are followed for 8,000 periods with the same neighbours on the rungs around the fall of their share curve at 2,000 periods (from one rung below the last rung with a share of at least 0.9 to one rung above the nearest later rung with a share of at most 0.1; without such a fall, the rungs within half a decade of rho_50)"
+   },
+   "strata": {
+    "X_band_edges": [
+     3.0,
+     4.0,
+     5.5,
+     7.0,
+     9.0
+    ],
+    "large_displacement": true,
+    "expected": "stated risk: rho_geo was too generous by a factor of about 1.7 on hier114 for X from 4 to 8 and no cap repairs it; U is the prograde branch with X from 3 to 9"
+   },
+   "C3_key": "U"
+  }
+ },
+ "tests_after_the_freeze": "the tests that assert the absence of the manifest skip themselves once it exists; every other test runs unchanged (PROTOCOL_ROUND3.md section 8.4, step 0)"
+}

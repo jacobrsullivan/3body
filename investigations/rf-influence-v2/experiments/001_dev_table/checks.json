@@ -1,0 +1,2034 @@
+{
+ "what_this_is": "checks of the development table of campaign 2 (development data of campaign 1; no test result)",
+ "rows_per_set": {
+  "A": {
+   "rows": 208,
+   "in_scope": 128,
+   "linearly_unstable": 80,
+   "in_855": 128
+  },
+  "devA": {
+   "rows": 417,
+   "in_scope": 117,
+   "linearly_unstable": 276,
+   "out_of_scope_other": 22,
+   "out_of_scope_short_horizon": 2,
+   "in_855": 117
+  },
+  "D": {
+   "rows": 128,
+   "in_scope": 96,
+   "out_of_scope_short_horizon": 32,
+   "in_855": 96
+  },
+  "devD": {
+   "rows": 48,
+   "in_scope": 26,
+   "out_of_scope_other": 5,
+   "out_of_scope_short_horizon": 17,
+   "in_855": 26
+  },
+  "devDp": {
+   "rows": 32,
+   "in_scope": 12,
+   "out_of_scope_other": 11,
+   "out_of_scope_short_horizon": 8,
+   "undecided": 1,
+   "in_855": 0
+  },
+  "C2": {
+   "rows": 96,
+   "in_scope": 96,
+   "in_855": 96
+  },
+  "devC2": {
+   "rows": 48,
+   "in_scope": 42,
+   "out_of_scope_other": 1,
+   "out_of_scope_short_horizon": 5,
+   "in_855": 42
+  },
+  "devC2p": {
+   "rows": 72,
+   "in_scope": 13,
+   "linearly_unstable": 40,
+   "out_of_scope_other": 10,
+   "out_of_scope_short_horizon": 9,
+   "in_855": 13
+  },
+  "devR2b": {
+   "rows": 101,
+   "in_scope": 37,
+   "out_of_scope_other": 19,
+   "out_of_scope_short_horizon": 45,
+   "in_855": 37
+  },
+  "L": {
+   "rows": 80,
+   "in_scope": 64,
+   "linearly_unstable": 16,
+   "in_855": 64
+  },
+  "devL": {
+   "rows": 64,
+   "in_scope": 55,
+   "linearly_unstable": 9,
+   "in_855": 55
+  },
+  "K": {
+   "rows": 40,
+   "in_scope": 32,
+   "linearly_unstable": 8,
+   "in_855": 0
+  },
+  "H": {
+   "rows": 65,
+   "in_scope": 64,
+   "linearly_unstable": 1,
+   "in_855": 64
+  },
+  "devH": {
+   "rows": 60,
+   "in_scope": 53,
+   "linearly_unstable": 7,
+   "in_855": 53
+  },
+  "U": {
+   "rows": 80,
+   "in_scope": 64,
+   "linearly_unstable": 16,
+   "in_855": 64
+  },
+  "U4": {
+   "rows": 40,
+   "in_scope": 32,
+   "linearly_unstable": 8,
+   "in_855": 0
+  },
+  "devUp": {
+   "rows": 6,
+   "in_scope": 5,
+   "linearly_unstable": 1,
+   "in_855": 0
+  },
+  "N2": {
+   "rows": 84,
+   "hierarchical_in_scope": 12,
+   "in_scope": 64,
+   "linearly_unstable": 8,
+   "in_855": 0
+  },
+  "pN2": {
+   "rows": 20,
+   "hierarchical_in_scope": 2,
+   "in_scope": 16,
+   "linearly_unstable": 2,
+   "in_855": 0
+  },
+  "N3": {
+   "rows": 80,
+   "in_scope": 64,
+   "linearly_unstable": 16,
+   "in_855": 0
+  },
+  "pN3": {
+   "rows": 18,
+   "in_scope": 16,
+   "linearly_unstable": 2,
+   "in_855": 0
+  },
+  "pN1": {
+   "rows": 2,
+   "in_scope": 2,
+   "in_855": 0
+  }
+ },
+ "rows_total": 1789,
+ "duplicate_uids": 0,
+ "orbit_ids_in_more_than_one_set": [],
+ "in_855_total": 855,
+ "in_855_per_set": {
+  "A": 128,
+  "devA": 117,
+  "D": 96,
+  "devD": 26,
+  "C2": 96,
+  "devC2": 42,
+  "devC2p": 13,
+  "devR2b": 37,
+  "L": 64,
+  "devL": 55,
+  "H": 64,
+  "devH": 53,
+  "U": 64
+ },
+ "in_855_per_set_equals_r4_dev_py": true,
+ "keys_855_all_used_once": true,
+ "rho50_855_against_dev_per_orbit": {
+  "compared": 855,
+  "largest_relative_difference": 0.0,
+  "codes_that_differ": 0
+ },
+ "round3_primary_of_the_855_against_reg_P_of_dev_per_orbit": {
+  "compared": 855,
+  "largest_relative_difference_P": 0.0,
+  "largest_relative_difference_E_perp": 0.0
+ },
+ "rho50_recomputed_from_the_share_counts_against_the_stored_value": {
+  "compared": 1456,
+  "differ": 0,
+  "the_rows_that_differ": [],
+  "largest_relative_difference": 6.661338147750939e-16
+ },
+ "round4_pilot_rho50_recomputed_against_ladder_result_json": {
+  "compared": 32,
+  "largest_relative_difference": 0.0,
+  "codes_that_differ": 0
+ },
+ "stored_turns_min_against_n_periods_x_angle_min": {
+  "compared": 784,
+  "differ_by_more_than_1e-6_relative": 0
+ },
+ "round4_orbit_table_vs_sealed_predictions_cells_that_differ": {
+  "K": 0,
+  "U4": 0,
+  "N2": 0,
+  "N3": 0
+ },
+ "devL_share_cells_that_differ_between_experiments_113_and_118": 0,
+ "horizon_130_orbits_whose_rho50_at_2000_differs_from_the_main_table": 0,
+ "row_counts_against_campaign_1": {
+  "round-4 test": {
+   "expected": {
+    "K": 40,
+    "U4": 40,
+    "N2": 84,
+    "N3": 80
+   },
+   "found": {
+    "K": 40,
+    "U4": 40,
+    "N2": 84,
+    "N3": 80
+   },
+   "equal": true
+  },
+  "round-4 pilots": {
+   "expected": {
+    "pN1": 2,
+    "pN2": 20,
+    "pN3": 18
+   },
+   "found": {
+    "pN1": 2,
+    "pN2": 20,
+    "pN3": 18
+   },
+   "equal": true
+  },
+  "round-3 test": {
+   "expected": {
+    "A": 208,
+    "D": 128,
+    "C2": 96,
+    "L": 80,
+    "H": 65,
+    "U": 80
+   },
+   "found": {
+    "A": 208,
+    "D": 128,
+    "C2": 96,
+    "L": 80,
+    "H": 65,
+    "U": 80
+   },
+   "equal": true
+  }
+ },
+ "linearly_unstable_rows_of_rounds_1_to_3": {
+  "found": 446,
+  "expected_from_S9_and_PROTOCOL_ROUND4": 446
+ },
+ "round4_medians_of_the_deciding_orbits": {
+  "K": {
+   "deciding_orbits": 32,
+   "median_x_R": -0.09661404733614412,
+   "median_x_V": 0.01542936799875509,
+   "cap_is_the_predicted_radius_R": 18,
+   "cap_is_the_predicted_radius_V": 14,
+   "rho50_codes": {
+    "0": 32
+   },
+   "log10_rho50_16_to_84_percent_range_by_linear_interpolation": 0.9739953280632214,
+   "logbook_entry_42": {
+    "median_x_R": -0.097,
+    "median_x_V": 0.015
+   },
+   "equal_to_three_decimals": true
+  },
+  "U4": {
+   "deciding_orbits": 32,
+   "median_x_R": 0.13873170926743164,
+   "median_x_V": 0.017652872110340452,
+   "cap_is_the_predicted_radius_R": 0,
+   "cap_is_the_predicted_radius_V": 0,
+   "rho50_codes": {
+    "0": 32
+   },
+   "log10_rho50_16_to_84_percent_range_by_linear_interpolation": 1.071080022512296
+  },
+  "N2": {
+   "deciding_orbits": 64,
+   "median_x_R": 0.2638467088594051,
+   "median_x_V": 0.2781992714789588,
+   "cap_is_the_predicted_radius_R": 54,
+   "cap_is_the_predicted_radius_V": 47,
+   "rho50_codes": {
+    "0": 64
+   },
+   "log10_rho50_16_to_84_percent_range_by_linear_interpolation": 0.3443333573449785,
+   "logbook_entry_42": {
+    "median_x_R": 0.264,
+    "median_x_V": 0.278
+   },
+   "equal_to_three_decimals": true
+  },
+  "N3": {
+   "deciding_orbits": 64,
+   "median_x_R": 0.22915658414728063,
+   "median_x_V": 0.2440001486675294,
+   "cap_is_the_predicted_radius_R": 36,
+   "cap_is_the_predicted_radius_V": 37,
+   "rho50_codes": {
+    "0": 64
+   },
+   "log10_rho50_16_to_84_percent_range_by_linear_interpolation": 0.6287836546562398,
+   "logbook_entry_42": {
+    "median_x_R": 0.229,
+    "median_x_V": 0.244
+   },
+   "equal_to_three_decimals": true
+  }
+ },
+ "round4_horizon_part": {
+  "orbits": 48,
+  "median_change_dex_2000_to_32000": -0.014306158216401542,
+  "smaller_equal_larger": [
+   31,
+   16,
+   1
+  ],
+  "net_loss_2000_to_8000": 88,
+  "net_loss_8000_to_32000": 54,
+  "logbook_entry_42": {
+   "median": -0.014,
+   "smaller_equal_larger": [
+    31,
+    16,
+    1
+   ],
+   "net_losses": [
+    88,
+    54
+   ]
+  }
+ },
+ "development_horizon_run_of_experiment_130": {
+  "orbits": 16,
+  "median_change_dex_2000_to_32000": -0.017227929388954264,
+  "smaller_equal_larger": [
+   13,
+   3,
+   0
+  ],
+  "net_loss_2000_to_8000": 45,
+  "net_loss_8000_to_32000": 28,
+  "logbook_entry_25_and_S8": {
+   "median": -0.017,
+   "smaller_equal_larger": [
+    13,
+    3,
+    0
+   ],
+   "net_losses": [
+    45,
+    28
+   ]
+  }
+ },
+ "horizon_rows_per_run": {
+  "development, experiment 111 (pilot)": 7,
+  "development, experiment 113": 12,
+  "development, experiment 114 (pilot of hier114, 16 neighbours)": 5,
+  "development, experiment 114 (pilot of hpro114, 16 neighbours)": 5,
+  "development, experiment 116": 8,
+  "development, experiment 130 (round-4 design)": 16,
+  "rehearsal of the round-4 pipeline on development orbits": 4,
+  "round-3 test, second measurement": 44,
+  "round-4 test, horizon part": 48
+ },
+ "share_curve_rows": 44745,
+ "share_curve_rows_per_measurement_and_horizon": {
+  "long @ 1000": 73,
+  "long @ 2000": 673,
+  "long @ 4000": 1019,
+  "long @ 8000": 1019,
+  "long @ 16000": 315,
+  "long @ 32000": 315,
+  "long_rehearsal @ 2000": 24,
+  "long_rehearsal @ 4000": 24,
+  "long_rehearsal @ 8000": 24,
+  "long_rehearsal @ 16000": 24,
+  "long_rehearsal @ 32000": 24,
+  "main @ 150": 891,
+  "main @ 191": 9,
+  "main @ 300": 891,
+  "main @ 382": 9,
+  "main @ 500": 9,
+  "main @ 1000": 18151,
+  "main @ 2000": 20831,
+  "pilot114 @ 1000": 210,
+  "pilot114 @ 2000": 210
+ },
+ "n_periods_per_set_other_than_2000": {
+  "devR2b": {
+   "300": 99,
+   "382": 1,
+   "1000": 1
+  }
+ },
+ "verdict_differs_from_the_preparation_row": {
+  "A: table stable, preparation row sealed": 128,
+  "A: table unstable, preparation row sealed": 80,
+  "devA: table unstable, preparation row undecided": 31
+ },
+ "family_groups": {
+  "G01_opened": {
+   "supergroup": "S1_opened",
+   "sets": [
+    "A",
+    "devA"
+   ],
+   "rows": 625,
+   "in_scope_incl_hierarchical": 245,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 245,
+   "linearly_unstable": 356,
+   "out_of_scope_or_undecided": 24
+  },
+  "G02_case1": {
+   "supergroup": "S5_hierarchical",
+   "sets": [
+    "D",
+    "devD",
+    "devDp"
+   ],
+   "rows": 208,
+   "in_scope_incl_hierarchical": 134,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 122,
+   "linearly_unstable": 0,
+   "out_of_scope_or_undecided": 74
+  },
+  "G03_case2": {
+   "supergroup": "S2_case2",
+   "sets": [
+    "C2",
+    "devC2",
+    "devC2p"
+   ],
+   "rows": 216,
+   "in_scope_incl_hierarchical": 151,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 151,
+   "linearly_unstable": 40,
+   "out_of_scope_or_undecided": 25
+  },
+  "G04_equal_mass": {
+   "supergroup": "S3_equal_mass",
+   "sets": [
+    "devR2b"
+   ],
+   "rows": 101,
+   "in_scope_incl_hierarchical": 37,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 0,
+   "linearly_unstable": 0,
+   "out_of_scope_or_undecided": 64
+  },
+  "G05_lagrange": {
+   "supergroup": "S4_lagrange",
+   "sets": [
+    "L",
+    "devL",
+    "K"
+   ],
+   "rows": 184,
+   "in_scope_incl_hierarchical": 151,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 150,
+   "linearly_unstable": 33,
+   "out_of_scope_or_undecided": 0
+  },
+  "G06_hier_retro": {
+   "supergroup": "S5_hierarchical",
+   "sets": [
+    "H",
+    "devH"
+   ],
+   "rows": 125,
+   "in_scope_incl_hierarchical": 117,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 117,
+   "linearly_unstable": 8,
+   "out_of_scope_or_undecided": 0
+  },
+  "G07_hier_pro": {
+   "supergroup": "S5_hierarchical",
+   "sets": [
+    "U",
+    "U4",
+    "devUp"
+   ],
+   "rows": 126,
+   "in_scope_incl_hierarchical": 101,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 96,
+   "linearly_unstable": 25,
+   "out_of_scope_or_undecided": 0
+  },
+  "G08_quasi_satellite": {
+   "supergroup": "S6_quasi_satellite",
+   "sets": [
+    "N2",
+    "pN2"
+   ],
+   "rows": 104,
+   "in_scope_incl_hierarchical": 94,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 75,
+   "linearly_unstable": 10,
+   "out_of_scope_or_undecided": 0
+  },
+  "G09_resonant": {
+   "supergroup": "S5_hierarchical",
+   "sets": [
+    "N3",
+    "pN3"
+   ],
+   "rows": 98,
+   "in_scope_incl_hierarchical": 80,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 64,
+   "linearly_unstable": 18,
+   "out_of_scope_or_undecided": 0
+  },
+  "G10_horseshoe": {
+   "supergroup": "S7_horseshoe",
+   "sets": [
+    "pN1"
+   ],
+   "rows": 2,
+   "in_scope_incl_hierarchical": 2,
+   "in_scope_with_P_R_and_rho50_inside_the_ladder_at_2000_periods": 0,
+   "linearly_unstable": 0,
+   "out_of_scope_or_undecided": 0
+  }
+ },
+ "columns_empty_for_whole_sets": {
+  "key_855": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "deciding_r4": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "horizon_list_r4": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "stab_index_1": [
+   "A",
+   "devR2b",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "stab_index_1_im": [
+   "A",
+   "devR2b",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "stab_index_2": [
+   "A",
+   "devR2b",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "stab_index_2_im": [
+   "A",
+   "devR2b",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "tau_11": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "tau_12": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "tau_22": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "action_unit": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "det_tau_hat": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "h2_max": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "h3_max": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "delta4": [
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "scope_twist_ok": [
+   "devL",
+   "devH",
+   "devUp"
+  ],
+  "scope_off_line": [
+   "devL",
+   "devH",
+   "devUp"
+  ],
+  "scope_angle_margin": [
+   "devL",
+   "devH",
+   "devUp"
+  ],
+  "scope_turns": [
+   "devL",
+   "devH",
+   "devUp"
+  ],
+  "S1_resdist": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "S2_twist_reach": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "S3_nf_radius": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "S4_combined": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "S5_twist_cond": [
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "lab_stratum": [
+   "D",
+   "C2",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_beta": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_q": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_e": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_X": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_q_in": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_q_out": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_origin": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_m_in": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "pN1"
+  ],
+  "lab_m_out": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "pN1"
+  ],
+  "lab_eps_in": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "pN1"
+  ],
+  "lab_resonance": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "pN1"
+  ],
+  "lab_sign_out": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "pN1"
+  ],
+  "lab_side": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "pN1"
+  ],
+  "lab_hierarchical": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_h_min_outer_over_inner": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_closest_pair": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_light_pair_turns_rot": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "lab_mu_in": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3"
+  ],
+  "lab_mu_out": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3"
+  ],
+  "lab_c": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3"
+  ],
+  "lab_delta": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3"
+  ],
+  "prediction_kind": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "abstain_reason": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "K",
+   "H",
+   "devH",
+   "U",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "P_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_geo": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_res": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "E_perp": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "cap": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_S2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "cap_binds_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "cap_binds_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "binding_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "binding_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_geo_infinite": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_res_infinite": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "definite_carrier_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_R_order": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_R_class": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_R_weight": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_V_order": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_V_class": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "carrier_V_weight": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "ill_conditioned_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "ill_conditioned_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "conditioning_factor_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "conditioning_factor_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_R_share_045": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_R_share_055": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V_share_045": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V_share_055": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "E_perp_share_045": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "E_perp_share_055": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "weight_reaching_a_line_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "weight_reaching_a_line_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "n_lines_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "n_lines_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "n_lines_definite": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "on_a_line": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "kappa_1": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "kappa_2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "kappa_exact": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "eig_miss": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "turning_points": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "hull_vertices": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rank_ratio_min": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "s_total": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_R_cloud2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V_cloud2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_geo_cloud2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "rho_res_cloud2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "E_perp_cloud2": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_R_second": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V_second": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_R_own": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "P_V_own": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "large_displacement_R": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "large_displacement_V": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "level_shift_median_R": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "level_shift_median_V": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "r3_P": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_geo": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_E_perp": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_cap_E": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_PE_binds": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_S2": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_cov_c": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_self": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_aLb": [
+   "devL",
+   "K",
+   "devH",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_geo_K1": [
+   "devL",
+   "K",
+   "devH",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_rho_first_prim": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_PN": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_PEN": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_N3": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_cap_N": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_kappa_exact": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_L": [
+   "K",
+   "devH",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "r3_S2": [
+   "K",
+   "devH",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "rho50_half_code": [
+   "devUp"
+  ],
+  "complete": [
+   "devA",
+   "devD",
+   "devDp",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "devL",
+   "devH",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "tail": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "recrossing": [
+   "A",
+   "devA",
+   "D",
+   "devD",
+   "devDp",
+   "C2",
+   "devC2",
+   "devC2p",
+   "devR2b",
+   "L",
+   "devL",
+   "H",
+   "devH",
+   "U",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "x_R": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "x_V": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "x_r3": [
+   "devDp",
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "src_rule": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "sha_rule": [
+   "devDp",
+   "devUp",
+   "pN2",
+   "pN3",
+   "pN1"
+  ],
+  "src_r3": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ],
+  "sha_r3": [
+   "K",
+   "U4",
+   "devUp",
+   "N2",
+   "pN2",
+   "N3",
+   "pN3",
+   "pN1"
+  ]
+ },
+ "sources_hashed": 93
+}

@@ -1,0 +1,299 @@
+{
+ "prefreeze-check": {
+  "summary": "Pre-freeze check of protocol 13.1, step 7, on ROUND4_FREEZE_MANIFEST.txt as written at 01:23:04 GMT on 28 December 2026 (375 lines; SHA-256 begins 7e341e61272e). Checks (a) to (g) all hold. I found no blocker and no major point, and three minor points for the freeze entry of the logbook. Checks (h) to (k) hold as well, with one limit under the blind rule: the 11 and 14 rungs of N2 and N3 and the family names in the ladder file come from LOGBOOK.md entry 31, protocol 5.3 and the source of p4_ladder.py, not from the file, which I hashed and did not parse.\n\nWhat I ran: shasum -c of the manifest, of tests_before_manifest.sha256, of the lock list and of the two earlier manifests; my own parsers; r4_lib imported in scratch processes (manifest_entries, freeze_state, load_config, check_test_config, effective_plan); prefreeze_config_check.py with its output written to scratch; write_manifest.py with --dry and --list only.\n\nWhat I did not run: the three test files, any stage, r4_run.py, r4_drive.sh, the state check of README 3.2, any builder, anything under experiments/133_round4_pilot. No neighbour was integrated and no radius computed.\n\nI wrote nothing in the campaign folder. The only file there newer than the manifest is the workflow's own task file under notes/workflow_tasks/, which is not on the manifest. No __pycache__ was made. The manifest still verifies 375 of 375 and LOGBOOK.md is unchanged since 01:03:25 GMT (checked at 01:34 GMT). No scratch file holds the manifest's 64 digits.\n\nAll my scripts and outputs are in /private/tmp/claude-501/s/728465154207/scratchpad/r4prefreeze/prefreeze-check/.\n\nThe reading that step 7 also asks of the pre-freeze agent (protocol sections 1, 5.2, 9.3 and 16, the header and new rows of the notes, Appendix B rows for entries 25 to 28) is given to the agent \"last-read\" by the workflow script, and I did not do it. I read section 13 in full for checks (g) and (k).",
+  "checks": [
+   {
+    "check": "(a) every line of shasum -a 256 -c ROUND4_FREEZE_MANIFEST.txt is OK; line form; no path twice; r4_lib.manifest_entries returns no malformed line",
+    "holds": "yes",
+    "evidence": "shasum -a 256 -c from ROOT: exit code 0, 375 lines, 375 OK, none other. My parser (a_parse.py): 44,762 bytes, ends with a newline, no carriage return, no non-ASCII byte; 375 lines, each matches '<64 hex digits><two spaces><path>', 0 other or empty lines; 375 distinct paths (375 after path normalisation); no absolute path, no '..', no symbolic link; every file exists and has the listed SHA-256 by my own hashing. r4_lib.manifest_entries(): 375 paths, 0 malformed. LOGBOOK.md and the manifest itself are not listed. write_manifest.py --list gives the manifest's paths in the same order, and --dry gives '375 lines: 80 of r4_lib.FREEZE_FILES, 295 further' with a SHA-256 beginning 7e341e61272e, the same as the file on disk."
+   },
+   {
+    "check": "(b) every path of r4_lib.FREEZE_FILES is on the manifest; freeze_state with the manifest's SHA-256 gives exactly one reason",
+    "holds": "yes",
+    "evidence": "FREEZE_FILES has 80 distinct paths (43 + 2 + 35); 0 are missing from the manifest. r4_lib.freeze_state(<SHA-256 of the manifest>): holds False, n_files 375, exactly 1 reason: 'the SHA-256 of the manifest does not stand in LOGBOOK.md'. Without a checksum handed over it gives two reasons (that one and 'no --manifest-sha256 was given'). r4_lib.stands_in_logbook returns False."
+   },
+   {
+    "check": "(c) prefreeze_config_check.py reports 'Nothing found.' on the listed config, output written to scratch and equal byte for byte to the stored output; the config's SHA-256 on the manifest equals the file's",
+    "holds": "yes",
+    "evidence": "Called as the README of experiment 139 gives it (--filled, --before, --before-sha256 7be48c452592..., --ladder-sha256 19187c76ad20..., --criterion 'criterion b: 19 of 768, fails from 16', --sources), with stdout to c_prefreeze_config_check.out in scratch: exit code 0, stderr empty, 155 lines, last line 'Nothing found.', '33 comparisons with sources', no line with PROBLEM. cmp with results/139_round4_freeze/prefreeze_config_check.out: equal (exit 0). Manifest line 9 gives config_round4.json as 8907d2e53e57..., equal to shasum of the file and to LOGBOOK.md entry 34. The manifest lines of the script (965c760d9201), of the stored output (96da80d355b1) and of the config before filling (7be48c452592) equal the files."
+   },
+   {
+    "check": "(d) the files the three test files ran on have the same bytes now, and the manifest gives the same checksums; kept output shows 83, 102 and 7 passed, after the last change of every such file",
+    "holds": "yes",
+    "evidence": "shasum -a 256 -c experiments/139_round4_freeze/tests_before_manifest.sha256: 44 of 44 OK. The list holds every file that now stands in experiments/137_round4_test/ (22), experiments/132_round4_rule/ (14) and experiments/136_round4_second_code/code/ (7), and PROTOCOL_ROUND4.md. 27 of the 44 are on the manifest, and all 27 have the same checksum there. 17 are not on the manifest. 12 are of experiments/132_round4_rule/: nine development modules (r4_bases.py, r4_continuity.py, r4_dev.py, r4_dev_run.py, r4_dev_tolerance.py, r4_standin_exclusion.py, r4_standins.py, r4_stats.py, r4_worked.py), README.md, SHA256.txt and test_r4_rule.py. 5 are of the second-code folder: check_worked.py, cross_check.py, run_all.sh, summarise.py, test_cases.py. These are development loaders and scripts, worked examples, a folder README and checksum list, and check and test helpers. By static reading, r4_rule.py imports numpy and rfi only and r4second.py imports numpy, heyoka and scipy, so none of the 17 is loaded by a stage. Kept output tests_before_manifest.out: started 01:17:49 GMT; '83 passed in 50.34s', '102 passed in 9.60s', '7 passed in 10.32s', each with exit code 0; ended 01:19:00. The latest modification time in the list is 01:17:04 (SHA256.txt of the pipeline folder); PROTOCOL_ROUND4.md and the pipeline README are 01:15:24; no file of the list was modified at or after 01:17:49. The .out file is dated 01:19:00 and the .sha256 file 01:19:06; both are on the manifest. Of all 375 manifest files, only four were modified at or after 01:17:49: the two kept files, write_manifest.py and notes/21_support_freeze_prep/returns_wf_6ac940fd-8e5.json (both 01:22:55); no test file names any of them. I did not run the tests."
+   },
+   {
+    "check": "(e) the lock has the registered SHA-256; lock list 136 of 136; ROUND3_FREEZE_MANIFEST.txt 93 of 93; first freeze manifest names PROTOCOL.md alone",
+    "holds": "yes",
+    "evidence": "shasum of PREPILOT_LOCK_ROUND4.md begins dfea75e3eefc; the full value stands once in LOGBOOK.md, at line 2028, inside entry 29 ('Registered. ... Its SHA-256 is ...'). shasum -a 256 -c PREPILOT_LOCK_ROUND4.sha256: 136 lines, 136 OK, exit 0. ROUND3_FREEZE_MANIFEST.txt: 93 lines, 93 OK, exit 0. experiments/080_lockbox/FREEZE_MANIFEST.txt: 36 lines, 35 OK, 'PROTOCOL.md: FAILED' and no other line."
+   },
+   {
+    "check": "(f) no test_run, manifest_checks or void_conclusions folder; the manifest's SHA-256 not in LOGBOOK.md; no 64-digit checksum of the manifest in any file of the campaign folder",
+    "holds": "yes",
+    "evidence": "results/137_round4_test/ holds rehearsal_dev and rehearsal_tables only; test_run/, manifest_checks/ and void_conclusions/ do not exist (the only folder of such a name in the campaign folder is results/110_round3_test/test_run, of round 3). f_search.py searched 40,960 files (4.3 GB, .env included) for the 64 digits in lower and upper case: 0 files. LOGBOOK.md holds neither the 64 digits nor the first 12; the string 'ROUND4 FREEZE MANIFEST SHA-256:' stands there once, in entry 33, decision 16, as the description of the form. The 133 files under the three blind folders (results/131_round4_families, results/133_round4_pilot/pilot, results/130_round4_design/families) were not opened for this search; none of them was modified at or after the manifest was written, so none can hold its checksum. The first 12 digits stand in one file: the workflow's task file notes/workflow_tasks/rf-influence-round4-prefreeze-check-wf_acfabf5b-227.js (written 01:23:56, not on the manifest)."
+   },
+   {
+    "check": "(g) every one of the 18 points of protocol section 13.7 is closed by LOGBOOK.md entry 34 (and entry 35 where it added)",
+    "holds": "yes",
+    "evidence": "g_points.py: entry 34 holds 18 numbered decisions, section 13.7 holds 18 points, each with 'Closed by entry 34, point n'. Every quotation of the protocol stands letter for letter in the same-numbered point of entry 34 (inner quotation marks written as single ones in points 13, 14 and 15). Each of the 18 points and the introduction stand in ROUND4_FREEZE_NOTES.md in the same words. 13.7 says 'No point is open.' Deciding words of entry 34, and whether the protocol states the same:\n1. 'are not exact: 25 of the 446 ... and 3 of the 16 ... are elliptic Lagrange solutions ... The protocol's wording stands' - same.\n2. 'The one radius over all 855 development orbits and the S1 standard deviation as the median of 16 cases stay as entered. Stated: 37 of the 855 (set devR2b) ...' - same.\n3. 'The code is not changed. ... the protocol says in advance that the cause is the gate and that the report says so beside the sentence.' - same.\n4. 'the reduced text stands ... Anything the report says beyond the registered sentences is marked there as written after the result.' - same.\n5. 'The manifest is checked with shasum -a 256 -c before every start of r4_run.py; outputs are kept in results/137_round4_test/manifest_checks/.' - same; entry 35, decisions 2 and 7 (driver not used; console output kept in that folder) stand in 13.3.\n6. 'An empty label cell of a selected orbit stops the run, whether or not the orbit is in a verdict.' - same.\n7. 'A conclusion written before the horizon tables or the cost file exist is void. ... stage conclude is started again after the missing stages; the two hand checks ... before and after the stage.' - same; entry 35, decision 6 (copy to void_conclusions/; not 'a stage repeated with a different result') stands in 13.3 and 13.6.\n8. 'is step 7 of protocol 13.1, checks (a) to (g), by an agent that wrote none of the listed files, on the manifest as written and before its checksum is entered here. The same agent reads sections 1, 5.2, 9.3, 13 and 16 ...' - same; entry 35, decisions 1 and 5 stand in step 7 (c), (d) and the paragraph after it.\n9. 'The trials are repeated with the files as they will be frozen ... The rehearsal on development stand-in sets is not repeated from stage 1: no file that its run stages read has changed since 20:50 GMT on 27 December.' - same; the protocol gives the start as 00:20 GMT, as entry 35 corrects the 00:21 of entry 34.\n10. 'at most three per stage and set; each start after the first is logged with its cause before it is made; a row whose status changes between attempts is reported. None after the seal.' - same; entry 35, decision 3 stands in 13.4 and 13.6 in the entry's words.\n11. 'The dated entries of this logbook are the record of deviations; no separate file.' - same.\n12. 'is a deviation; it is recorded here before the analysis of that set is read' - same; entry 35, decision 7 (the key rho50_check_against_table printed first) stands in 13.3.\n13. 'the narrow text stands (the five criteria with their limits, the count of criterion b, \"the other four did not fail\"). The other counts stand in entry 30 and in the gate's result file, which the manifest lists.' - same; gate_result.json is on the manifest.\n14. 'Both readings as built: the analysis refuses a T3 label that is not a finite number; the S2 clause is printed with the word \"size and order\" and not with \"met in full\".' - same.\n15. 'Title and header of the protocol stand. That no outside registry is involved is true ...' - same.\n16. '4 for stage 1 (as the dry run), 8 for the job stages if the guard trial with 8 ends without a fault, otherwise 5. Logged at the first start. It changes no result.' - same; entry 35, decision 4 (8; predict 4; second_code 3) stands in 13.3.\n17. 'The manifest lists, beyond entry 33, decision 17: the config check with its output and the config before filling; ... Not this logbook.' - same; entry 35, decision 9 stands in 13.2.\n18. 'The two changes of sentence-fix that no entry had ordered ... stay.' - same (the protocol quotes 'stay').\nEntry 35, decision 10 (a listed file changed by accident) stands in 13.6."
+   },
+   {
+    "check": "(h) the manifest lists what entry 33 decision 17, entry 34 point 17, entry 35 decision 9 and section 6 of the freeze notes ask; LOGBOOK.md and the manifest are not listed",
+    "holds": "yes",
+    "evidence": "h_notes_vs_manifest.py: section 6.1 of the notes has 80 rows, equal to r4_lib.FREEZE_FILES in order; 6.2 has 73 paths; 6.3 has 15 single files and 3 trial records. All 171 named paths are on the manifest. The four folders are listed file by file as they stand now: notes/20_support_audit_seen 70 of 70; notes/21_support_freeze_prep 53 of 53 (the notes say 52 at 01:17 and that the count rises with each returns file; the 53rd is returns_wf_6ac940fd-8e5.json of 01:22:55); experiments/139_round4_freeze/build_documents 21 of 21; results/133_round4_pilot/pilot 64 of 64 (4 + 9 + 9 + 9 + 33 in _starts, names only). Every path and bare file name of section 5 of notes/21_round4_lock_vs_pipeline.md resolves to manifest lines. Entry 34, point 17: config check, its output, config before filling, README of 139, the five second computations, the two mix files, notes 20 and 21 with support folders, the returns files, the builders with parts, start.sh and the 33 start records are all on it. Entry 35, decision 9: all 64 pilot files and the three trial records are on it. Four manifest lines are named nowhere in section 6. Three are expected, written after the notes were built: experiments/139_round4_freeze/write_manifest.py, tests_before_manifest.out and tests_before_manifest.sha256. The fourth is not expected: REPORT_round4_status_pilots.md (see findings). Sum: 171 + 200 in folders + 4 = 375. LOGBOOK.md and the manifest are not listed."
+   },
+   {
+    "check": "(i) the 12-digit checksums of ROUND4_FREEZE_NOTES.md against the manifest",
+    "holds": "yes",
+    "evidence": "Section 6 gives a 12-digit checksum for 166 files; 166 equal the manifest, 0 differ. Two rows give none by design (PROTOCOL_ROUND4.md and the notes themselves: 'the manifest gives its checksum'), as do the three trial records and the folders. The notes state: 'The checksums of this section are the first 12 digits of the SHA-256 as the files stood at 01:17 GMT on 28 December 2026. The manifest, not this file, fixes the checksums.' No file that the notes give a checksum for was written after the notes were built (01:17:14). In the whole notes file, 188 of 190 hexadecimal tokens of 12 or 64 digits equal a manifest line; the other two are stated as earlier states (INTERFACE.md 'began 44a6bd58580f before'; the config 'began 7007b64bb32e between the two'). In PROTOCOL_ROUND4.md 31 of 31 such tokens equal a manifest line."
+   },
+   {
+    "check": "(j) config_round4.json: load_config, check_test_config and effective_plan as README step 3.1.2 gives them",
+    "holds": "yes",
+    "evidence": "load_config: phase 'test', path equals r4_lib.TEST_CONFIG, SHA-256 begins 8907d2e53e57; config_is_the_listed_one returns None against the manifest. check_test_config returns True. effective_plan: no cut ([]); order K, U4, N2, N3, N1. K run, 32 deciding + 8 linearly unstable. U4 run, 32 + 8. N2 run, 64 + 8 + up to 16 hierarchical, horizon list 24 (32,000 periods). N3 run, 64 + 16, horizon list 24. N1 not run, reason 'gate' (gate met false, 'criterion b: 19 of 768, fails from 16'). Ladders in the config: K 17 rungs (1e-05 to 0.1), U4 23 rungs (0.0001 to 0.562). N2 and N3 take theirs from the ladder file: 11 and 14 rungs by LOGBOOK.md entry 31 and protocol 5.3; I did not parse the file. T3 band 0.06 for N1, N2 and N3, words not withdrawn. The 13 list, label and ladder checksums of the config and the frozen config's checksum equal the manifest lines of those files."
+   },
+   {
+    "check": "(k) the first command of the test (README 3.2, step 0), by reading r4_lib.set_state and ladder_of; the config's ladder SHA-256 against the file",
+    "holds": "yes",
+    "evidence": "Not run. By reading: step 0 calls chk, then load_config, check_freeze(c, M, p, h) and set_state(c, n, fz)[:2] for the five sets. For N2, N3 and N1, ladder_of refuses unless the freeze holds, compares sha256 of results/133_round4_pilot/pilot/ladder_result.json with sets.<S>.ladder.sha256, loads the file whole with json.loads, and reads families[i].family and families[i].ladder of the one entry whose family equals 'N2', 'N3' or 'N1'; it refuses unless exactly one entry matches. So it does read the family names. set_state gives (False, 'gate') for N1 only if that entry's ladder is null, and refuses a null ladder for N2 or N3. The three config entries are equal and equal shasum of the file (begins 19187c76ad20; also manifest line 337 and entry 31). By the source of experiments/133_round4_pilot/p4_ladder.py and p4_lib.PILOT_FAMILIES, the file holds one entry per family named 'N1', 'N2', 'N3', with a null ladder for N1 when the gate is not met. I did not read this in the file. Protocol section 14 says the agent that filled the config read the family names and the ladders."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "minor",
+    "where": "ROUND4_FREEZE_MANIFEST.txt, line 'REPORT_round4_status_pilots.md'; experiments/139_round4_freeze/write_manifest.py; build_documents/notes/additional.json",
+    "what": "One manifest line is asked by no decision and named neither in section 6 of the freeze notes nor in protocol 13.2: the owner's status page after the pilots. After the freeze, an edit of that page makes every stage refuse.",
+    "evidence": "write_manifest.py adds every row of additional.json. That file has a group 'OPEN' of 17 rows; the notes builder prints 15 of them in section 6.3 and skips REPORT_round4_status_pilots.md and LOGBOOK.md. write_manifest.py removes LOGBOOK.md (NEVER) and keeps the status page. Entry 33 decision 17, entry 34 point 17 and entry 35 decision 9 do not name it. r4_lib says the manifest may list more files than FREEZE_FILES, so no guard objects.",
+    "proposed_fix": "No change of the manifest. The freeze entry of LOGBOOK.md names this line as listed beyond the decisions, and says that the page is not edited until the test is over and that a later status page gets a new file name."
+   },
+   {
+    "severity": "minor",
+    "where": "ROUND4_FREEZE_MANIFEST.txt against ROUND4_FREEZE_NOTES.md section 6.3 and protocol 13.2 ('Section 6.3 of the freeze notes gives each as a path, or as a folder with its number of files')",
+    "what": "Four manifest lines were written after the notes were built at 01:17:14 GMT, so the notes do not give them: write_manifest.py, tests_before_manifest.out, tests_before_manifest.sha256 and notes/21_support_freeze_prep/returns_wf_6ac940fd-8e5.json (the notes count 52 files in that folder; the manifest lists 53). This is expected.",
+    "evidence": "Modification times 01:19:00, 01:19:06, 01:22:55 and 01:22:55. The notes say the folder count 'rises by one with each returns file that is put there before the manifest is written' and that the manifest, not the notes, fixes the checksums. Protocol 13.1 (paragraph on check (d)) and the README of experiment 139 name the two kept test files; no document names write_manifest.py.",
+    "proposed_fix": "The freeze entry names these four lines with the count 375 (80 + 295), so that the logbook holds what the notes could not."
+   },
+   {
+    "severity": "minor",
+    "where": "LOGBOOK.md (last entry 35, written 01:03 GMT)",
+    "what": "The logbook holds no record yet of what was done between entry 35 and the manifest: the rebuild of both documents by the run wf_6ac940fd-8e5 (protocol 01:15:24, notes 01:17:14, pipeline README 01:15:24, SHA256.txt 01:17:04), the run of the three test files (01:17:49 to 01:19:00; 83, 102, 7 passed) and the writing of the manifest (01:23:04).",
+    "evidence": "LOGBOOK.md was last modified at 01:03:25 GMT. Entry 35 ends with 'Next. These decisions are written into the documents (one more narrow edit and rebuild); the three test files; then I write the manifest; the pre-freeze check; the freeze.' Protocol 13.1 says that LOGBOOK.md records how step 7 ended.",
+    "proposed_fix": "The freeze entry records these three steps with their times, the outcome of this check, and then the registering line in its fixed form."
+   }
+  ],
+  "not_checked": [
+   "The three test files were not run (entry 35, decision 1); check (d) rests on the kept output and on checksums and modification times.",
+   "The state check of README section 3.2 (step 0) was not run; it needs the registered manifest. I read it, and r4_lib.set_state and ladder_of, only.",
+   "results/133_round4_pilot/pilot/ladder_result.json was hashed and not parsed. The 11 and 14 rungs of N2 and N3, the null ladder of N1 and the family names 'N1', 'N2', 'N3' in it come from LOGBOOK.md entry 31, protocol 5.3 and the source of p4_ladder.py.",
+   "No file under results/133_round4_pilot/pilot/ was opened except for hashing and listing names. The 133 files of the three blind folders were left out of the content search for the manifest's checksum; the evidence for them is that none was modified at or after 01:23:04 GMT.",
+   "I read the text of results/131_round4_families/LISTS_SHA256.txt (checksum lines and file names only) to compare 29 of its lines with the manifest; no list or label file was opened except for hashing.",
+   "The reading that step 7 also asks (protocol sections 1, 5.2, 9.3 and 16, the header and the new rows of the freeze notes, Appendix B rows for entries 25 to 28 against the logbook) was not done by me; the workflow gives it to the agent 'last-read'. I read section 13 in full and section 6 of the notes.",
+   "Whether every file that a test stage loads is on the manifest was checked by a static scan of import statements only (x_import_closure.py), not by running a stage. By that scan the test path loads no campaign file that is off the manifest: the files off the manifest that the scan reaches are loaded only through u_lib.py (the blind labelling chain, which no stage calls) or through a lock-box branch of r3_workers.label_direct. The branch that serves a round-4 list has never run.",
+   "The shell block of README 3.2 beyond step 0 and the function chk was read once and not tried.",
+   "The wording and content of PROTOCOL_ROUND4.md and ROUND4_FREEZE_NOTES.md outside sections 13 and 6 were not reviewed.",
+   "Whether the 17 files of the test list that are off the manifest should be on it was not judged beyond the import scan; the notes state that the input and code files of one_radius.py that no list holds have their checksums in one_radius.json."
+  ],
+  "ready": "ready: checks (a) to (g) all hold on the manifest as written (375 of 375 OK; SHA-256 begins 7e341e61272e), and I found no blocker and no major point. Three minor points are for the freeze entry of the logbook and need no change of a listed file."
+ },
+ "last-read": {
+  "summary": "Independent read of the last edits (agent last-read, 28 December 2026, 01:26 to about 02:05 GMT): ready. I found no blocker and no major finding; I found 10 minor findings. None of them needs a change of a listed file, so the manifest that begins 7e341e61272e can stand. Seven of them are best settled by one sentence each in the freeze entry of the logbook.\n\nWhat I did\n- Found all four copies in /private/tmp/claude-501/s/728465154207/scratchpad/r4freeze4/before/ and made my own line and word diffs: protocol 21 changed places, notes 20, pipeline README 13, README of experiment 139 3. I read every changed line.\n- Read in full: LOGBOOK entries 34 and 35 (entry 33 in decision 16 and 17 only), the return of close-points-2 with all 18 open points, protocol sections 13.1 to 13.7, README section 3 with the whole command block.\n- All 11 decisions of entry 35 stand in the documents, in the right place and in the same sense. No sentence says the opposite. What was added beyond the entry is statement of state (headers, one table row, section 7 of the notes) or a reading that the text names as one (two readings on decision 3).\n- The helper functions chk and r4 were taken verbatim from the README by script and run on a stand-in r4_run.py with a toy manifest in scratch, in zsh 5.9 and bash 5.3: exit codes 0, 1, 3, a SystemExit refusal (1) and a signal (143) reach the caller; the step-1 loop with \"|| break\" stops at the failing stage; stdout and stderr are kept under a time line; a changed listed file, a wrong M, an empty M and a missing manifest each stop the start (0 starts of the stand-in, 0 lines added to the console file); pipefail does not stay set in the calling shell. All 50 start lines of the block ran in the order K, U4, N2, N3, N1 with --workers 4 (predict), 3 (second_code) and 8 (neighbours, recheck, long, recheck_long).\n- Every flag of the block exists in the argparse of r4_run.py; r4_run.py hands only --config, --set and --anchor to r4_analyse.py and r4_conclude.py, which have them. Every stage name is in STAGES; anchor, cost and conclude are typed without --set, as the code requires.\n- Registering lines: the three fixed forms are found by stands_in_logbook of r4_lib.py and of r4_analyse.py (the two functions are equal), shown on a scratch logbook with made-up strings. Upper case in the logbook, a line break inside the 64 digits or 12 digits are not found.\n- The freeze guard of r4_lib, asked about the manifest as written, gives one reason only: the checksum does not stand in LOGBOOK.md. 375 lines, 375 OK with shasum -c, all 80 paths of FREEZE_FILES listed, the four documents listed with their present bytes.\n- Appendix C by my own script: 137 blocks, 137 equal to the code letter for letter, LOCK in the order of the code. Scans: no \"[OPEN\", no excluded word in any added text, counts equal to the copies, no new 64-digit string. The full checksum of the manifest stands in no document, not in the logbook and in none of my scratch files.\n\nBlind rule: I integrated no neighbour, computed no radius, started no stage, pilot entry point, test file, builder or write_manifest.py, and ran no git command. Under results/133_round4_pilot/pilot/ I listed names, read sizes and hashed (shasum -c of the manifest and freeze_state); I parsed nothing. I edited nothing in the campaign folder. My files are in /private/tmp/claude-501/s/728465154207/scratchpad/r4prefreeze/last-read/.",
+  "checks": [
+   {
+    "check": "The four copies before the edits exist and the diffs were read in full",
+    "holds": "yes",
+    "evidence": "before/PROTOCOL_ROUND4.md (00:34), ROUND4_FREEZE_NOTES.md (00:40), 137_README.md (00:40), 139_README.md (00:11) in /private/tmp/claude-501/s/728465154207/scratchpad/r4freeze4/before/. My word diffs: /private/tmp/claude-501/s/728465154207/scratchpad/r4prefreeze/last-read/protocol.wd, notes.wd, r137.wd, readme139.diff. Changed places: 21, 20, 13, 3."
+   },
+   {
+    "check": "Decision 1 (check (d); tests before the manifest)",
+    "holds": "yes",
+    "evidence": "Protocol 13.1 step 3, step 7 (d) and the paragraph after it; README step 3.1.6 and section 8; README of experiment 139; Appendix B row 35;1. Same sense as the entry. Kept output: 83, 102, 7 passed, 01:17:49 to 01:19:00 GMT; no file of the kept list changed after it; manifest written 01:23:04."
+   },
+   {
+    "check": "Decision 2 (the driver is not used for the test)",
+    "holds": "yes",
+    "evidence": "Protocol 13.3 first paragraph; README paragraph after the block (rewritten; it no longer offers the driver); README 'Which text holds'; Appendix B 35;2. Remaining mentions describe the driver or the rehearsal. README_stages.md still holds an older offer (finding 9)."
+   },
+   {
+    "check": "Decision 3 (limit of three starts)",
+    "holds": "yes",
+    "evidence": "Protocol 13.4 (the entry's three clauses word for word) and a new bullet in 13.6; README bullet 'Stage 1 before the seal'; Appendix B 35;3. Two readings go beyond the entry and are named as readings: 'not logged beforehand' means a start after the first (13.6); the for line then begins with the set that stopped (README)."
+   },
+   {
+    "check": "Decision 4 (worker processes 8, 4, 3)",
+    "holds": "yes",
+    "evidence": "Protocol 13.3 'Decided (entry 35, decision 4)'; block: W=4 at the head, W=8 before the step-2 loop, --workers 3 for second_code. Stand-in run of all start lines: predict 4, second_code 3, neighbours, recheck, long, recheck_long 8. Config: workers 8, max_workers 10, second_code max_workers 3."
+   },
+   {
+    "check": "Decision 5 (check (c) to a scratch file)",
+    "holds": "yes",
+    "evidence": "Protocol 13.1 step 7 (c); README of experiment 139, new paragraph with the cmp call. The flags of the call exist in the argparse of prefreeze_config_check.py. Stored output has 155 lines."
+   },
+   {
+    "check": "Decision 6 (void conclusion copied aside)",
+    "holds": "yes",
+    "evidence": "Protocol 13.3 step 3 and 13.6; README 'Which text holds'; Appendix B 35;6. The README bullet of section 3.2 and the block do not repeat it (finding 6). No folder results/137_round4_test/void_conclusions/ exists now."
+   },
+   {
+    "check": "Decision 7 (console output kept; key printed first)",
+    "holds": "yes",
+    "evidence": "Protocol 4.4, 13.3 (two places); README item 2 of 3.2, function r4, the key line after the analyse loop; Appendix B 35;7. Key line run verbatim on the development rehearsal record in zsh and bash: five lines, each 'consistent': True, same bytes. The glob matches the names that r4_analyse.write_report writes."
+   },
+   {
+    "check": "Decision 8 (readings accepted as listed)",
+    "holds": "yes",
+    "evidence": "Notes rows C46 (points 3 to 6), C56, C57 and the row of section 2.5; Appendix B 35;8."
+   },
+   {
+    "check": "Decision 9 (further lines of the manifest)",
+    "holds": "yes",
+    "evidence": "Protocol 13.2; notes 6.3 (three trial records, folder row with 64 files and the sentence that no path is listed twice). Manifest by name: 64 lines under results/133_round4_pilot/pilot/ equal the 64 files on disk; the three trial records are lines."
+   },
+   {
+    "check": "Decision 10 (listed file changed by accident)",
+    "holds": "yes",
+    "evidence": "Protocol 13.6, new paragraph; README new last bullet of 3.2; README 'Which text holds'; Appendix B 35;10. Stand-in trial: after the changed toy file was restored to its listed bytes the next start ran."
+   },
+   {
+    "check": "Decision 11 (small corrections)",
+    "holds": "yes",
+    "evidence": "Table row 'after 22:19' names 33, 34; notes 6.3 '155 lines' (wc -l gives 155); README section 2 '102 tests'; row C51 names the sign of eps_in for N2 and N3; README 3.1.6 points to step 7 of protocol 13.1; title of 13.7 unchanged."
+   },
+   {
+    "check": "Nothing is changed that changes what a runner does without a decision behind it",
+    "holds": "yes",
+    "evidence": "Changes with no decision behind them: agent names in four headers, one row for entry 35 in the table of section 1, '24 to 35' and '29 to 35', one sentence before the list of 13.7 and in the notes header, a paragraph in notes section 7, build times and four 12-digit checksums in notes section 6, two paragraphs in the README of experiment 139, the header of SHA256.txt. All are statements of state. Appendices A and C have no changed line."
+   },
+   {
+    "check": "Exit code of the stand-in reaches the caller through r4 (zsh and bash)",
+    "holds": "yes",
+    "evidence": "blocktest/zsh.out and bash.out: 0, 1, 3, SystemExit refusal 1, SIGTERM 143; '&&' does not go on after 3; pipefail off in the calling shell afterwards. The two outputs differ only in the shell line and one line count (bash writes 'Terminated')."
+   },
+   {
+    "check": "A loop with '|| break' stops; the output is kept",
+    "holds": "yes",
+    "evidence": "Step-1 loop verbatim, stand-in fails at U4 second_code with 3: starts K predict, K second_code, K seal, U4 predict, U4 second_code, then none. console_output.txt: 12 time lines, 12 stdout lines, 12 stderr lines, the refusal text of a SystemExit."
+   },
+   {
+    "check": "A failing manifest check stops the start",
+    "holds": "yes",
+    "evidence": "Listed toy file changed: exit code 1, 'STOP: ...', 0 starts, 0 console lines, loop ends at K. M wrong, M empty, manifest missing: each exit code 1 and 0 starts. manifest_checks.txt holds no run of more than 12 hexadecimal digits."
+   },
+   {
+    "check": "Flags, stage names, set names and order of the real command lines",
+    "holds": "yes",
+    "evidence": "r4_run.py argparse: --config, --stage, --set, --workers, --manifest-sha256, --anchor; the block uses these and no other. 14 stage names all in STAGES. anchor, cost, conclude without --set (the code refuses --set for them). Config order_of_sets K, U4, N2, N3, N1. After a step-1 loop that stopped, stage anchor refuses (check_seal without predictions.sha256), read in r4_run.stage_anchor."
+   },
+   {
+    "check": "Protocol section 13 and README section 3 give the same commands, order, inputs and stopping rules",
+    "holds": "in part",
+    "evidence": "Same: step 0, steps 1 to 3, order of sets, hand checks, what is logged when, stop at the first exit code other than 0, the limit of three starts, worker numbers, the restore of a listed file. Differences without contradiction: the copy of a void conclusion stands in the protocol and in the README head, not in the README bullet or the block; the protocol names horizon_plan for N2 and N3 and the block loops N2 N3 N1 (N1 writes not_run.json only)."
+   },
+   {
+    "check": "Registering lines and the guards",
+    "holds": "yes",
+    "evidence": "Forms (protocol 13.2, 13.3; README 3.1.7, 3.2 item 4, block comment): 'ROUND4 FREEZE MANIFEST SHA-256: <64 digits>', 'ROUND4 SEAL <set>: <64 digits>', 'ROUND4 ANCHOR SHA-256: <64 digits>'. stands_in_logbook is a substring search for 64 lower-case hexadecimal characters in LOGBOOK.md. Scratch logbook: the three forms found (also inside backticks); upper case in the logbook, a line break inside the digits, a space inside, 12 digits: not found. The manifest line is 96 characters long. LOGBOOK.md reads as text also under LC_ALL=C."
+   },
+   {
+    "check": "The freeze guard has no other objection to the manifest as written",
+    "holds": "yes",
+    "evidence": "r4_lib.freeze_state with the checksum formed in memory: n_files 375, the only reason 'the SHA-256 of the manifest does not stand in LOGBOOK.md'. shasum -a 256 -c: 375 of 375 OK. ANALYSIS_FILES, RULE_FILES and the config of r4_analyse.py are lines. No listed file changed after 01:23:04 GMT."
+   },
+   {
+    "check": "Appendix C against r4_sentences.py and r4_conclude.py (own script)",
+    "holds": "yes",
+    "evidence": "appc/appc.out: 137 blocks, no key twice, 0 differ; LOCK 80 in the order of the code, STATUS_CLAUSE 5, FAMILY 5, OWN 17, S5_WHAT 4, CUT_PARTS 5, PATTERN_NAMES 7, FORM_HEAD 2, K_WORDS 3, N1_VOID, two config texts. Module constants with no block: H1_LIMIT_SLOT (built from two blocks), H1_SOURCE and three rehearsal marks."
+   },
+   {
+    "check": "No '[OPEN', no excluded word, no new 64-digit string",
+    "holds": "yes",
+    "evidence": "scan.out for the four documents: '[OPEN' 0; 'open point' 1, 0, 2, 0 as before; proves, validated, confirmed, works 0 in added text; 'forever' 2 in the protocol, both in quotation; 'novelty' 2, both in a disclaimer; bare 'stable' and 'unstable' 0; distinct 64-digit strings 28, 23, 3, 2, none new. The full checksum of the manifest stands in none of them, not in LOGBOOK.md and not in my 44 scratch files."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "minor",
+    "where": "experiments/137_round4_test/README.md section 3.2, the analyse loop and the key line of the block; PROTOCOL_ROUND4.md 4.4 and 13.3 (entry 34, point 12; entry 35, decision 7)",
+    "what": "The console output of stage analyse ends with the line 'set <S>: form R: <word>; form V: <word>'. A rho_50 warning is printed one line above it in the same output, and the loop goes on to the next sets. The runner therefore sees the words of a set before the key line is typed and before a deviation can be recorded. The rule sentence speaks of the analysis file, so it is not contradicted; the older rule 'recorded before the analysis of that set is read' depends on whether that console line counts as the analysis.",
+    "evidence": "r4_analyse.py lines 1295 to 1300 (written, WARNING, last_line); r4_run.py lines 1300 to 1303 write that output to the console; the function r4 shows it and keeps it.",
+    "proposed_fix": "One sentence in the freeze entry; no listed file changes. Either: the analyse loop is typed with '> /dev/null' after 'done' (13.6 leaves the redirection free; tee still keeps everything), the key line is typed next, and console_output.txt is read after it. Or: the last console line counts as seen and a deviation entry says so."
+   },
+   {
+    "severity": "minor",
+    "where": "README block, the key line; r4_analyse.py line 650",
+    "what": "The key rho50_check_against_table is written only when the table has the column rho50_v2_final and at least one orbit has a complete share row. Otherwise the line prints 'no key rho50_check_against_table'. No text says what the runner does with such a line.",
+    "evidence": "r4_analyse.py: 'if \"rho50_v2_final\" in table.columns and scored_any.any():'. In that case the analysis prints no WARNING either.",
+    "proposed_fix": "One sentence in the freeze entry: such a line is no warning; it is noted in the logbook before the file is read."
+   },
+   {
+    "severity": "minor",
+    "where": "PROTOCOL_ROUND4.md 13.1, step 7 (d); experiments/139_round4_freeze/tests_before_manifest.sha256",
+    "what": "Check (d) cannot hold in the letter 'for every file those tests ran on': 17 of the 44 files of the kept list are not lines of the manifest, and the tests read at least one file outside the list.",
+    "evidence": "By script: 27 of 44 are lines of the manifest and have the listed checksum; the 17 others (12 of experiments/132_round4_rule, 5 of experiments/136_round4_second_code/code) have today the checksum of the kept list. test_r4_analysis.py reads results/132_round4_rule/dev_per_orbit.csv, which is on neither list. The rule library imports nothing from those 17 files.",
+    "proposed_fix": "One sentence in the freeze entry: check (d) is read as check (a) for the 27 files of the kept list that are lines of the manifest, with shasum -c of the kept list (44 of 44) for the rest. No edit."
+   },
+   {
+    "severity": "minor",
+    "where": "ROUND4_FREEZE_MANIFEST.txt against ROUND4_FREEZE_NOTES.md section 6 and PROTOCOL_ROUND4.md 13.2",
+    "what": "The manifest lists five paths that notes section 6 does not name: REPORT_round4_status_pilots.md, experiments/139_round4_freeze/tests_before_manifest.out, tests_before_manifest.sha256, write_manifest.py, and notes/21_support_freeze_prep/returns_wf_6ac940fd-8e5.json. The last is covered by the notes' sentence on returns files; no entry names the other four as lines.",
+    "evidence": "Path comparison: 375 lines, 370 named by section 6, none named and missing. Folder counts on disk equal the lines: 64, 70, 53, 21.",
+    "proposed_fix": "Name the five in the freeze entry. They are frozen from then on: none is written to, and write_manifest.py is not run again in writing mode."
+   },
+   {
+    "severity": "minor",
+    "where": "PROTOCOL_ROUND4.md 13.4 and 13.6; README bullet 'Stage 1 before the seal'",
+    "what": "Guesses left on decision 3. (1) Resuming the for line at the set that stopped starts stage predict of that set again, also when the stop was in second_code or seal; that is a start after the first and must be logged with its cause beforehand. (2) 'Not logged beforehand' is read as a start after the first; the entry's words are wider. (3) No text says whether a start of predict or second_code that was ended from outside counts among the three; 13.4 says it for job stages only. (4) A call refused after log_start leaves a line in stage_starts.jsonl although it is no start.",
+    "evidence": "Block: 'r4 ... predict ... && r4 ... second_code ... && r4 ... seal || break'. Protocol 13.6: 'where the rule asks a logged cause for each start after the first'.",
+    "proposed_fix": "Accept readings (1) and (2) in the freeze entry and say (3) in one clause. No edit."
+   },
+   {
+    "severity": "minor",
+    "where": "README section 3.2, bullet on the conclusion, and the block",
+    "what": "The copy of a void conclusion (decision 6) stands in protocol 13.3 and 13.6 and in 'Which text holds' of the README, but not in the README bullet that gives the rule of entry 34, and the block has no command for it.",
+    "evidence": "README line 198 ends with the two hand checks; no 'void_conclusions' in section 3.2.",
+    "proposed_fix": "None needed for the freeze. The runner takes the rule from protocol 13.3: mkdir -p results/137_round4_test/void_conclusions and cp of r4_conclusion.json and r4_conclusion.md before the restart."
+   },
+   {
+    "severity": "minor",
+    "where": "README block, function r4; PROTOCOL_ROUND4.md 13.2, 'The registering line'",
+    "what": "results/137_round4_test/manifest_checks/console_output.txt will hold the seals and the anchor checksum with 64 digits. Protocol 13.2 excepts 'the files that the pipeline itself writes'; this file is written by tee from what the pipeline prints.",
+    "evidence": "r4_run.py prints 'SEAL of set ...: <seal>' (line 834), the anchor checksum (line 868) and the hand-over command with --anchor in full (line 1300). The guards read LOGBOOK.md only (r4_lib.py line 392, r4_analyse.py line 164), so no guard is affected.",
+    "proposed_fix": "One sentence in the freeze entry: the kept console output counts with the files that the pipeline writes."
+   },
+   {
+    "severity": "minor",
+    "where": "README block, lines W=4 and W=8",
+    "what": "W must be 8 at the long-run loop. A shell that is started again with the head of the block has W=4 until the W=8 line is typed again; a comment says so. The coordinator's tool keeps no shell state between calls, so every call needs the head, chk, r4, A and, from step 2 on, W=8.",
+    "evidence": "Stand-in run of the start lines in one shell: long and recheck_long with 8. Protocol 13.6 leaves the number of worker processes free, so 4 would change no result and be no deviation, but it is not what decision 4 says.",
+    "proposed_fix": "None for the freeze. The first start is logged with its number, as entry 34, point 16, asks."
+   },
+   {
+    "severity": "minor",
+    "where": "experiments/137_round4_test/README_stages.md, about lines 86 to 114 (a listed file)",
+    "what": "This file still holds an older block for the test run without chk and without '|| break', and the sentence 'With the driver: R4_MANIFEST_SHA256=$M zsh $E/r4_drive.sh $C step1 $W ... then step2 and step3'. close-points-2 did not search it.",
+    "evidence": "The head of the file says 'README.md is the description that holds'; notes row C46, point 5, says the bodies of README_stages.md and README_analysis.md describe earlier states; entry 35 ranks above both. INTERFACE.md and README_analysis.md hold no offer of the driver.",
+    "proposed_fix": "Can stay. Optional clause in the freeze entry that the test block and the driver sentence of README_stages.md are superseded by README section 3.2."
+   },
+   {
+    "severity": "minor",
+    "where": "README section 3.2 block as a whole; PROTOCOL_ROUND4.md 13.2, 13.3, 13.6",
+    "what": "Further guesses a runner has to make. (1) The block is typed in pieces: 'ls ... || echo STOP' does not stop a following 'r4 --stage conclude', and only a comment stands between stage cost and the long-run loop. (2) In an interactive zsh without the option interactive_comments the comment lines are not comments, and 'r4 --stage cost --anchor $A   # the second decision point' ends with an argparse error. (3) The outputs of step 0, of the label check, of the key line and of the two checks around conclude are kept by no command. (4) M, the seals and the anchor must stand in the logbook in lower case and unbroken on one line. (5) 13.6 lists 'a change of a file on the manifest' as a deviation, and the new paragraph says of an accidental change 'the event is logged': whether that entry is headed as a deviation is left open.",
+    "evidence": "Block read line by line; stands_in_logbook tried on a scratch logbook (upper case and a wrapped line: not found; the manifest line has 96 characters). Point (2) is reasoned from zsh's rule, not tried in an interactive terminal.",
+    "proposed_fix": "None needs a listed file. The coordinator runs the block through a non-interactive shell, one group of lines per call, copies the outputs of the hand checks into the logbook, and records an accidental change as a dated deviation entry."
+   }
+  ],
+  "not_checked": [
+   "Protocol sections 1, 5.2, 9.3 and 16 were read only in their changed lines; sections 2 to 12, 14 and 15 not at all beyond 4.4. Appendix B rows of entries 25 to 34 were not compared with the logbook; the 11 rows of entry 35 were.",
+   "Notes: read in the changed places and in rows C43, C46, C51, C53 to C57; not from start to end. LOGBOOK entry 33 was read in decisions 16 and 17 only; entries 29 to 32 not.",
+   "INTERFACE.md, README_stages.md and README_analysis.md were read only where they name the driver. INTERFACE.md ranks above the README in 'Which text holds'; I did not compare its procedure with section 3.2.",
+   "The three test files were not run (the manifest exists). The figures 65, 17, 1 and 101, 1 with a manifest present are final-read's and were not repeated.",
+   "No builder was run, not with --check either; that the protocol equals its parts rests on a line comparison (1,191 of 1,192 part lines stand in it; the other is the placeholder). The notes parts hold placeholders and 124 lines were not compared. write_manifest.py was not run in any mode.",
+   "chk and r4 were tried on a stand-in r4_run.py and a toy manifest of two files in scratch, never on the real manifest or on a stage. Step 0, the label check, the ls line and the files_present line of the block were not run. The key line was run on the development rehearsal record only.",
+   "Not tried: a kill and a resume through r4; tee when a worker process outlives r4_run.py; a full disk; the block in an interactive terminal; a call of the block through the coordinator's own tool with its time limit.",
+   "Checks (c), (e) and (g) of step 7 and the two earlier freeze manifests were not made by me. I ran shasum -c of the manifest (375 of 375), of the pipeline SHA256.txt (24 of 24), and read the first 12 digits of the lock (dfea75e3eefc).",
+   "Appendix C was compared for the module constants. String literals inside functions (24 in r4_sentences.py, 46 in r4_conclude.py that are part of no block, mostly refusals, slot words and headings) were listed in appc/appc.out and not judged.",
+   "Which files the three test files read was not traced beyond one search (results/132_round4_rule/dev_per_orbit.csv).",
+   "Under results/133_round4_pilot/pilot/: names listed, sizes read, files hashed by shasum -c and by r4_lib.freeze_state; nothing parsed. From config_round4.json I read the set order, worker entries, phase, gate flag of N1 and the two texts of Appendix C.4."
+  ],
+  "ready": "ready: no blocker and no major finding. All 11 decisions of entry 35 stand in the four documents in the right place and in the same sense; the changed function r4 passes the exit code, stops the loops, keeps the output and starts nothing after a failed manifest check, in zsh and in bash; the three registering forms are found by the guards; the freeze guard's only remaining objection to the manifest that begins 7e341e61272e is that its checksum does not yet stand in LOGBOOK.md. The 10 minor findings need no change of a listed file and so no new manifest. I recommend that the freeze entry carry sentences for findings 1, 2, 3, 4, 5, 7 and 10(5)."
+ }
+}

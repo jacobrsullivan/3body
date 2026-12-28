@@ -1,0 +1,24 @@
+freeze list: 91 lines, 91 distinct; files that do not exist: []; under a sealed folder: []
+
+1. config_round3.json names 31 existing files of the campaign folder; not on the freeze list:
+      data/liliao_large/validation.json
+      data/liliao_large/validation_full.json
+      notes/15_round3_review_response.md
+      results/102_round3_sets/design.json
+      results/102_round3_sets/tables.md
+      results/111_lagrange_rehearsal/grid_summary.json
+      results/116_hier_dev/scores.md
+      results/118_cap_judge/verdict.md
+   (and it names these folders or files that do not exist yet: ['results/110_round3_test/test_run'] )
+
+2. modules of the campaign folder in memory: 34; not on the freeze list: ['notes/16_support_repairs/rp10_freeze_list.py']
+
+3. path-like strings in the pipeline files that are not on the freeze list:
+   r3_lib.py: ['experiments/080_lockbox', 'experiments/100_label_repair', 'results/110_round3_test']
+   r3_sets.py: ['results/080_lockbox/liliao_large__nonhier135445', 'results/102_round3_sets/A_exclusions.json', 'results/104_dev_master/dev_orbits.parquet', 'results/110_round3_test/sets/C2_exclusions.json']
+   src/rfi_r3/catalog_round3.py: path constants ['results / 080_lockbox / liliao_large__nonhier135445 / labels.jsonl']
+   experiments/111_lagrange_rehearsal/lagrange_family.py: path constants []
+   experiments/114_unseen_family/unseen_family.py: path constants ['results / 114_unseen_family / test_list_records.json']
+   experiments/114_unseen_family/unseen_family_pro.py: path constants ['results / 114_unseen_family / prograde / test_list_records.json']
+
+4. manifest command of section 8.3 (output to a scratch file): return code 0, stderr ''; 91 lines; lines whose checksum is not 64 characters: 0; files of r3_lib.FREEZE_FILES (74) not listed: []; listed checksums that differ from the file: []; SHA-256 of this dry-run manifest: 6416e9963c5851c8... (a dry run; it fixes nothing)

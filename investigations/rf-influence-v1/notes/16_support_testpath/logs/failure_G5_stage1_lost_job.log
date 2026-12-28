@@ -1,0 +1,51 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060; workers 7
+Sat 26 Dec 2026 12:55:58 GMT
+
+################ set C2: the prediction job of its last selected orbit ends its worker process
+
+$ TF --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 7 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage predict, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+STOPPED: 2 prediction jobs of set C2 were lost (a worker process died twice). No selection and no predictions were written. Start the same command again to retry them.
+[exit=1]
+config_used.json
+labels.jsonl
+predict.jsonl
+prep.jsonl
+stage_starts.jsonl
+rows: labels 2, prep 2, predict 0
+# the same command again, the fault gone
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage predict --workers 7 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage predict, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/C2
+SHA-256 of predictions.csv (set C2), recorded before any neighbour run: e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0
+SEAL of set C2 (predictions, selection and preparation rows of the selected orbits; write this into LOGBOOK.md and give it to every later stage with --seal): 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+[exit=0]
+seal as logged in step 1 of the main trial: 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+seal of the folder now:                    5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+predictions.csv: byte-identical to the main trial
+selection.json: byte-identical to the main trial
+
+################ set D: the prediction job of its last selected orbit ends its worker process
+
+$ TF --config experiments/110_round3_test/config_round3.json --set D --stage predict --workers 7 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage predict, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/D
+STOPPED: 2 prediction jobs of set D were lost (a worker process died twice). No selection and no predictions were written. Start the same command again to retry them.
+[exit=1]
+config_used.json
+labels.jsonl
+predict.jsonl
+prep.jsonl
+stage_starts.jsonl
+rows: labels 4, prep 4, predict 2
+# the same command again, the fault gone
+
+$ T --config experiments/110_round3_test/config_round3.json --set D --stage predict --workers 7 --manifest-sha256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set D, stage predict, config config_round3.json (4a876e58b4fe), workers 7 -> results/110_round3_test/test_run/D
+SHA-256 of predictions.csv (set D), recorded before any neighbour run: 448d0d89071145b31feb9f8097fc961315695ef258acc80853570491ab2b88fe
+SEAL of set D (predictions, selection and preparation rows of the selected orbits; write this into LOGBOOK.md and give it to every later stage with --seal): ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+[exit=0]
+seal as logged in step 1 of the main trial: ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+seal of the folder now:                    ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e
+predictions.csv: byte-identical to the main trial
+selection.json: byte-identical to the main trial
+Sat 26 Dec 2026 12:56:26 GMT

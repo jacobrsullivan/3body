@@ -1,0 +1,167 @@
+DEVELOPMENT PHASE trial in a scratch mirror; M=d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+Sat 26 Dec 2026 12:52:42 GMT
+
+######## G4a the overall conclusion on the intact copy
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+
+######## G4b one report carries another manifest checksum (set H)
+leading character of the manifest checksum in the report of H changed
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+REFUSED: the reports of the sets do not carry one and the same manifest checksum: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': '00e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+[exit=1]
+# the same with the checksum removed from the report of H
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+REFUSED: the reports of the sets do not carry one and the same manifest checksum: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': None, 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+[exit=1]
+
+######## G4c one report is missing (set U)
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: not analysed)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+
+######## G4d the seal in one report is not the seal of the folder (set L): does the conclusion notice?
+report of L edited by hand: seal replaced, verdict set to met
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: mixed (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: met; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+
+######## G4e a file on the manifest changes after the neighbour runs (r3_analyse.py itself: one space appended)
+changed 1 byte of r3_analyse.py at offset 165565: b'' -> b' '
+# through r3_run.py (protocol 8.4 step 3)
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: the round-3 manifest does not hold: not listed []; differ ['experiments/110_round3_test/r3_analyse.py']. Nothing was computed.
+[exit=1]
+# the analysis script called directly, and the overall conclusion (protocol 8.4 step 4)
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --config experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/analysis/r3_analysis_C2.md
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+
+######## G4f stage analyse through r3_run.py with a wrong seal: message and exit code
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/config_round3.json --set C2 --seal c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7
+REFUSED: the seal given (--seal) is not the seal of the fixed predictions in /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2. The seal is the checksum that stage 1 printed and that was written into LOGBOOK.md.
+[exit=0]
+-- last line of stages.jsonl of C2:
+{"script": "r3_run.py", "stage": "analyse", "wall_seconds": 0.448728084564209, "started": "2026-12-26 12:52:45", "load_average": [10.0634765625, 13.02392578125, 11.99169921875], "nice": 5, "info": {"ran": true, "returncode": 1}}
+
+######## G4g one byte of orbit_table.csv changed after the tables were built (set C2)
+changed 1 byte of orbit_table.csv at offset 5280: b'0' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: orbit_table.csv or share_curves.csv does not have the checksum that tables_meta.json records
+[exit=0]
+
+######## G4h one byte of predictions.csv changed after the neighbour runs (set C2): tables, analyse
+changed 1 byte of predictions.csv at offset 3812: b'0' -> b'7'
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3b: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/.env/bin/python /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/r3_analyse.py --config /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=0]
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --config experiments/110_round3_test/config_round3.json --set C2 --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+REFUSED: /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/C2/predictions.csv does not have the SHA-256 recorded in predictions.sha256
+[exit=1]
+
+######## G4i one neighbour record changed after the runs (set C2: the status of one record), then tables and analyse
+one record: status completed -> escape
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "ab1d29efa62d70ab10a658325eab0c23a38dc47bbc2b5fda6a4e7f757ef7f34e", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_
+[exit=0]
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage analyse --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage analyse, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+set C2 (design C2): verdict of the set: uninformative
+fixed predictions of set C2: predictions.csv SHA-256 e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0; seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd; manifest SHA-256 d0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060
+[exit=0]
+
+######## G4j the stages tables and analyse a second time on the intact copy: same bytes?
+A/orbit_table.csv: byte-identical to the main trial
+A/share_curves.csv: byte-identical to the main trial
+A/analysis/r3_analysis_A.json: DIFFERS from the main trial
+A/analysis/r3_analysis_A.md: byte-identical to the main trial
+A/tables_meta.json equal: True
+D/orbit_table.csv: byte-identical to the main trial
+D/share_curves.csv: byte-identical to the main trial
+D/analysis/r3_analysis_D.json: DIFFERS from the main trial
+D/analysis/r3_analysis_D.md: byte-identical to the main trial
+D/tables_meta.json equal: True
+C2/orbit_table.csv: byte-identical to the main trial
+C2/share_curves.csv: byte-identical to the main trial
+C2/analysis/r3_analysis_C2.json: DIFFERS from the main trial
+C2/analysis/r3_analysis_C2.md: byte-identical to the main trial
+C2/tables_meta.json equal: True
+L/orbit_table.csv: byte-identical to the main trial
+L/share_curves.csv: byte-identical to the main trial
+L/analysis/r3_analysis_L.json: DIFFERS from the main trial
+L/analysis/r3_analysis_L.md: byte-identical to the main trial
+L/tables_meta.json equal: True
+H/orbit_table.csv: byte-identical to the main trial
+H/share_curves.csv: byte-identical to the main trial
+H/analysis/r3_analysis_H.json: DIFFERS from the main trial
+H/analysis/r3_analysis_H.md: byte-identical to the main trial
+H/tables_meta.json equal: True
+U/orbit_table.csv: byte-identical to the main trial
+U/share_curves.csv: byte-identical to the main trial
+U/analysis/r3_analysis_U.json: DIFFERS from the main trial
+U/analysis/r3_analysis_U.md: byte-identical to the main trial
+U/tables_meta.json equal: True
+
+$ .env/bin/python -B experiments/110_round3_test/r3_analyse.py --conclude --config experiments/110_round3_test/config_round3.json
+pattern: incomplete (A: uninformative; A-orbit: uninformative; D: uninformative; C2: uninformative; L: uninformative; H: uninformative; U: uninformative)
+manifest SHA-256 by set: {'A': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'D': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'C2': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'L': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'H': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060', 'U': 'd0e61c74a320f26c3fb1e7dd1bbab9b3d30e1825ca2c03252674a6dbbbd13060'}
+seal by set: {'A': 'c27288518526301d42b05e73b6c2e57a0065887148bdc53d7e64d3ab04425ce7', 'D': 'ec75c0d14f55ca51cce2650861b865b8445f58ea63dbea30ed3458c49aeb196e', 'C2': '5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd', 'L': '66127d9ae69b1be3b9229cc1f7863afcb19c4c969112869ed51e366e86ac31d0', 'H': '9d7ee33be20e75ed6ea4de402188612bc3c6478646638467e9ca271d0f8d8e23', 'U': 'cac9f87a66ab255d8cab181802a19efa64b57bcd0a12a4402f7187edf7a953da'}
+wrote /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.json and /private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorF/results/110_round3_test/test_run/r3_conclusion.md
+[exit=0]
+r3_conclusion.json: byte-identical to the main trial
+Sat 26 Dec 2026 12:53:01 GMT

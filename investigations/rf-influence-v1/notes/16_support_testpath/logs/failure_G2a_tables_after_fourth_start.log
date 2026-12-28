@@ -1,0 +1,9 @@
+DEVELOPMENT PHASE trial in a scratch mirror: addition to trial G2a, run at 13:19:45 GMT. The folder of set C2 as the FOURTH start of the neighbour stage left it (576 of 576 records, none with status error); before that start the stage tables had reported n_complete 1 (failure_G2_faults.log).
+orbit_table.csv before: complete = ['0', '1']; SHA-256 a58ee64a5d6d211b...
+
+$ T --config experiments/110_round3_test/config_round3.json --set C2 --stage tables --seal 5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd
+ROUND 3 TEST RUN (frozen files checked against ROUND3_FREEZE_MANIFEST.txt): set C2, stage tables, config config_round3.json (4a876e58b4fe), workers 8 -> results/110_round3_test/test_run/C2
+STAGE 3a tables DONE, set C2: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 72, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "ab1d29efa62d70ab10a658325eab0c23a38dc47bbc2b5fda6a4e7f757ef7f34e", "predictions_sha256": "e5d56af2f67143b72e358054cf5388c29d49f75eace00716b0ff0f6ed77a03d0", "seal": "5fc3738f7864f905c2be9957ac6a893e60266498fa983cc106aea398220810dd"}
+[exit=0]
+orbit_table.csv after: complete = ['1', '1']; SHA-256 ab1d29efa62d70ab...
+orbit_table.csv now byte-identical to the main trial

@@ -1,0 +1,65 @@
+{
+ "what_this_is": "rehearsal on development orbits: the development stand-in family of experiment 133. No orbit of a round-4 family. Written by p4_rehearsal_setup.py.",
+ "orbits": [
+  {
+   "id": "liliao_large:roadmap_case2:12.5000_7.9000",
+   "prep_file": "results/090_replication/R4/prep.jsonl",
+   "group": "plain",
+   "revolutions_per_period": 2.998328,
+   "turning_numbers_of_the_three_pairs": [
+    1.0016720255319917,
+    1.0016720255320002,
+    -2.9983279744680247
+   ],
+   "n_of_label_b": 48
+  },
+  {
+   "id": "lag113-D033",
+   "prep_file": "results/113_lagrange_dev/dev_prep.jsonl",
+   "group": "edge",
+   "revolutions_per_period": 1.0,
+   "turning_numbers_of_the_three_pairs": [
+    1.0000000000000004,
+    1.0000000000000007,
+    1.0000000000000004
+   ],
+   "n_of_label_b": 16
+  },
+  {
+   "id": "liliao_large:roadmap_case1:0.6200_1.9100",
+   "prep_file": "results/090_replication/R3/prep.jsonl",
+   "group": "plain",
+   "revolutions_per_period": 1.939018,
+   "turning_numbers_of_the_three_pairs": [
+    1.0609819492698704,
+    1.0609819492698742,
+    -1.9390180507301338
+   ],
+   "n_of_label_b": 32
+  },
+  {
+   "id": "hier116-D000",
+   "prep_file": "results/116_hier_dev/dev_prep.jsonl",
+   "group": "edge",
+   "revolutions_per_period": 0.725442,
+   "turning_numbers_of_the_three_pairs": [
+    -0.27455750181215405,
+    -0.274557501812154,
+    0.7254424981878461
+   ],
+   "n_of_label_b": 16
+  },
+  {
+   "id": "lag113-D000",
+   "prep_file": "results/113_lagrange_dev/dev_prep.jsonl",
+   "group": "unstable",
+   "revolutions_per_period": 1.0,
+   "turning_numbers_of_the_three_pairs": [
+    0.9999999999999944,
+    0.9999999999999974,
+    0.9999999999999954
+   ],
+   "n_of_label_b": 16
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+benchmarks validation; heyoka 7.15.0, numpy 2.5.5, scipy 1.18.1, tol 1e-18
+
+A0. variational equations against finite differences (bench-lagrange-e0-m1_0.01_0.001)
+   [ok] monodromy matrix equals finite-difference Jacobian max relative difference 1.9e-10
+
+A. every record: one period, closure, integrals, multipliers
+   id                                          clos.q    clos.v      dE/E        dL cls  expect max|mu|
+   bench-lagrange-e0-m1_0.01_0.001            3.1e-15   3.0e-15   0.0e+00   0.0e+00 EE   EE     1
+   [ok] closure bench-lagrange-e0-m1_0.01_0.001 (limit 2e-10)
+   [ok] energy bench-lagrange-e0-m1_0.01_0.001 
+   [ok] verdict bench-lagrange-e0-m1_0.01_0.001 computed EE, expected EE
+   bench-lagrange-e0-m1_0.02_0.01             5.0e-15   4.8e-15   5.7e-16   1.4e-17 EE   EE     1
+   [ok] closure bench-lagrange-e0-m1_0.02_0.01 (limit 2e-10)
+   [ok] energy bench-lagrange-e0-m1_0.02_0.01 
+   [ok] verdict bench-lagrange-e0-m1_0.02_0.01 computed EE, expected EE
+   bench-lagrange-e0-m1_0.03_0.01             1.6e-15   1.2e-15   1.7e-16   6.9e-18 CS   CS     1.18777
+   [ok] closure bench-lagrange-e0-m1_0.03_0.01 (limit 2e-10)
+   [ok] energy bench-lagrange-e0-m1_0.03_0.01 
+   [ok] verdict bench-lagrange-e0-m1_0.03_0.01 computed CS, expected CS
+   bench-lagrange-e0-m1_1_1                   3.9e-15   7.4e-15   0.0e+00   0.0e+00 CS   CS/HH  85.0197
+   [ok] closure bench-lagrange-e0-m1_1_1 (limit 2e-08)
+   [ok] energy bench-lagrange-e0-m1_1_1 
+   [ok] verdict bench-lagrange-e0-m1_1_1 computed CS, expected CS/HH edge
+   bench-lagrange-e0-m3_4_5                   8.1e-15   2.2e-14   9.1e-16   3.6e-15 CS   CS     82.0929
+   [ok] closure bench-lagrange-e0-m3_4_5 (limit 2e-08)
+   [ok] energy bench-lagrange-e0-m3_4_5 
+   [ok] verdict bench-lagrange-e0-m3_4_5 computed CS, expected CS
+   bench-lagrange-e0.3-m1_0.01_0.001          1.2e-14   1.8e-14   3.2e-16   0.0e+00 EE   EE     1
+   [ok] closure bench-lagrange-e0.3-m1_0.01_0.001 (limit 2e-10)
+   [ok] energy bench-lagrange-e0.3-m1_0.01_0.001 
+   [ok] verdict bench-lagrange-e0.3-m1_0.01_0.001 computed EE, expected EE
+   bench-lagrange-e0.1-m1_0.02_0.008          3.4e-15   3.3e-15   0.0e+00   3.5e-18 EH   EH     1.54167
+   [ok] closure bench-lagrange-e0.1-m1_0.02_0.008 (limit 3e-10)
+   [ok] energy bench-lagrange-e0.1-m1_0.02_0.008 
+   [ok] verdict bench-lagrange-e0.1-m1_0.02_0.008 computed EH, expected EH
+   bench-lagrange-e0.2-m1_0.03_0.012          1.2e-14   1.5e-14   1.3e-15   1.4e-17 EE   EE     1
+   [ok] closure bench-lagrange-e0.2-m1_0.03_0.012 (limit 2e-10)
+   [ok] energy bench-lagrange-e0.2-m1_0.03_0.012 
+   [ok] verdict bench-lagrange-e0.2-m1_0.03_0.012 computed EE, expected EE
+   bench-lagrange-e0.5-m1_1_1                 5.5e-15   1.7e-14   1.2e-15   2.2e-16 HH   HH     137.842
+   [ok] closure bench-lagrange-e0.5-m1_1_1 (limit 3e-08)
+   [ok] energy bench-lagrange-e0.5-m1_1_1 
+   [ok] verdict bench-lagrange-e0.5-m1_1_1 computed HH, expected HH
+   bench-lagrange-e0.8-m1_0.01_0.001          1.7e-13   1.4e-12   1.3e-15   0.0e+00 EH   EH     52.8702
+   [ok] closure bench-lagrange-e0.8-m1_0.01_0.001 (limit 1e-08)
+   [ok] energy bench-lagrange-e0.8-m1_0.01_0.001 
+   [ok] verdict bench-lagrange-e0.8-m1_0.01_0.001 computed EH, expected EH
+   bench-euler-e0-mid1-m1_1_1                 3.3e-15   4.1e-15   7.1e-16   8.9e-16 EH   EH     58978.4
+   [ok] closure bench-euler-e0-mid1-m1_1_1 (limit 1e-05)
+   [ok] energy bench-euler-e0-mid1-m1_1_1 
+   [ok] verdict bench-euler-e0-mid1-m1_1_1 computed EH, expected EH
+   bench-euler-e0-mid1-m3_4_5                 1.9e-12   9.6e-12   0.0e+00   3.6e-15 EH   EH     52353.1
+   [ok] closure bench-euler-e0-mid1-m3_4_5 (limit 1e-05)
+   [ok] energy bench-euler-e0-mid1-m3_4_5 
+   [ok] verdict bench-euler-e0-mid1-m3_4_5 computed EH, expected EH
+   bench-euler-e0-mid0-m3_4_5                 1.5e-11   7.7e-11   2.0e-16   3.6e-15 EH   EH     320484
+   [ok] closure bench-euler-e0-mid0-m3_4_5 (limit 6e-05)
+   [ok] energy bench-euler-e0-mid0-m3_4_5 
+   [ok] verdict bench-euler-e0-mid0-m3_4_5 computed EH, expected EH
+   bench-euler-e0-mid1-m1_0.001_0.01          3.3e-09   8.8e-09   1.8e-16   3.5e-18 EH   EH     5.39299e+07
+   [ok] closure bench-euler-e0-mid1-m1_0.001_0.01 (limit 1e-02)
+   [ok] energy bench-euler-e0-mid1-m1_0.001_0.01 
+   [ok] verdict bench-euler-e0-mid1-m1_0.001_0.01 computed EH, expected EH
+   bench-euler-e0.3-mid2-m1_2_3               5.6e-13   3.2e-12   7.6e-16   1.8e-15 EH   EH or  5052.82
+   [ok] closure bench-euler-e0.3-mid2-m1_2_3 (limit 1e-06)
+   [ok] energy bench-euler-e0.3-mid2-m1_2_3 
+   [ok] verdict bench-euler-e0.3-mid2-m1_2_3 computed EH, expected EH or HH
+   bench-figure8-simo                         3.0e-08   3.9e-08   1.7e-15   1.0e-17 EE   EE     1
+   [ok] closure bench-figure8-simo (limit 5e-07; 8-digit literature values)
+   [ok] energy bench-figure8-simo 
+   [ok] verdict bench-figure8-simo computed EE, expected EE
+   bench-figure8-refined                      1.3e-15   1.7e-15   5.2e-16   2.3e-17 EE   EE     1
+   [ok] closure bench-figure8-refined (limit 2e-10)
+   [ok] energy bench-figure8-refined 
+   [ok] verdict bench-figure8-refined computed EE, expected EE
+   bench-hier-pro-ratio5-m1_1_0.01            2.2e-15   1.3e-15   2.2e-16   0.0e+00 EE   EE     1
+   [ok] closure bench-hier-pro-ratio5-m1_1_0.01 (limit 2e-10)
+   [ok] energy bench-hier-pro-ratio5-m1_1_0.01 
+   [ok] verdict bench-hier-pro-ratio5-m1_1_0.01 computed EE, expected EE
+   bench-hier-retro-ratio5-m1_1_0.01          3.1e-15   3.0e-15   2.2e-16   1.1e-16 EE   EE     1
+   [ok] closure bench-hier-retro-ratio5-m1_1_0.01 (limit 2e-10)
+   [ok] energy bench-hier-retro-ratio5-m1_1_0.01 
+   [ok] verdict bench-hier-retro-ratio5-m1_1_0.01 computed EE, expected EE
+   bench-hier-pro-ratio8-m1_0.5_0.1           2.1e-15   1.8e-15   0.0e+00   2.2e-16 EE   EE     1
+   [ok] closure bench-hier-pro-ratio8-m1_0.5_0.1 (limit 2e-10)
+   [ok] energy bench-hier-pro-ratio8-m1_0.5_0.1 
+   [ok] verdict bench-hier-pro-ratio8-m1_0.5_0.1 computed EE, expected EE
+   bench-hier-pro-ratio10-m1_1_1              8.0e-15   9.8e-15   5.6e-16   8.9e-16 EE   EE     1
+   [ok] closure bench-hier-pro-ratio10-m1_1_1 (limit 2e-10)
+   [ok] energy bench-hier-pro-ratio10-m1_1_1 
+   [ok] verdict bench-hier-pro-ratio10-m1_1_1 computed EE, expected EE
+
+B. circular Lagrange: multipliers against Routh's closed form exp(2 pi s), s^2 = (-1 +- sqrt(1 - beta)) / 2
+   [ok] Routh formula bench-lagrange-e0-m1_0.01_0.001 beta=0.290836 rel.err=5.3e-14
+   [ok] Routh formula bench-lagrange-e0-m1_0.02_0.01 beta=0.768593 rel.err=1.5e-14
+   [ok] Routh formula bench-lagrange-e0-m1_0.03_0.01 beta=1.006010 rel.err=9.5e-14
+   [ok] Routh formula bench-lagrange-e0-m1_1_1 beta=9.000000 rel.err=9.0e-15
+   [ok] Routh formula bench-lagrange-e0-m3_4_5 beta=8.812500 rel.err=1.0e-14
+
+C. Routh boundary: scan of beta across 1 for two mass shapes (e = 0)
+   shape two_equal_small
+   beta      masses                               max|mu|-1     predicted     stable
+   0.90000   (1, 0.01771150, 0.01771150)          -7.3275e-15   0.0000e+00    True
+   [ok] Routh scan two_equal_small beta=0.9 
+   0.99000   (1, 0.01960716, 0.01960716)          3.4861e-14    0.0000e+00    True
+   [ok] Routh scan two_equal_small beta=0.99 
+   0.99900   (1, 0.01979808, 0.01979808)          1.9762e-14    0.0000e+00    True
+   [ok] Routh scan two_equal_small beta=0.999 
+   0.99990   (1, 0.01981719, 0.01981719)          2.8089e-13    0.0000e+00    True
+   [ok] Routh scan two_equal_small beta=0.9999 
+   0.99999   (1, 0.01981910, 0.01981910)          2.3404e-13    0.0000e+00    True
+   [ok] Routh scan two_equal_small beta=0.99999 
+   1.00001   (1, 0.01981952, 0.01981952)          7.0495e-03    7.0495e-03    False
+   [ok] Routh scan two_equal_small beta=1.00001 
+   [ok] Routh growth two_equal_small beta=1.00001 |diff|=1.1e-12
+   1.00010   (1, 0.01982143, 0.01982143)          2.2463e-02    2.2463e-02    False
+   [ok] Routh scan two_equal_small beta=1.0001 
+   [ok] Routh growth two_equal_small beta=1.0001 |diff|=7.7e-13
+   1.00100   (1, 0.01984054, 0.01984054)          7.2765e-02    7.2765e-02    False
+   [ok] Routh scan two_equal_small beta=1.001 
+   [ok] Routh growth two_equal_small beta=1.001 |diff|=1.7e-13
+   1.01000   (1, 0.02003176, 0.02003176)          2.4841e-01    2.4841e-01    False
+   [ok] Routh scan two_equal_small beta=1.01 
+   [ok] Routh growth two_equal_small beta=1.01 |diff|=1.4e-13
+   1.10000   (1, 0.02195773, 0.02195773)          1.0018e+00    1.0018e+00    False
+   [ok] Routh scan two_equal_small beta=1.1 
+   [ok] Routh growth two_equal_small beta=1.1 |diff|=3.6e-15
+   numerical critical beta (bisection, threshold max|mu|-1 < 1e-05): 1.000000000020
+   masses at beta = 1 exactly: (1, 0.019819309683, 0.019819309683)
+   [ok] Routh critical beta two_equal_small beta_c - 1 = 2.03e-11
+   shape restricted_like
+   beta      masses                               max|mu|-1     predicted     stable
+   0.90000   (1, 0.03539258, 0.00035393)          -1.4433e-15   0.0000e+00    True
+   [ok] Routh scan restricted_like beta=0.9 
+   0.99000   (1, 0.03922162, 0.00039222)          1.2212e-14    0.0000e+00    True
+   [ok] Routh scan restricted_like beta=0.99 
+   0.99900   (1, 0.03960773, 0.00039608)          6.6613e-15    0.0000e+00    True
+   [ok] Routh scan restricted_like beta=0.999 
+   0.99990   (1, 0.03964637, 0.00039646)          6.4593e-13    0.0000e+00    True
+   [ok] Routh scan restricted_like beta=0.9999 
+   0.99999   (1, 0.03965024, 0.00039650)          7.5850e-13    0.0000e+00    True
+   [ok] Routh scan restricted_like beta=0.99999 
+   1.00001   (1, 0.03965109, 0.00039651)          7.0495e-03    7.0495e-03    False
+   [ok] Routh scan restricted_like beta=1.00001 
+   [ok] Routh growth restricted_like beta=1.00001 |diff|=1.5e-12
+   1.00010   (1, 0.03965496, 0.00039655)          2.2463e-02    2.2463e-02    False
+   [ok] Routh scan restricted_like beta=1.0001 
+   [ok] Routh growth restricted_like beta=1.0001 |diff|=4.0e-12
+   1.00100   (1, 0.03969361, 0.00039694)          7.2765e-02    7.2765e-02    False
+   [ok] Routh scan restricted_like beta=1.001 
+   [ok] Routh growth restricted_like beta=1.001 |diff|=2.6e-13
+   1.01000   (1, 0.04008044, 0.00040080)          2.4841e-01    2.4841e-01    False
+   [ok] Routh scan restricted_like beta=1.01 
+   [ok] Routh growth restricted_like beta=1.01 |diff|=6.7e-13
+   1.10000   (1, 0.04398149, 0.00043981)          1.0018e+00    1.0018e+00    False
+   [ok] Routh scan restricted_like beta=1.1 
+   [ok] Routh growth restricted_like beta=1.1 |diff|=4.0e-14
+   numerical critical beta (bisection, threshold max|mu|-1 < 1e-05): 1.000000000020
+   masses at beta = 1 exactly: (1, 0.039650664897, 0.000396506649)
+   [ok] Routh critical beta restricted_like beta_c - 1 = 2.03e-11
+
+D. elliptic Lagrange
+   D1. full three-body variational equations against the 4-D essential system
+   [ok] essential vs full m=[1.0, 0.01, 0.001] e=0.3 beta=0.29084 class EE/EE rel.err=1.8e-12
+   [ok] essential vs full m=[1.0, 0.02, 0.008] e=0.1 beta=0.71947 class EH/EH rel.err=2.6e-13
+   [ok] essential vs full m=[1.0, 0.03, 0.012] e=0.2 beta=1.05338 class EE/EE rel.err=1.0e-12
+   [ok] essential vs full m=[1.0, 1.0, 1.0] e=0.5 beta=9.00000 class HH/HH rel.err=6.8e-13
+   [ok] essential vs full m=[1.0, 0.01, 0.001] e=0.8 beta=0.29084 class EH/EH rel.err=1.0e-11
+   [ok] essential vs full m=(1.0, 0.5, 0.25) e=0.4 beta=7.71429 class CS/CS rel.err=2.8e-13
+   [ok] essential vs full m=(1.0, 0.02, 0.01) e=0.6 beta=0.76859 class EH/EH rel.err=1.9e-12
+   [ok] essential vs full m=(2.0, 0.05, 0.03) e=0.05 beta=1.00788 class CS/CS rel.err=6.6e-13
+   [ok] essential vs full m=(1.0, 0.04, 0.0004) e=0.3 beta=1.00813 class EH/EH rel.err=7.1e-13
+   [ok] essential vs full m=(1.0, 0.035, 0.02) e=0.31 beta=1.35118 class CS/CS rel.err=4.8e-13
+   D2. chart of the boundary curves (COMPUTED HERE from the essential system)
+   e      beta_s           beta_m           beta_k           stable windows (EE)
+   0.05   0.6790112929     0.8224702289     1.0050070357     (0, 0.679011) and (0.822470, 1.005007)
+   [ok] chart pattern e=0.05 EE | EH | EE | CS beyond beta_k
+   0.1    0.6099528959     0.8959387833     1.0201127835     (0, 0.609953) and (0.895939, 1.020113)
+   [ok] chart pattern e=0.1 EE | EH | EE | CS beyond beta_k
+   0.15   0.5432416067     0.9698843438     1.0455727942     (0, 0.543242) and (0.969884, 1.045573)
+   [ok] chart pattern e=0.15 EE | EH | EE | CS beyond beta_k
+   0.2    0.4792635791     1.0437421357     1.0818185994     (0, 0.479264) and (1.043742, 1.081819)
+   [ok] chart pattern e=0.2 EE | EH | EE | CS beyond beta_k
+   0.25   0.4183747560     1.1168965156     1.1294668194     (0, 0.418375) and (1.116897, 1.129467)
+   [ok] chart pattern e=0.25 EE | EH | EE | CS beyond beta_k
+   0.3    0.3609004978     1.1886708027     1.1893333903     (0, 0.360900) and (1.188671, 1.189333)
+   [ok] chart pattern e=0.3 EE | EH | EE | CS beyond beta_k
+   0.35   0.3071344781     1.2583133541     1.2583133541     (0, 0.307134) and none
+   [ok] chart pattern e=0.35 EE | EH | - | CS beyond beta_k
+   0.4    0.2573368904     1.3249783650     1.3249783650     (0, 0.257337) and none
+   [ok] chart pattern e=0.4 EE | EH | - | HH beyond beta_k
+   0.5    0.1705048968     1.4453492115     1.4453492115     (0, 0.170505) and none
+   [ok] chart pattern e=0.5 EE | EH | - | HH beyond beta_k
+   0.6    0.1017051621     1.5397712350     1.5397712350     (0, 0.101705) and none
+   [ok] chart pattern e=0.6 EE | EH | - | HH beyond beta_k
+   0.7    0.0514671151     1.5930033711     1.5930033711     (0, 0.051467) and none
+   [ok] chart pattern e=0.7 EE | EH | - | HH beyond beta_k
+   0.8    0.0193383134     1.5776468576     1.5776468576     (0, 0.019338) and none
+   [ok] chart pattern e=0.8 EE | EH | - | HH beyond beta_k
+   0.9    0.0035272474     1.4265468081     1.4265468081     (0, 0.003527) and none
+   [ok] chart pattern e=0.9 EE | EH | - | HH beyond beta_k
+   D3. slopes of the period-doubling curves at (3/4, 0)
+   e=0.004  (beta_s-3/4)/e=-1.434943 (beta_m-3/4)/e=1.437318 half-width/e=1.4361307
+   e=0.002  (beta_s-3/4)/e=-1.435544 (beta_m-3/4)/e=1.436732 half-width/e=1.4361382
+   e=0.001  (beta_s-3/4)/e=-1.435843 (beta_m-3/4)/e=1.436437 half-width/e=1.4361400
+   extrapolated half-width/e = 1.4361407; sqrt(33)/4 = 1.4361407 (Hu-Long-Sun); 0.4903895 (Martinez-Sama-Simo preprint eq. 60)
+   [ok] tongue slope equals sqrt(33)/4 diff=1.0e-12
+   D4. Krein-collision curve near (1, 0): (beta_k(e) - 1) / e^2
+   e=0.02  beta_k=1.0008001800 (beta_k-1)/e^2=2.000450
+   e=0.04  beta_k=1.0032028812 (beta_k-1)/e^2=2.001801
+   e=0.08  beta_k=1.0128461541 (beta_k-1)/e^2=2.007212
+   [ok] Krein curve leaves (1,0) quadratically to the right 
+   D5. point where four domains meet (double multiplier -1: A = -4, B = 6)
+   computed (beta, e) = (1.209132, 0.314507); residual 3.2e-14; published approx. (1.2091, 0.3145)
+   [ok] four-domain point 
+   D7. closed-form collision locus beta = 5 + e^2 -+ 2 sqrt(2 (1-e^2)(2+e^2)) (Wang & Zhou 2026 preprint)
+   e=0     branch -1 beta=1.0000000000 |disc|/A^2=6.0e-14  class below/above: EE / CS
+   e=0     branch +1 beta=9.0000000000 |disc|/A^2=0.0e+00  class below/above: CS / None
+   e=0.05  branch -1 beta=1.0050070357 |disc|/A^2=2.2e-12  class below/above: EE / CS
+   e=0.05  branch +1 beta=8.9999929643 |disc|/A^2=1.2e-16  class below/above: CS / None
+   e=0.1   branch -1 beta=1.0201127835 |disc|/A^2=2.8e-12  class below/above: EE / CS
+   e=0.1   branch +1 beta=8.9998872165 |disc|/A^2=1.2e-16  class below/above: CS / None
+   e=0.2   branch -1 beta=1.0818185994 |disc|/A^2=1.9e-12  class below/above: EE / CS
+   e=0.2   branch +1 beta=8.9981814006 |disc|/A^2=2.2e-16  class below/above: CS / None
+   e=0.3   branch -1 beta=1.1893333903 |disc|/A^2=8.1e-13  class below/above: EH / CS
+   e=0.3   branch +1 beta=8.9906666097 |disc|/A^2=7.4e-16  class below/above: CS / None
+   e=0.4   branch -1 beta=1.3501181121 |disc|/A^2=5.7e-13  class below/above: HH / CS
+   e=0.4   branch +1 beta=8.9698818879 |disc|/A^2=2.3e-15  class below/above: CS / HH
+   e=0.6   branch -1 beta=1.8839102428 |disc|/A^2=3.1e-13  class below/above: HH / CS
+   e=0.6   branch +1 beta=8.8360897572 |disc|/A^2=4.8e-15  class below/above: CS / HH
+   e=0.8   branch -1 beta=2.8826099297 |disc|/A^2=5.3e-13  class below/above: HH / CS
+   e=0.8   branch +1 beta=8.3973900703 |disc|/A^2=3.2e-15  class below/above: CS / HH
+   e=0.9   branch -1 beta=3.7433118281 |disc|/A^2=9.1e-13  class below/above: HH / CS
+   e=0.9   branch +1 beta=7.8766881719 |disc|/A^2=3.4e-14  class below/above: CS / HH
+   [ok] collision locus formula: discriminant vanishes on both branches max relative discriminant 2.8e-12
+   [ok] beta_k(e) equals the lower branch of the formula while the second stable window exists max difference 8.2e-14 over 6 eccentricities
+   [ok] four-domain point lies on the formula difference 7.1e-14
+   D6. boundaries re-checked with the full three-body equations (e = 0.2)
+   [ok] full 3-body across beta_s (two_equal_small) beta=0.47726 class EE
+   [ok] full 3-body across beta_s (two_equal_small) beta=0.48126 class EH
+   [ok] full 3-body across beta_s (restricted_like) beta=0.47726 class EE
+   [ok] full 3-body across beta_s (restricted_like) beta=0.48126 class EH
+   [ok] full 3-body across beta_m (two_equal_small) beta=1.04174 class EH
+   [ok] full 3-body across beta_m (two_equal_small) beta=1.04574 class EE
+   [ok] full 3-body across beta_m (restricted_like) beta=1.04174 class EH
+   [ok] full 3-body across beta_m (restricted_like) beta=1.04574 class EE
+   [ok] full 3-body across beta_k (two_equal_small) beta=1.07982 class EE
+   [ok] full 3-body across beta_k (two_equal_small) beta=1.08382 class CS
+   [ok] full 3-body across beta_k (restricted_like) beta=1.07982 class EE
+   [ok] full 3-body across beta_k (restricted_like) beta=1.08382 class CS
+
+E. Euler collinear solutions
+   [ok] quintic equals the central-configuration condition (sympy) numerator = -(rho + 1) * quintic, residual 0
+   [ok] Euler lambda consistency bench-euler-e0-mid1-m1_1_1 
+   [ok] Euler multipliers bench-euler-e0-mid1-m1_1_1 beta=1.400000 class=EH rel.err=5.1e-12 (closed form)
+   [ok] Euler lambda consistency bench-euler-e0-mid1-m3_4_5 
+   [ok] Euler multipliers bench-euler-e0-mid1-m3_4_5 beta=1.367686 class=EH rel.err=1.3e-11 (closed form)
+   [ok] Euler lambda consistency bench-euler-e0-mid0-m3_4_5 
+   [ok] Euler multipliers bench-euler-e0-mid0-m3_4_5 beta=1.899317 class=EH rel.err=2.8e-11 (closed form)
+   [ok] Euler lambda consistency bench-euler-e0-mid1-m1_0.001_0.01 
+   [ok] Euler multipliers bench-euler-e0-mid1-m1_0.001_0.01 beta=3.864401 class=EH rel.err=2.5e-08 (closed form)
+   [ok] Euler lambda consistency bench-euler-e0.3-mid2-m1_2_3 
+   [ok] Euler multipliers bench-euler-e0.3-mid2-m1_2_3 beta=0.754982 class=EH rel.err=2.2e-12 (Zhou-Long essential system)
+   [ok] closed-form Euler exponent is real and positive for 2000 random mass triples min Re s / omega = 1.551e-02
+
+F. figure-eight
+   literature values (8 digits): closure 3.01e-08 (position), 3.90e-08 (velocity)
+   refined: x1=0.9700043566471243 y1=-0.24308753046758408 v3x=-0.9324073706993297 v3y=-0.8647314620091359 (T=6.32591398 held), closure 3.2e-15
+   [ok] refined starting values agree with the 8-digit literature values max shift 3.35e-09
+   [ok] stored figure8_refined.json reproduces max difference 0.0e+00
+   multipliers: -0.29759666751871-0.95469169027584i, -0.29759666751871+0.95469169027584i, 0.99859998209203-0.05289684079207i, 0.99859998209203+0.05289684079207i
+   rotation numbers nu1=0.008422724708133 nu2=0.298092529004749
+   Simo 2002:       nu1=0.008422724708131 nu2=0.298092529004750
+   [ok] figure-eight class EE (all multipliers on the unit circle) max||mu|-1|=1.2e-14
+   [ok] nu1 equals Simo's value diff=1.6e-15
+   [ok] nu2 equals Simo's value diff=-6.7e-16
+   [ok] multipliers equal Kapela & Simo's rigorous enclosures max diff=1.4e-14
+   nearest resonance k1 nu1 + k2 nu2 = integer with |k| <= 4: k=[1, 0], distance 0.0084
+   stability window in m3 (m1 = m2 = 1, period held at T; symmetric form)
+   lower end (slow multiplier pair reaches +1; the family continues, unstable):
+      m3/m1 = 0.999879110 -> total mass 1: m3 = 0.33330647, dnu = -2.3266e-05 ; Simo: m3 = 0.33330654, dnu = -2.32e-05
+   upper end (fold of the family; Newton stops converging beyond it):
+      last converged stable m3/m1 = 1.000040300 (rho_slow = 1.99998512), fold from sqrt-fit = 1.000040301
+      -> total mass 1: dnu between 7.7557e-06 and 7.7558e-06 ; Simo: dnu = +0.77e-05
+   [ok] lower end of the stable mass window agrees with Simo (dnu_- = -2.32e-5, 3 digits) computed dnu = -2.3266e-05, difference -6.6e-08
+   [ok] upper end of the stable mass window agrees with Simo (dnu_+ = 0.77e-5, 2 digits) computed dnu = 7.7558e-06, difference 5.6e-08
+
+G. hierarchical orbits (circular binary + distant third body)
+   bench-hier-pro-ratio5-m1_1_0.01      closure refined 2.2e-15 (two-body estimate 5.6e-03)  class EE  nu=['0.098175', '0.098893']
+   [ok] hierarchical stable bench-hier-pro-ratio5-m1_1_0.01 max||mu|-1|=7.5e-15
+   bench-hier-retro-ratio5-m1_1_0.01    closure refined 3.1e-15 (two-body estimate 5.7e-03)  class EE  nu=['0.081953', '0.082609']
+   [ok] hierarchical stable bench-hier-retro-ratio5-m1_1_0.01 max||mu|-1|=1.1e-15
+   bench-hier-pro-ratio8-m1_0.5_0.1     closure refined 2.1e-15 (two-body estimate 9.8e-04)  class EE  nu=['0.047770', '0.047792']
+   [ok] hierarchical stable bench-hier-pro-ratio8-m1_0.5_0.1 max||mu|-1|=1.1e-15
+   bench-hier-pro-ratio10-m1_1_1        closure refined 9.8e-15 (two-body estimate 3.0e-03)  class EE  nu=['0.039922', '0.040296']
+   [ok] hierarchical stable bench-hier-pro-ratio10-m1_1_1 max||mu|-1|=3.1e-15
+
+21 records; 0 failed checks; 59.5 s; wrote validation.json and benchmarks.json

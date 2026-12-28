@@ -1,0 +1,37 @@
+Experiment 117 (the normal-form cap as a defined quantity). DEVELOPMENT PHASE; nothing here is frozen.
+
+Written 26 December 2026, about 04:12 GMT, BEFORE any score of any form of the normal-form cap was
+computed in this experiment (step 5, c05_scores.py, had not been run; results/117_validity_cap/
+held only section files of step 1). What was known at this time: the coordinator's exploratory
+numbers of LOGBOOK entry 16, and three findings of trial runs on a few orbits:
+  - h3_max changes with the starting phase of the record (factor 5 to 18 over five phases on four
+    Lagrange orbits);
+  - h3_max changes with the numbering of the bodies in the chart of rfi.normal_form (factor 10 to
+    17 on two Lagrange orbits) and, for some catalogue orbits, with the unit of length;
+  - h3_max of a record of three circuits equals that of one circuit (two orbits of R3).
+
+Forms to be scored (and no other):
+  N3        1 / sqrt(h3_max kappa_exact), stored values (record's start, chart of rfi.normal_form)
+  N2        1 / (h2_max sqrt(kappa_exact)), stored values
+  N23       min(N2, N3), the form of score S3
+  N3c       cloud form at the record's start (ray's own mode amplitudes, monomial by monomial,
+            largest term over the Euclidean size of the linear part)
+  forced by the checks of the starting phase and of the numbering of the bodies:
+  N3_worst  h3_max in the chart of the neighbour draw (section orthogonal in the scale-free norm),
+            largest over 16 sections equally spaced in the stretched time
+  N3_typ    the same chart, the value that sections of time weight 1/2 reach or exceed
+One diagnostic row, not a variant: N3 at the record's start in the chart of the neighbour draw.
+
+Order of the criteria for the recommended form:
+  1. It must be a property of the orbit: unchanged (within 10 %) under the starting phase of the
+     record, the numbering of the bodies, the units, the integrator tolerance, and a record of
+     several circuits. A form that fails this is not recommended, whatever its score.
+  2. Of N3_worst and N3_typ: N3_worst is the principled one (the series must hold at every section
+     the motion passes) and is preferred if it is converged in the number of sections (16 against
+     64 within 10 % for at least 9 of 10 orbits checked); otherwise N3_typ.
+  3. The coordinator's rule: not set aside on a catalogue set (share of near pairs right lowered
+     by more than 0.02).
+  4. Only then the scores on the Lagrange scoring half. If the form chosen by 1 to 3 scores worse
+     than a record-level form, that is reported as it is and the choice is not changed.
+The constant of each form: median x = 0 on the 24 orbits of the tuning half (the rule of
+experiments 113 and 115).

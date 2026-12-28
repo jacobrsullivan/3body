@@ -1,0 +1,9 @@
+DEVELOPMENT PHASE (26 December 2026, before the round-3 freeze): output of the pre-freeze trial of the test-run path; development orbits only; nothing here is a test result.
+......s.....................................................ssssssssssss [ 51%]
+s..................................................................      [100%]
+=========================== short test summary info ============================
+SKIPPED [1] experiments/110_round3_test/test_r3_pipeline.py:190: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [6] experiments/110_round3_test/test_r3_ext.py:460: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [6] experiments/110_round3_test/test_r3_ext.py:492: a round-3 manifest exists: this test of the time before the freeze no longer applies
+SKIPPED [1] experiments/110_round3_test/test_r3_ext.py:515: a round-3 manifest exists: this test of the time before the freeze no longer applies
+125 passed, 14 skipped in 60.36s (0:01:00)

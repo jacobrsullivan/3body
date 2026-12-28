@@ -1,0 +1,1180 @@
+{
+ "status": "DEVELOPMENT PHASE: trial of the test-run path on development orbits against the rehearsal on record; not a test result",
+ "trial": "/private/tmp/claude-501/s/728465154207/scratchpad/prefreeze-testpath/mirrorX/results/110_round3_test/test_run",
+ "rehearsal": "/Users/bob/Developer/3body/wp1-wp4-demo-v1/investigations/rf-influence-v1/results/110_round3_test/rehearsal_dev_v3",
+ "sets": {
+  "A": {
+   "rehearsal_set": "dev_opened",
+   "neighbours_per_rung": "32 in the trial, 4 in the rehearsal",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     3,
+     3
+    ],
+    "columns": [
+     119,
+     119
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 3,
+    "rehearsal": 3,
+    "ids_in_both": 3,
+    "equal_outside_timing": 3,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 3,
+    "rehearsal": 3,
+    "ids_in_both": 3,
+    "equal_outside_timing": 3,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 3,
+    "rehearsal": 3,
+    "ids_in_both": 3,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 864,
+    "rehearsal": 108,
+    "ids_in_both": 108,
+    "equal_outside_timing": 108,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 756,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 108,
+    "rehearsal": 27,
+    "ids_in_both": 27,
+    "equal_outside_timing": 27,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 81,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     3,
+     3
+    ],
+    "columns": [
+     167,
+     167
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "n_neighbours_expected",
+     "n_neighbours_found",
+     "n_r00",
+     "n_r01",
+     "n_r02",
+     "n_r03",
+     "n_r04",
+     "n_r05",
+     "n_r06",
+     "n_r07",
+     "n_r08",
+     "rho50_off_final",
+     "rho50_off_half",
+     "rho50_v2_final",
+     "rho50_v2_half",
+     "share_off_final_r01",
+     "share_off_final_r02",
+     "share_off_final_r03",
+     "share_off_final_r04",
+     "share_off_final_r05",
+     "share_v2_final_r01",
+     "share_v2_final_r02",
+     "share_v2_final_r03",
+     "share_v2_final_r04",
+     "share_v2_final_r05",
+     "share_v2_half_r01",
+     "share_v2_half_r02",
+     "share_v2_half_r03",
+     "share_v2_half_r04",
+     "share_v2_half_r05"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     54,
+     54
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "level_shift_median",
+     "n",
+     "n_chaotic",
+     "n_close",
+     "n_escape",
+     "n_regular_near",
+     "n_regular_off",
+     "n_regular_v2",
+     "share_off",
+     "share_v2"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/n_neighbours_per_rung",
+     "/recheck/neighbours_matched",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_A.json",
+    "rehearsal_file": "r3_analysis_A.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/counts/neighbours_in_scope",
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/planned_neighbours_per_rung[]",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  },
+  "D": {
+   "rehearsal_set": "dev_R3",
+   "neighbours_per_rung": "32 in the trial, 4 in the rehearsal",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     2,
+     2
+    ],
+    "columns": [
+     121,
+     121
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 4,
+    "rehearsal": 4,
+    "ids_in_both": 4,
+    "equal_outside_timing": 4,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 4,
+    "rehearsal": 4,
+    "ids_in_both": 4,
+    "equal_outside_timing": 4,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 4,
+    "rehearsal": 4,
+    "ids_in_both": 4,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 576,
+    "rehearsal": 72,
+    "ids_in_both": 72,
+    "equal_outside_timing": 72,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 504,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "neighbours_long.jsonl": {
+    "file": "neighbours_long.jsonl",
+    "trial": 288,
+    "rehearsal": 36,
+    "ids_in_both": 36,
+    "equal_outside_timing": 36,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 252,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 72,
+    "rehearsal": 18,
+    "ids_in_both": 18,
+    "equal_outside_timing": 18,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 54,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "second_plan.json": {
+    "file": "second_plan.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/set"
+    ]
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     2,
+     2
+    ],
+    "columns": [
+     210,
+     210
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "n_neighbours_expected",
+     "n_neighbours_found",
+     "n_neighbours_found_long",
+     "n_r00",
+     "n_r01",
+     "n_r02",
+     "n_r03",
+     "n_r04",
+     "n_r05",
+     "n_r06",
+     "n_r07",
+     "n_r08",
+     "rho50_code_off_final",
+     "rho50_code_off_half",
+     "rho50_code_v2_final",
+     "rho50_code_v2_half",
+     "rho50_off_final",
+     "rho50_off_half",
+     "rho50_v2_final",
+     "rho50_v2_half",
+     "share_off_final_r08",
+     "share_off_long_r08",
+     "share_v2_final_r08",
+     "share_v2_half_r08",
+     "share_v2_long_half_r08",
+     "share_v2_long_r08"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     54,
+     54
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "level_shift_median",
+     "n",
+     "n_chaotic",
+     "n_regular_near",
+     "n_regular_off",
+     "n_regular_v2",
+     "share_off",
+     "share_v2"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/n_neighbours_per_rung",
+     "/recheck/neighbours_matched",
+     "/rho50_code_counts_v2_final/0 (in one only)",
+     "/rho50_code_counts_v2_final/1",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_D.json",
+    "rehearsal_file": "r3_analysis_D.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/counts/in_scope_radius_above_ladder",
+     "/counts/in_scope_radius_inside_ladder",
+     "/counts/near_pairs_in_scope",
+     "/counts/neighbours_in_scope",
+     "/development_rehearsal (in one only)",
+     "/informative/share_radii_outside_ladder",
+     "/informative/why_not",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/planned_neighbours_per_rung[]",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": false
+   }
+  },
+  "C2": {
+   "rehearsal_set": "dev_R4",
+   "neighbours_per_rung": "32 in the trial, 4 in the rehearsal",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     2,
+     2
+    ],
+    "columns": [
+     118,
+     118
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 2,
+    "rehearsal": 2,
+    "ids_in_both": 2,
+    "equal_outside_timing": 2,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 2,
+    "rehearsal": 2,
+    "ids_in_both": 2,
+    "equal_outside_timing": 2,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 2,
+    "rehearsal": 2,
+    "ids_in_both": 2,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 576,
+    "rehearsal": 72,
+    "ids_in_both": 72,
+    "equal_outside_timing": 72,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 504,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 72,
+    "rehearsal": 18,
+    "ids_in_both": 18,
+    "equal_outside_timing": 18,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 54,
+    "verdict": "REHEARSAL IS A SUBSET, EQUAL"
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     2,
+     2
+    ],
+    "columns": [
+     166,
+     166
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "n_neighbours_expected",
+     "n_neighbours_found",
+     "n_r00",
+     "n_r01",
+     "n_r02",
+     "n_r03",
+     "n_r04",
+     "n_r05",
+     "n_r06",
+     "n_r07",
+     "n_r08",
+     "rho50_off_final",
+     "rho50_off_half",
+     "rho50_v2_final",
+     "rho50_v2_half",
+     "share_off_final_r04",
+     "share_off_final_r05",
+     "share_off_final_r06",
+     "share_off_final_r08",
+     "share_v2_final_r04",
+     "share_v2_final_r05",
+     "share_v2_final_r06",
+     "share_v2_final_r08",
+     "share_v2_half_r04",
+     "share_v2_half_r05",
+     "share_v2_half_r06",
+     "share_v2_half_r08"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     36,
+     36
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [
+     "level_shift_median",
+     "n",
+     "n_chaotic",
+     "n_close",
+     "n_escape",
+     "n_regular_near",
+     "n_regular_off",
+     "n_regular_v2",
+     "share_off",
+     "share_v2"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/n_neighbours_per_rung",
+     "/recheck/neighbours_matched",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_C2.json",
+    "rehearsal_file": "r3_analysis_C2.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/counts/near_pairs_in_scope_measured_yes",
+     "/counts/neighbours_in_scope",
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/planned_neighbours_per_rung[]",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  },
+  "L": {
+   "rehearsal_set": "dev_L",
+   "neighbours_per_rung": "32 in both",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     119,
+     119
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 8,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 8,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 8,
+    "rehearsal": 8,
+    "ids_in_both": 8,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 2496,
+    "rehearsal": 2496,
+    "ids_in_both": 2496,
+    "equal_outside_timing": 2496,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 312,
+    "rehearsal": 312,
+    "ids_in_both": 312,
+    "equal_outside_timing": 312,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     183,
+     183
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     156,
+     156
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_L.json",
+    "rehearsal_file": "r3_analysis_L.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  },
+  "H": {
+   "rehearsal_set": "dev_H",
+   "neighbours_per_rung": "32 in both",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     124,
+     124
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 6,
+    "rehearsal": 6,
+    "ids_in_both": 6,
+    "equal_outside_timing": 6,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 6,
+    "rehearsal": 6,
+    "ids_in_both": 6,
+    "equal_outside_timing": 6,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 6,
+    "rehearsal": 6,
+    "ids_in_both": 6,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 4224,
+    "rehearsal": 4224,
+    "ids_in_both": 4224,
+    "equal_outside_timing": 4224,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 528,
+    "rehearsal": 528,
+    "ids_in_both": 528,
+    "equal_outside_timing": 528,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     6,
+     6
+    ],
+    "columns": [
+     224,
+     224
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     264,
+     264
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_H.json",
+    "rehearsal_file": "r3_analysis_H.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  },
+  "U": {
+   "rehearsal_set": "dev_U",
+   "neighbours_per_rung": "32 in both",
+   "prep_rows_of_selected_orbits_sha256_equal": true,
+   "predictions.csv": {
+    "file": "predictions.csv",
+    "rows": [
+     4,
+     4
+    ],
+    "columns": [
+     127,
+     127
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "selection.json": {
+    "file": "selection.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/phase",
+     "/set",
+     "/set_info/set",
+     "/status"
+    ]
+   },
+   "labels.jsonl": {
+    "file": "labels.jsonl",
+    "trial": 5,
+    "rehearsal": 5,
+    "ids_in_both": 5,
+    "equal_outside_timing": 5,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "prep.jsonl": {
+    "file": "prep.jsonl",
+    "trial": 5,
+    "rehearsal": 5,
+    "ids_in_both": 5,
+    "equal_outside_timing": 5,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "predict.jsonl": {
+    "file": "predict.jsonl",
+    "trial": 5,
+    "rehearsal": 5,
+    "ids_in_both": 5,
+    "equal_outside_timing": 0,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "fields_that_differ": [
+     "/set"
+    ],
+    "verdict": "DIFFERENT"
+   },
+   "neighbours.jsonl": {
+    "file": "neighbours.jsonl",
+    "trial": 2816,
+    "rehearsal": 2816,
+    "ids_in_both": 2816,
+    "equal_outside_timing": 2816,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "neighbours_long.jsonl": {
+    "file": "neighbours_long.jsonl",
+    "trial": 416,
+    "rehearsal": 416,
+    "ids_in_both": 416,
+    "equal_outside_timing": 416,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "recheck_tol.jsonl": {
+    "file": "recheck_tol.jsonl",
+    "trial": 352,
+    "rehearsal": 352,
+    "ids_in_both": 352,
+    "equal_outside_timing": 352,
+    "rehearsal_ids_missing_in_trial": 0,
+    "trial_ids_not_in_rehearsal": 0,
+    "verdict": "EQUAL"
+   },
+   "second_plan.json": {
+    "file": "second_plan.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/set"
+    ]
+   },
+   "orbit_table.csv": {
+    "file": "orbit_table.csv",
+    "rows": [
+     4,
+     4
+    ],
+    "columns": [
+     270,
+     270
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "share_curves.csv": {
+    "file": "share_curves.csv",
+    "rows": [
+     202,
+     202
+    ],
+    "columns": [
+     20,
+     20
+    ],
+    "same_columns_in_same_order": true,
+    "bytes_equal": false,
+    "columns_that_differ_other_than_set": [],
+    "verdict": "EQUAL"
+   },
+   "tables_meta.json": {
+    "file": "tables_meta.json",
+    "bytes_equal": false,
+    "paths_that_differ": [
+     "/fixed_predictions/predictions_sha256",
+     "/fixed_predictions/seal",
+     "/fixed_predictions/selection_sha256",
+     "/freeze/manifest",
+     "/freeze/manifest_sha256 (in one only)",
+     "/freeze/n_files (in one only)",
+     "/freeze/note (in one only)",
+     "/freeze/phase",
+     "/set",
+     "/sha256/orbit_table.csv",
+     "/sha256/share_curves.csv",
+     "/status"
+    ]
+   },
+   "analysis": {
+    "trial_file": "r3_analysis_U.json",
+    "rehearsal_file": "r3_analysis_U.json",
+    "verdicts_trial": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_rehearsal": {
+     "set": "uninformative",
+     "orbit_level": null,
+     "horizon": null
+    },
+    "verdicts_equal": true,
+    "paths_that_differ": [
+     "/development_rehearsal (in one only)",
+     "/inputs/config",
+     "/inputs/config_sha256",
+     "/inputs/freeze/manifest",
+     "/inputs/freeze/manifest_sha256 (in one only)",
+     "/inputs/freeze/n_files (in one only)",
+     "/inputs/freeze/note (in one only)",
+     "/inputs/freeze/phase",
+     "/inputs/orbit_table_sha256",
+     "/inputs/phase",
+     "/inputs/predictions_sha256",
+     "/inputs/run_folder",
+     "/inputs/seal",
+     "/inputs/seal_given_on_the_command_line",
+     "/inputs/selection_sha256",
+     "/inputs/share_curves_sha256",
+     "/set_name_in_run",
+     "/verdict/sentence"
+    ],
+    "sentence_equal_after_removing_the_development_mark": true
+   }
+  }
+ }
+}

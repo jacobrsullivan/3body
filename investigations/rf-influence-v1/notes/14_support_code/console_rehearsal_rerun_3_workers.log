@@ -1,0 +1,125 @@
+DEVELOPMENT PHASE: red-team rerun of the rehearsal on development orbits (3 workers)
+=== dev_opened start 09:25:26
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_opened, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_opened
+STAGE 1 DONE, set dev_opened: {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 0, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 2}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 0, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {}, "K_values": {"1": 2}, "cpu_label_seconds": 0.22575699999999999, "cpu_prep_seconds": 6.533645, "cpu_predict_seconds": 2.938592, "predictions_sha256": "2e0c098b178260a09dc2728f023a454225fa248769f6b5b343bd5f9636b2a1f2", "selection_sha256": "ec2fcfe806a9ba3b4e5e4d1b1d138c529e72386ecdd3489348002b31f9d7e90b"}
+SHA-256 of predictions.csv (set dev_opened), recorded before any neighbour run: 2e0c098b178260a09dc2728f023a454225fa248769f6b5b343bd5f9636b2a1f2
+[09:25:35] STAGE 2 neighbour runs, set dev_opened: 2 orbits, 72 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 2e0c098b178260a09dc2728f023a454225fa248769f6b5b343bd5f9636b2a1f2
+STAGE 2 neighbour runs DONE, set dev_opened: {"measurement": "STAGE 2 neighbour runs", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 30, "close": 40, "escape": 2}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 146.79053499999998, "cpu_seconds_linear_excursions": 1.3967959999999966, "wall_seconds_now": 51.45237183570862, "workers": 3}
+[09:26:26] re-check at another tolerance, set dev_opened: 2 orbits, 18 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 2e0c098b178260a09dc2728f023a454225fa248769f6b5b343bd5f9636b2a1f2
+re-check at another tolerance DONE, set dev_opened: {"measurement": "re-check at another tolerance", "jobs": 18, "ran_now": 18, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 8, "close": 10}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 31.234031, "cpu_seconds_linear_excursions": 0.44524799999999765, "wall_seconds_now": 12.281976222991943, "workers": 3}
+STAGE 3a tables DONE, set dev_opened: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 18, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "0b35a01d339d77624600a28af91e87a9bf70388f809bdc818700b3f57463ddf6"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_opened
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_opened (design A): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_opened/analysis/r3_analysis_A.json and results/110_round3_test/redteam_code_rehearsal/dev_opened/analysis/r3_analysis_A.md
+real 73.18
+user 195.25
+sys 3.57
+=== dev_opened exit 0 end 09:26:39
+=== dev_R4 start 09:26:39
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_R4, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_R4
+STAGE 1 DONE, set dev_R4: {"n_candidates": 2, "n_walked": 2, "n_selected": 2, "selected_by_group": {"in_scope": 2}, "walked_by_group": {"in_scope": 2}, "quota_state": null, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 0, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 2}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 0, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {}, "K_values": {"1": 2}, "cpu_label_seconds": 0.12210499999999996, "cpu_prep_seconds": 3.0236989999999997, "cpu_predict_seconds": 3.523763, "predictions_sha256": "59b42651793913c6b0ca5d142ce5051f2af28dd801a273a10b0106be8e2d3330", "selection_sha256": "cd73c0a8ef0d37bba72ca0590a29e813c74b1667c3ef6638ca8304758d76b70d"}
+SHA-256 of predictions.csv (set dev_R4), recorded before any neighbour run: 59b42651793913c6b0ca5d142ce5051f2af28dd801a273a10b0106be8e2d3330
+[09:26:45] STAGE 2 neighbour runs, set dev_R4: 2 orbits, 72 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 59b42651793913c6b0ca5d142ce5051f2af28dd801a273a10b0106be8e2d3330
+STAGE 2 neighbour runs DONE, set dev_R4: {"measurement": "STAGE 2 neighbour runs", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 48, "close": 14, "escape": 10}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 68.07466200000002, "cpu_seconds_linear_excursions": 1.1978470000000063, "wall_seconds_now": 24.44605016708374, "workers": 3}
+[09:27:09] re-check at another tolerance, set dev_R4: 2 orbits, 18 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 59b42651793913c6b0ca5d142ce5051f2af28dd801a273a10b0106be8e2d3330
+re-check at another tolerance DONE, set dev_R4: {"measurement": "re-check at another tolerance", "jobs": 18, "ran_now": 18, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 13, "close": 5}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 15.256726, "cpu_seconds_linear_excursions": 0.3808180000000001, "wall_seconds_now": 6.413952589035034, "workers": 3}
+STAGE 3a tables DONE, set dev_R4: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"0": 2}, "recheck": {"neighbours_matched": 18, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "1104d706481d2a3dc71b2607498d7f09128a15a4b2a5547c08b1e50f683bd56a"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_R4
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_R4 (design C2): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_R4/analysis/r3_analysis_C2.json and results/110_round3_test/redteam_code_rehearsal/dev_R4/analysis/r3_analysis_C2.md
+real 36.79
+user 95.84
+sys 2.87
+=== dev_R4 exit 0 end 09:27:16
+=== dev_R3 start 09:27:16
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_R3, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_R3
+STAGE 1 DONE, set dev_R3: {"n_candidates": 8, "n_walked": 4, "n_selected": 2, "selected_by_group": {"short_horizon": 1, "in_scope": 1}, "walked_by_group": {"short_horizon": 2, "out_of_scope_other": 1, "in_scope": 1}, "quota_state": {"in_scope": {"wanted": 1, "taken": 1, "full": true, "search_limit": null}, "short_horizon": {"wanted": 1, "taken": 1, "full": true, "search_limit": null}}, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 2, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 2}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 0, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {}, "K_values": {"3": 2}, "cpu_label_seconds": 0.23860199999999993, "cpu_prep_seconds": 5.483853, "cpu_predict_seconds": 19.761776, "predictions_sha256": "90961706044a065fca7b2fdb36adb813d97f61e011c060a543a32df8de508c1f", "selection_sha256": "8f6db99db29c476d42261e96fb130b5ce1eb5840b58dd72d0155da7fcc51e74a"}
+SHA-256 of predictions.csv (set dev_R3), recorded before any neighbour run: 90961706044a065fca7b2fdb36adb813d97f61e011c060a543a32df8de508c1f
+[09:27:33] STAGE 2 neighbour runs, set dev_R3: 2 orbits, 72 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 90961706044a065fca7b2fdb36adb813d97f61e011c060a543a32df8de508c1f
+STAGE 2 neighbour runs DONE, set dev_R3: {"measurement": "STAGE 2 neighbour runs", "jobs": 72, "ran_now": 72, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 72}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 90.165483, "cpu_seconds_linear_excursions": 2.6354879999999863, "wall_seconds_now": 31.94520902633667, "workers": 3}
+[09:28:05] STAGE 2 second measurement (longer horizon), set dev_R3: 1 orbits, 36 jobs -> neighbours_long.jsonl (workers 3); predictions.csv SHA-256 90961706044a065fca7b2fdb36adb813d97f61e011c060a543a32df8de508c1f
+STAGE 2 second measurement (longer horizon) DONE, set dev_R3: {"measurement": "STAGE 2 second measurement (longer horizon)", "jobs": 36, "ran_now": 36, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 36}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 190.28303900000003, "cpu_seconds_linear_excursions": 4.693201000000009, "wall_seconds_now": 66.53412199020386, "workers": 3}
+[09:29:12] re-check at another tolerance, set dev_R3: 2 orbits, 18 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 90961706044a065fca7b2fdb36adb813d97f61e011c060a543a32df8de508c1f
+re-check at another tolerance DONE, set dev_R3: {"measurement": "re-check at another tolerance", "jobs": 18, "ran_now": 18, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 18}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 19.160753, "cpu_seconds_linear_excursions": 0.7669089999999998, "wall_seconds_now": 7.497433185577393, "workers": 3}
+STAGE 3a tables DONE, set dev_R3: {"n_orbits": 2, "n_complete": 2, "rho50_code_counts_v2_final": {"1": 2}, "recheck": {"neighbours_matched": 18, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "e6702437c40e9e285ae5e7b2a413f9f50d7440f78cbc941cc07bab5355cfaf52"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_R3
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_R3 (design D): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_R3/analysis/r3_analysis_D.json and results/110_round3_test/redteam_code_rehearsal/dev_R3/analysis/r3_analysis_D.md
+real 123.80
+user 327.51
+sys 16.85
+=== dev_R3 exit 0 end 09:29:20
+=== dev_L start 09:29:20
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_L, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_L
+STAGE 1 DONE, set dev_L: {"n_candidates": 8, "n_walked": 7, "n_selected": 6, "selected_by_group": {"linearly_unstable": 1, "in_scope": 5}, "walked_by_group": {"linearly_unstable": 2, "in_scope": 5}, "quota_state": {"in_scope": {"wanted": 5, "taken": 5, "full": true, "search_limit": null}, "linearly_unstable": {"wanted": 1, "taken": 1, "full": true, "search_limit": 2}}, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 0, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 1, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"not_regular": 1, "radius": 5}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 2, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {"beta_band": {"rest": 4, "0.08 to 0.12": 1}}, "K_values": {"None": 1, "1": 5}, "cpu_label_seconds": 0.33919900000000014, "cpu_prep_seconds": 6.308625, "cpu_predict_seconds": 16.364073, "predictions_sha256": "37ae516982edaf55624b7642cffe125209c0e036c58df3ccfaccfd4c8b40f8a4", "selection_sha256": "81669bb351f80ba8cadd3f9609e3f8d336e4742a44ef4db6fcbf5ec0f9a2b8c9"}
+SHA-256 of predictions.csv (set dev_L), recorded before any neighbour run: 37ae516982edaf55624b7642cffe125209c0e036c58df3ccfaccfd4c8b40f8a4
+[09:29:37] STAGE 2 neighbour runs, set dev_L: 6 orbits, 2496 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 37ae516982edaf55624b7642cffe125209c0e036c58df3ccfaccfd4c8b40f8a4
+  500/2496 done, 27 s
+  1000/2496 done, 67 s
+  1500/2496 done, 145 s
+  2000/2496 done, 209 s
+STAGE 2 neighbour runs DONE, set dev_L: {"measurement": "STAGE 2 neighbour runs", "jobs": 2496, "ran_now": 2496, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"close": 1078, "escape": 380, "completed": 1038}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 674.3571649999989, "cpu_seconds_linear_excursions": 44.91491199999982, "wall_seconds_now": 241.8775782585144, "workers": 3}
+[09:33:39] re-check at another tolerance, set dev_L: 6 orbits, 312 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 37ae516982edaf55624b7642cffe125209c0e036c58df3ccfaccfd4c8b40f8a4
+re-check at another tolerance DONE, set dev_L: {"measurement": "re-check at another tolerance", "jobs": 312, "ran_now": 312, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"close": 132, "escape": 51, "completed": 129}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 77.562331, "cpu_seconds_linear_excursions": 5.87472899999998, "wall_seconds_now": 28.607583045959473, "workers": 3}
+STAGE 3a tables DONE, set dev_L: {"n_orbits": 6, "n_complete": 6, "rho50_code_counts_v2_final": {"0": 5, "-1": 1}, "recheck": {"neighbours_matched": 312, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "65b5e6423734bdacac89799856822ceca002042ff856913059156843eb554441"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_L
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_L (design L): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_L/analysis/r3_analysis_L.json and results/110_round3_test/redteam_code_rehearsal/dev_L/analysis/r3_analysis_L.md
+real 288.04
+user 813.84
+sys 28.65
+=== dev_L exit 0 end 09:34:08
+=== dev_H start 09:34:08
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_H, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_H
+STAGE 1 DONE, set dev_H: {"n_candidates": 7, "n_walked": 6, "n_selected": 6, "selected_by_group": {"in_scope": 5, "linearly_unstable": 1}, "walked_by_group": {"in_scope": 5, "linearly_unstable": 1}, "quota_state": {"in_scope": {"wanted": 5, "taken": 5, "full": true, "search_limit": null}, "linearly_unstable": {"wanted": 16, "taken": 1, "full": false, "search_limit": 0}}, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 0, "in_scope_not_taken_quota_full": 0, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 5, "not_regular": 1}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 0, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {"X_band": {"2.5 to 4": 1, "4 to 8": 3, "1.5 to 2.5": 1}, "large_displacement": {"1": 4, "0": 1}}, "K_values": {"1": 5, "None": 1}, "cpu_label_seconds": 0.2616830000000002, "cpu_prep_seconds": 5.1859850000000005, "cpu_predict_seconds": 17.690585, "predictions_sha256": "2ad66bcf1b7658e654a5a24d5dab0f4245a8f824d510d890266e03586920c657", "selection_sha256": "35bda138db539bad5f4c24c9d9b90bfff99113f25e1c8896220b762de6f87748"}
+SHA-256 of predictions.csv (set dev_H), recorded before any neighbour run: 2ad66bcf1b7658e654a5a24d5dab0f4245a8f824d510d890266e03586920c657
+[09:34:20] STAGE 2 neighbour runs, set dev_H: 6 orbits, 4224 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 2ad66bcf1b7658e654a5a24d5dab0f4245a8f824d510d890266e03586920c657
+  500/4224 done, 110 s
+  1000/4224 done, 173 s
+  1500/4224 done, 266 s
+  2000/4224 done, 363 s
+  2500/4224 done, 377 s
+  3000/4224 done, 416 s
+  3500/4224 done, 520 s
+  4000/4224 done, 621 s
+STAGE 2 neighbour runs DONE, set dev_H: {"measurement": "STAGE 2 neighbour runs", "jobs": 4224, "ran_now": 4224, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 2827, "close": 1132, "escape": 265}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 1757.2267900000045, "cpu_seconds_linear_excursions": 146.3453899999981, "wall_seconds_now": 639.7214872837067, "workers": 3}
+[09:45:00] re-check at another tolerance, set dev_H: 6 orbits, 528 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 2ad66bcf1b7658e654a5a24d5dab0f4245a8f824d510d890266e03586920c657
+  500/528 done, 71 s
+re-check at another tolerance DONE, set dev_H: {"measurement": "re-check at another tolerance", "jobs": 528, "ran_now": 528, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 350, "close": 148, "escape": 30}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 198.11830100000012, "cpu_seconds_linear_excursions": 18.17375399999987, "wall_seconds_now": 73.29344415664673, "workers": 3}
+STAGE 3a tables DONE, set dev_H: {"n_orbits": 6, "n_complete": 6, "rho50_code_counts_v2_final": {"0": 5, "-1": 1}, "recheck": {"neighbours_matched": 528, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "77d6726eebd927a230575cfd6b73be9d8034078e57ae56e7f7a2ee31ad805a05"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_H
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_H (design H): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_H/analysis/r3_analysis_H.json and results/110_round3_test/redteam_code_rehearsal/dev_H/analysis/r3_analysis_H.md
+real 726.14
+user 2090.84
+sys 73.38
+=== dev_H exit 0 end 09:46:14
+=== dev_U start 09:46:14
+DEVELOPMENT PHASE (rehearsal on development orbits; nothing here is a test result): set dev_U, stage all, config config_rehearsal_redteam.json (cf17c28bb66b), workers 3 -> results/110_round3_test/redteam_code_rehearsal/dev_U
+STAGE 1 DONE, set dev_U: {"n_candidates": 7, "n_walked": 5, "n_selected": 4, "selected_by_group": {"in_scope": 3, "linearly_unstable": 1}, "walked_by_group": {"in_scope": 4, "linearly_unstable": 1}, "quota_state": {"in_scope": {"wanted": 3, "taken": 3, "full": true, "search_limit": null}, "linearly_unstable": {"wanted": 2, "taken": 1, "full": false, "search_limit": 5}}, "complete": true, "exhausted": false, "counted_not_measured": {"linearly_stable_out_of_scope": 0, "in_scope_not_taken_quota_full": 1, "linearly_unstable_not_taken_no_quota_or_quota_full": 0, "undecided": 0, "preparation_or_prediction_failed": 0}, "prediction_kinds": {"radius": 3, "not_regular": 1}, "P_abstains": 0, "P_infinite": 0, "PE_binds": 1, "km_disagree": 0, "verdict_differs_from_the_stored_label": 0, "counted_among_the_walked_orbits": {"K_and_m_disagree": 0, "P_abstains": 0, "every_candidate_abstains": 0, "preparation_or_prediction_failed": 0}, "strata_of_the_selected_in_scope_orbits": {"X_band": {"outside": 2, "4 to 5.5": 1}, "large_displacement": {"0": 2, "1": 1}}, "K_values": {"1": 3, "None": 1}, "cpu_label_seconds": 0.23950299999999997, "cpu_prep_seconds": 3.9975009999999997, "cpu_predict_seconds": 22.520293, "predictions_sha256": "558ec8b451807a6e85529923f19fdd937404e7c75e6eaf514642a626fdb410e9", "selection_sha256": "4a4cc834eeee742b0b351e93f341af1a9abd50e50c6d337460c557d160f6941b"}
+SHA-256 of predictions.csv (set dev_U), recorded before any neighbour run: 558ec8b451807a6e85529923f19fdd937404e7c75e6eaf514642a626fdb410e9
+[09:46:38] STAGE 2 neighbour runs, set dev_U: 4 orbits, 2816 jobs -> neighbours.jsonl (workers 3); predictions.csv SHA-256 558ec8b451807a6e85529923f19fdd937404e7c75e6eaf514642a626fdb410e9
+  500/2816 done, 112 s
+  1000/2816 done, 120 s
+  1500/2816 done, 144 s
+  2000/2816 done, 252 s
+  2500/2816 done, 339 s
+STAGE 2 neighbour runs DONE, set dev_U: {"measurement": "STAGE 2 neighbour runs", "jobs": 2816, "ran_now": 2816, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 1644, "close": 936, "escape": 236}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 1064.434417000002, "cpu_seconds_linear_excursions": 79.13638599999996, "wall_seconds_now": 384.87872219085693, "workers": 3}
+[09:53:03] STAGE 2 second measurement (longer horizon), set dev_U: 2 orbits, 416 jobs -> neighbours_long.jsonl (workers 3); predictions.csv SHA-256 558ec8b451807a6e85529923f19fdd937404e7c75e6eaf514642a626fdb410e9
+STAGE 2 second measurement (longer horizon) DONE, set dev_U: {"measurement": "STAGE 2 second measurement (longer horizon)", "jobs": 416, "ran_now": 416, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 237, "close": 154, "escape": 25}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 790.6075220000005, "cpu_seconds_linear_excursions": 91.09312800000058, "wall_seconds_now": 297.275377035141, "workers": 3}
+[09:58:01] re-check at another tolerance, set dev_U: 4 orbits, 352 jobs -> recheck_tol.jsonl (workers 3); predictions.csv SHA-256 558ec8b451807a6e85529923f19fdd937404e7c75e6eaf514642a626fdb410e9
+re-check at another tolerance DONE, set dev_U: {"measurement": "re-check at another tolerance", "jobs": 352, "ran_now": 352, "skipped_done": 0, "failed": 0, "retried_errors": 0, "status_counts": {"completed": 203, "close": 120, "escape": 29}, "linear_errors": 0, "cpu_seconds_integration_and_indicators": 117.11865300000001, "cpu_seconds_linear_excursions": 10.107451999999975, "wall_seconds_now": 43.23101997375488, "workers": 3}
+STAGE 3a tables DONE, set dev_U: {"n_orbits": 4, "n_complete": 4, "rho50_code_counts_v2_final": {"0": 3, "-1": 1}, "recheck": {"neighbours_matched": 352, "changes_between_regular_and_not": 0, "regular_in_main_run_only": 0, "regular_in_recheck_only": 0, "rate": 0.0}, "orbit_table_sha256": "26a5e89fbe32794cc5498952079fecbaa4859612451b20340ab0ce4dae2cf298"}
+STAGE 3b: .env/bin/python experiments/110_round3_test/r3_analyse.py --config <scratch>/config_rehearsal_redteam.json --set dev_U
+DEVELOPMENT PHASE: development orbits; nothing here is a test result.
+set dev_U (design U): verdict of the set: uninformative
+wrote results/110_round3_test/redteam_code_rehearsal/dev_U/analysis/r3_analysis_U.json and results/110_round3_test/redteam_code_rehearsal/dev_U/analysis/r3_analysis_U.md
+real 750.45
+user 2116.44
+sys 82.68
+=== dev_U exit 0 end 09:58:45

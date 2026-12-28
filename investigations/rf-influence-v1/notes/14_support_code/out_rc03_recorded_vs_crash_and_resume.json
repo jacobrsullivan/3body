@@ -1,0 +1,71 @@
+{
+ "status": "DEVELOPMENT PHASE: comparison of two rehearsal runs on development orbits",
+ "A": "results/110_round3_test/rehearsal_dev_v2",
+ "B": "results/110_round3_test/redteam_code_crash",
+ "sets": {
+  "dev_L": {
+   "predictions.csv": "byte-identical",
+   "selection.json": "byte-identical",
+   "second_plan.json": "absent in both",
+   "orbit_table.csv": "byte-identical",
+   "share_curves.csv": "byte-identical",
+   "neighbours.jsonl": {
+    "records_A": 2496,
+    "records_B": 2496,
+    "ids_only_in_one": 0,
+    "ids_with_a_duplicate_line": 0,
+    "records_that_differ_outside_timing": 0,
+    "fields_that_differ": []
+   },
+   "neighbours_long.jsonl": "absent in both",
+   "recheck_tol.jsonl": {
+    "records_A": 312,
+    "records_B": 312,
+    "ids_only_in_one": 0,
+    "ids_with_a_duplicate_line": 0,
+    "records_that_differ_outside_timing": 0,
+    "fields_that_differ": []
+   },
+   "prep.jsonl": {
+    "records_A": 8,
+    "records_B": 8,
+    "ids_only_in_one": 0,
+    "ids_with_a_duplicate_line": 0,
+    "records_that_differ_outside_timing": 8,
+    "fields_that_differ": [
+     "cpu_prep",
+     "cpu_twist",
+     "orb"
+    ]
+   },
+   "predict.jsonl": {
+    "records_A": 8,
+    "records_B": 8,
+    "ids_only_in_one": 0,
+    "ids_with_a_duplicate_line": 0,
+    "records_that_differ_outside_timing": 8,
+    "fields_that_differ": [
+     "cpu_predict"
+    ]
+   },
+   "labels.jsonl": {
+    "records_A": 8,
+    "records_B": 8,
+    "ids_only_in_one": 0,
+    "ids_with_a_duplicate_line": 0,
+    "records_that_differ_outside_timing": 0,
+    "fields_that_differ": []
+   },
+   "analysis": {
+    "design": "L",
+    "verdict_A": "uninformative",
+    "verdict_B": "uninformative",
+    "bar_statistics_equal": true,
+    "candidates_equal": true,
+    "keys_that_differ": [
+     "inputs"
+    ]
+   }
+  }
+ }
+}
