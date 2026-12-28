@@ -10,13 +10,14 @@ does not belong in the public repository was moved to the NAS. A pointer file
 mounted). The folder is private to the NAS user (mode 700). It holds the tree below and a copy
 of `NAS_INDEX.sha256`.
 
-**What:** 8,023 files, about 3.3 GB.
+**What:** 8,033 files, about 3.3 GB.
 
 | Moved folder (under `investigations/`) | Files | Why it is not in the public repository |
 |---|---|---|
 | `rf-influence-v1/results/` | 5,993 | Result records of campaign 1: about 3 GB, with files above GitHub's size limit, and results computed on orbits of other groups' catalogues, whose redistribution terms are not settled |
 | `rf-influence-v1/data/raw/` | 1,744 | Raw catalogue files of other groups (never in version control; they can also be fetched again with the scripts in `rf-influence-v1/data/`) |
 | `rf-influence-v1/data/derived/` | 3 | The orbit index built from the raw catalogues; treated like the raw data |
+| Validation and check outputs on catalogue orbits: `validation*.json*`, `crosscheck*.json`, `duplicate_groups_ids.json`, `extra_checks.json`, `static_checks.json` under `rf-influence-v1/data/hristov/`, `data/liliao_large/`, `data/liliao_planar/` | 10 | Computed on orbits of other groups' catalogues. These ten files were in the first public commit (`fdc6f91`) and were taken out by the next one; they remain in the repository's history at that commit |
 | `rf-influence-v1/data/hristov/sealed/`, `data/liliao_large/sealed/`, `data/liliao_planar/sealed/` | 14 | Copies of stability data of catalogue subsets that are still sealed. **They stay sealed:** opening one is the project owner's decision (`rf-influence-v1/data/SEALED_FILES.md`). They were copied as files and not read |
 | `rf-influence-v2/results/` | 146 | Unchecked partial drafts of campaign 2's stopped phase 0 |
 | `rf-influence-v2/data/` | 6 | Campaign 2's development table, built from campaign 1's results |
@@ -26,8 +27,9 @@ of `NAS_INDEX.sha256`.
 **Checked:** the index was made on this machine before the copy; on the NAS,
 `sha256sum -c NAS_INDEX.sha256` gave OK for every file (28 December 2026: the first 7,906 at
 14:05 GMT and once more immediately before their local copies were removed; all 8,023 after
-the last two folders were added). The SHA-256 of `NAS_INDEX.sha256` is
-`d608582aa67f83b6c65a4f6b3c4e35810c58e41dcfa9a4f63b74e827231903cf`.
+two more folders were added; all 8,033 after the ten validation and check files were added).
+The SHA-256 of `NAS_INDEX.sha256` is
+`ecc86153d306e4cbb6775e34af194efb954ed839cf8674624592328280ae9065`.
 
 ## What this means for a reader of the repository
 

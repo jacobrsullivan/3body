@@ -39,8 +39,9 @@ decision, correction and departure, in order: [`rf-influence-v1/LOGBOOK.md`](rf-
 
 ## Where the result files are
 
-The result records of both campaigns, the raw catalogue files, the derived orbit index and the
-sealed copies are **not in this repository**: they are on the NAS, with a pointer file in the
+The result records of both campaigns, the raw catalogue files, the derived orbit index, the
+validation outputs computed on catalogue orbits and the sealed copies are **not in this
+repository**: they are on the NAS, with a pointer file in the
 place of each folder. [`NAS_BACKUP.md`](NAS_BACKUP.md) says what was moved, why, and how to
 bring it back; [`NAS_INDEX.sha256`](NAS_INDEX.sha256) lists every moved file with its checksum.
 The reports, protocols, logbooks, code and manifests are here.

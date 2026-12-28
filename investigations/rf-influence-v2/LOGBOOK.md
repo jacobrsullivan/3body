@@ -77,3 +77,18 @@ outputs, 19 MB, and a scratch copy of per-orbit development tables). `../NAS_BAC
 to bring it back. From now on the freeze manifests of campaign 1 check in full only after the
 files are restored. The Python environment `rf-influence-v1/.env/` was neither backed up nor
 removed.
+
+## 2026-12-28 14:45, entry 4: the validation outputs on catalogue orbits moved to the NAS as well
+
+The first public commit (`fdc6f91`) carried ten small validation and check outputs computed on
+orbits of other groups' catalogues (`rf-influence-v1/data/hristov/`, `data/liliao_large/` and
+`data/liliao_planar/`: the `validation*` files and the cross-check, duplicate and static-check
+outputs), which campaign 1's own replication notes had meant to travel with the folder. I
+told the owner; the owner asked for them to be moved to the NAS too. They were copied there,
+verified with `sha256sum -c` (the index now lists 8,033 files), removed from the repository by
+a new commit, and named in `rf-influence-v1/data/MOVED_TO_NAS.md` and `../NAS_BACKUP.md`. They
+remain in the repository's history at commit `fdc6f91`; taking them out of the history would
+mean rewriting `main`, which is the owner's decision. Each source's `MANIFEST.json` (addresses,
+sizes and checksums of the raw files) and the project's own benchmark orbits stay in the
+repository.
+
