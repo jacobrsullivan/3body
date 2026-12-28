@@ -23,7 +23,7 @@ Builds all C++ components using CMake.
 - QD library must be installed
 
 ### `run_tests.sh`
-Runs all tests (Python and C++).
+Runs the WP1 acceptance gate only. For the full suite use `verify_project.sh --all`.
 
 **Usage:**
 ```bash

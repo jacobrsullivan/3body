@@ -1,4 +1,11 @@
 # User Guide: Work Package 1
+
+> **Historical document, not evidence.** This guide describes the project as it
+> stood in November 2025. Some statements are superseded and many code examples
+> no longer run against the current modules. For what is actually established,
+> see the [Current Evidence Map](../README.md#current-evidence-map); to test it,
+> see [`demonstrations/wp1-wp4-v1`](../demonstrations/wp1-wp4-v1/README.md).
+
 ## High-Fidelity CR3BP Trajectory Catalogue
 
 **Status**: Scoped external qualification PASS; native production-catalogue generation remains unqualified
@@ -45,7 +52,7 @@ The 3-body integrability research project follows this progression:
 ```
 ┌──────────────────────────────────────────────────────────┐
 │ WP1: High-Precision Infrastructure (THIS GUIDE)          │
-│ • Symplectic integrators (IAS15, Yoshida8, Adaptive)    │
+│ • Numerical integrators (IAS15, HeyokaTaylor)           │
 │ • Chaos detection (MEGNO, FLI)                           │
 │ • Validation framework (shadow Hamiltonian, reversibility)│
 │ • Production pipeline for trajectory catalogues          │
@@ -97,8 +104,9 @@ WP1 has a **passing scoped qualification**. The environment, QD build, focused a
 src/python/
 ├── integrators/
 │   ├── ias15.py                    # 15th-order adaptive Radau integrator
-│   ├── yoshida8.py                 # 8th-order symplectic integrator
-│   ├── adaptive_symplectic.py      # Adaptive symplectic with error control
+│   ├── yoshida8.py                 # Defective, do not use (see Core Components)
+│   ├── adaptive_symplectic.py      # Defective, do not use (see Core Components)
+│   ├── yoshida_symplectic.py       # 6th-order symplectic, fixed step
 │   └── dense_output.py             # Adaptive output density
 ├── validation/
 │   ├── chaos_indicators.py         # MEGNO & FLI chaos detection
@@ -270,7 +278,13 @@ times, states = integrator.integrate(
 
 **Tests**: `tests/test_integrators.py::test_ias15_energy_conservation`
 
-#### Yoshida8 (Symplectic)
+#### Yoshida8 (do not use for long runs)
+
+> **Defect.** `Yoshida8Integrator` puts the velocity-dependent Coriolis term in
+> the kick, so it is neither symplectic nor high-order; its error falls at about
+> first order. The three strengths listed below are the original design claims
+> and are false. Use `src/python/integrators/yoshida_symplectic.py`.
+
 **Location**: `src/python/integrators/yoshida8.py`
 
 **Strengths**:
@@ -292,14 +306,25 @@ times, states = integrator.integrate(
 
 **Tests**: `tests/test_yoshida8.py::test_symplectic_energy_conservation`
 
-#### AdaptiveSymplectic (Current Float64 Prototype)
+#### AdaptiveSymplectic (do not use)
+
+> **Defect.** `AdaptiveSymplecticIntegrator` returns the state for the wrong
+> time and still reports `success=True`. At t = 1 its position was wrong by 0.26
+> to 0.60 (the primaries are 1 apart) in the cases tried, and a tighter
+> tolerance did not help. It is also neither symplectic nor high-order. The
+> first three strengths listed below are the original design claims and are
+> false. Use IAS15 for adaptive steps, or
+> `src/python/integrators/yoshida_symplectic.py` for a symplectic method. For
+> the measurements, see the
+> [quarantine review](../demonstrations/wp1-wp4-v1/legacy/QUARANTINE_REVIEW.md#adaptivesymplecticintegrator-returns-the-state-for-the-wrong-time).
+
 **Location**: `src/python/integrators/adaptive_symplectic.py`
 
 **Strengths**:
 - Symplectic + adaptive timestep
 - Sundman time transformation (natural adaptivity near close encounters)
 - Error control with step doubling
-- Current float64 path completes short probes at realistic tolerances such as `1e-14`
+- Current float64 path completes short probes at realistic tolerances such as `1e-14` (it completes, but the result is wrong)
 - Requests below the float64 floor fail immediately instead of producing false-positive Tier 2 reports
 
 **Usage**:
@@ -425,7 +450,7 @@ print(f"Shadow Hamiltonian drift: {result['drift_rate']:.3e}")
 ```python
 from src.python.validation.time_reversibility import TimeReversibilityTester
 
-tester = TimeReversibilityTester(integrator=yoshida8_integrator)
+tester = TimeReversibilityTester(integrator=integrator)  # not Yoshida8: it is not reversible
 result = tester.test_reversibility(
     state0=initial_state,
     t_half=50.0,  # integrate to t=50, then back to t=0
@@ -433,7 +458,7 @@ result = tester.test_reversibility(
 )
 print(f"RMS position error: {result['rms_pos_error']:.3e}")
 print(f"RMS velocity error: {result['rms_vel_error']:.3e}")
-# Should be < 1e-20 for Tier 2
+# Judge against the working precision (about 1e-13 or larger in float64)
 ```
 
 ---
@@ -645,8 +670,8 @@ float_val = float(c)
 | Component | Speed | Precision | Use Case |
 |-----------|-------|-----------|----------|
 | IAS15 | 50 periods/s | ΔC ~ 1e-15 | Tier 1 catalogue |
-| Yoshida8 | 250 periods/s | ΔC ~ 1e-8 | Long-term symplectic |
-| AdaptiveSymplectic | Probe-dependent | Float64 path with guard | Symplectic prototype |
+| Yoshida8 | 250 periods/s | Not reliable, see defect note above | Do not use |
+| AdaptiveSymplectic | Probe-dependent | Wrong results, see defect note above | Do not use |
 | HeyokaTaylor | Smoke-scale | ΔC < 1e-25 in bounded smoke | Tier 2 high-precision validation subset |
 | MEGNO | 10 periods/s | N/A | Chaos detection |
 

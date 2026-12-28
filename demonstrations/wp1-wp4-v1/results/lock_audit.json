@@ -1,0 +1,378 @@
+[
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-catalogue-n3bp-validation/reports/wp1_cat_n3bp_v1_candidate_lock.json",
+  "signature_valid": true,
+  "files_pinned": 23,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-catalogue-n3bp-validation/reports/wp1_cat_n3bp_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 52,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-catalogue-n3bp-validation/reports/wp1_cat_n3bp_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 3,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-catalogue-validation/reports/wp1_cat_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 16,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-n3bp-validation/reports/wp1_n3bp_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 29,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-residual-map-v1/reports/wp1_residual_map_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 22,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-residual-map-v1/reports/wp1_residual_map_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 4,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp1-validation/reports/wp1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 183,
+  "files_changed": [
+   "src/python/analysis/independence_test.py",
+   "src/python/coordinates/jacobi.py",
+   "src/python/reduction/__init__.py",
+   "src/python/reduction/rotation_reduction.py",
+   "src/python/reduction/translation_reduction.py",
+   "src/python/regularization/__init__.py",
+   "src/python/regularization/ks_pairwise.py"
+  ],
+  "verdict": "KNOWN_DRIFT_F1"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-ks-validation/reports/wp2_ks_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 31,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-multi-validation/reports/wp2_multi_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 66,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-multi-validation/reports/wp2_multi_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 10,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-so3-leaf-v1/reports/wp2_so3_leaf_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 27,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-so3-leaf-v1/reports/wp2_so3_leaf_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 5,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-threebody-flow-validation/reports/wp2_threebody_flow_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 28,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-threebody-validation/reports/wp2_threebody_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 49,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-up-validation-v2/reports/wp2_up_v2_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 60,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp2-up-validation/reports/wp2_up_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 33,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v1/reports/wp3_multi_v1_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 104,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v1/reports/wp3_multi_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 9,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-known-quotient/reports/wp3_multi_v2_kq_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 146,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-known-quotient/reports/wp3_multi_v2_kq_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 10,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-resolution-v2/reports/wp3_multi_v2_resolution_v2_lock.json",
+  "signature_valid": true,
+  "files_pinned": 129,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-resolution-v2/reports/wp3_multi_v2_resolution_v2_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 5,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-resolution/reports/wp3_multi_v2_resolution_lock.json",
+  "signature_valid": true,
+  "files_pinned": 116,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2-resolution/reports/wp3_multi_v2_resolution_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 8,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2/reports/wp3_multi_v2_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 112,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-multi-candidate-v2/reports/wp3_multi_v2_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 10,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-spatial-validation-v2/reports/wp3_spatial_v2_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 29,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-spatial-validation/reports/wp3_spatial_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 29,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-upstairs-candidate-v2/reports/wp3_upstairs_v2_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 43,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-upstairs-candidate-v3/reports/wp3_upstairs_v3_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 65,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp3-upstairs-candidate/reports/wp3_upstairs_search_lock.json",
+  "signature_valid": true,
+  "files_pinned": 25,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-lift-ni-v1/reports/wp4_lift_ni_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 14,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-lift-ni-v2/reports/wp4_lift_ni_v2_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 38,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-lift-ni-v2/reports/wp4_lift_ni_v2_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 18,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-lift-ni-v3/reports/wp4_lift_ni_v3_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 35,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-lift-ni-v3/reports/wp4_lift_ni_v3_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 10,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-mr-ni-v1/reports/wp4_mr_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 8,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-mr-ni-v2/reports/wp4_mr_v2_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 40,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-mr-ni-v2/reports/wp4_mr_v2_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 9,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-mr-repl-v1/reports/wp4_mr_repl_v1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 26,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-mr-repl-v1/reports/wp4_mr_repl_v1_specification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 7,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-upstairs-readiness-v2/reports/wp4_upstairs_v2_readiness_lock.json",
+  "signature_valid": true,
+  "files_pinned": 12,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-upstairs-readiness-v3/reports/wp4_upstairs_v3_readiness_lock.json",
+  "signature_valid": true,
+  "files_pinned": 38,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "HEAD",
+  "lock": "validation-external/wp4-upstairs-readiness/reports/wp4_upstairs_readiness_lock.json",
+  "signature_valid": true,
+  "files_pinned": 12,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ },
+ {
+  "commit": "v0.1.0-wp1",
+  "lock": "validation-external/wp1-validation/reports/wp1_qualification_lock.json",
+  "signature_valid": true,
+  "files_pinned": 183,
+  "files_changed": [],
+  "verdict": "VERIFIED"
+ }
+]

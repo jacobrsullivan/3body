@@ -1,0 +1,50 @@
+{
+ "work_package": "WP1 (network)",
+ "all_passed": true,
+ "checks_total": 4,
+ "checks_passed": 4,
+ "failed": [],
+ "checks": [
+  {
+   "id": "F1",
+   "claim_tested": "The pinned JPL rows of this family are what NASA serves",
+   "method": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=saturn-titan&family=lyapunov&libr=1",
+   "observed": "1843 live rows, 1843 pinned, 1843 identical; mass ratio live 2.366393158331484e-04, pinned 2.366393158331484e-04",
+   "criterion": "identical rows and mass ratio",
+   "passed": true,
+   "kind": "reference"
+  },
+  {
+   "id": "F2",
+   "claim_tested": "Corpus rows of that family are genuine JPL rows",
+   "method": "look up all nine numbers in the live response",
+   "observed": "10/10 found",
+   "criterion": "all, and at least one",
+   "passed": true,
+   "kind": "reference"
+  },
+  {
+   "id": "F3",
+   "claim_tested": "The row comparison can fail",
+   "method": "compare the pinned L1 rows with the live L2 family and with a copy in which the last digit of one number is changed",
+   "observed": "0 rows in common with 1641 L2 rows;  9.9923806089563050e-01 ->  9.9923806089563051e-01 in one row is detected",
+   "criterion": "no common row; the change is detected",
+   "passed": true,
+   "kind": "negative_control"
+  },
+  {
+   "id": "F4",
+   "claim_tested": "The 169 pinned three-body rows are the published ones",
+   "method": "https://raw.githubusercontent.com/sjtu-liao/three-body/b96b0193579a9952299d710ed616f529bb7cf898/non-hierarchical-3b-supplementary_data.txt",
+   "observed": "SHA-256 equal; 169/169 rows equal",
+   "criterion": "hash equal, 169/169 rows",
+   "passed": true,
+   "kind": "reference"
+  }
+ ],
+ "criteria_changes": [
+  "After an independent review, with all outcomes known (4/4 passed before): F1 also compares the number of rows, so that duplicates count, and requires finite numbers. F2 and F4 require finite numbers. F3 only asked that the L1 and L2 row sets differ; it now asks for no common row and for the detection of a change in the last digit of one number in one row."
+ ],
+ "checked_utc": "2026-12-23T18:40:34Z",
+ "seconds": 2.7
+}

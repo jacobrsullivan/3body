@@ -12,6 +12,13 @@ description: >
   configuration, data export, checkpointing, restart/recovery, or pipeline orchestration.
 ---
 
+> **Integrator warning.** `AdaptiveSymplecticIntegrator` and
+> `Yoshida8Integrator` are defective: the first returns wrong positions while
+> reporting success, the second is neither symplectic nor high-order. Ignore any
+> advice below to use them. Use `ias15.py`, `heyoka_taylor.py` (high precision)
+> or `yoshida_symplectic.py` (symplectic). Evidence:
+> `demonstrations/wp1-wp4-v1/legacy/QUARANTINE_REVIEW.md`.
+
 # WP1 Production Pipeline
 
 Large-scale trajectory catalogue generation with Snakemake orchestration for HPC environments.

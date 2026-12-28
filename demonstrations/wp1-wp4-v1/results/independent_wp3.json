@@ -1,0 +1,1320 @@
+{
+ "work_package": "WP3",
+ "checks": [
+  {
+   "id": "A1_library_size",
+   "claim_tested": "The 285 declared functions (249 not identically zero) span how many independent functions?",
+   "method": "Lower bound: exact rational evaluation at 120 random spatial states with rational distances, rank modulo 2^61-1. Upper bound: character count of the S3 invariants",
+   "observed": "declared 285, identically zero 36, independent 75; symmetry count 3 x (4 x 3 + 13) = 75",
+   "criterion": "36 zero columns, rank 75 and symmetry count 75",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": true
+  },
+  {
+   "id": "A2_exact_null",
+   "claim_tested": "Nothing in the library except L^2 is conserved by the equations of motion used here",
+   "method": "Rank of the exact time-derivative matrix at the same states. That rank is a lower bound on the true one, and the function space has dimension at most 75 by the symmetry count in A1 (25 invariant numerators x 3 denominators), so the conserved space has dimension at most 75 - 74 = 1. No numerical threshold. By itself this does not test the force law, since L^2 is conserved for any central force; A3 and B1 tie it to Newton's law",
+   "observed": "derivative rank 74 of 75: conserved dimension 1; L^2 in library exactly: True; dL^2/dt = 0 exactly: True",
+   "criterion": "conserved dimension 1, and L^2 is it",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "A3_exact_finds_energy",
+   "claim_tested": "The exact test finds a second integral when one is present",
+   "method": "Append the total energy H to the library and repeat A2. H is conserved only if the force law is Newton's",
+   "observed": "conserved dimension 2",
+   "criterion": "conserved dimension 2",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": false
+  },
+  {
+   "id": "A4_exact_wrong_physics",
+   "claim_tested": "The exact test rejects integrals that the dynamics does not have",
+   "method": "Same library plus Newtonian H, under two wrong force laws: inverse-cube central (keeps L^2, breaks H) and a reciprocal force with a sideways part (breaks both)",
+   "observed": "conserved dimension: inverse-cube 1, sideways 0",
+   "criterion": "1 and 0",
+   "passed": true,
+   "kind": "negative_control",
+   "post_hoc": false
+  },
+  {
+   "id": "A5_fixed_energy_and_mass",
+   "claim_tested": "No integral is hidden by pooling different masses and energies (stricter than the project's claim)",
+   "method": "Repeat A2 separately on single energy surfaces for single mass triples: non-constant conserved dimension (points modulo 2^61-1). Here the size of the function space is the computed rank, certain only up to a negligible chance",
+   "observed": {
+    "m=(1, 1, 1),E=-1": 1,
+    "m=(1, 1, 1),E=0": 1,
+    "m=(1, 1, 1),E=1": 1,
+    "m=(1, 1, 2),E=-1": 1,
+    "m=(1, 1, 2),E=0": 1,
+    "m=(1, 1, 2),E=1": 1,
+    "m=(3, 4, 5),E=-1": 1,
+    "m=(3, 4, 5),E=0": 1,
+    "m=(3, 4, 5),E=1": 1
+   },
+   "criterion": "1 (L^2) on every one of the nine surfaces",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B1_library_matrices",
+   "claim_tested": "The project evaluates the library and its Newtonian derivatives correctly",
+   "method": "Own evaluator (50 digits) on states rebuilt from the project's data files, compared with the project's matrices; worst relative RMS over all 249 columns, values and derivatives",
+   "observed": {
+    "development": 8.23e-11,
+    "calibration": 1.24e-10,
+    "challenge": 1.84e-15,
+    "project_matrices_match_frozen_sha256": true
+   },
+   "criterion": "<= 1e-07 (development, calibration), <= 1e-11 (challenge, exact states)",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B2_singular_values",
+   "claim_tested": "The frozen generalised singular values (how fast the best remaining function drifts) are correct",
+   "method": "Own 50-digit generalised eigenvalue solve in 75 independent columns with L^2 projected out; no rank tolerance involved",
+   "observed": {
+    "development": {
+     "independent_smallest": 0.05063729510727317,
+     "frozen_smallest": 0.050637295107183504,
+     "relative_difference_smallest": 1.7708057242771247e-12,
+     "worst_relative_difference_all_74": 8.513889593331214e-11
+    },
+    "calibration": {
+     "independent_smallest": 0.00817239980712944,
+     "frozen_smallest": 0.008172399807084228,
+     "relative_difference_smallest": 5.532241331707155e-12,
+     "worst_relative_difference_all_74": 1.428221985122491e-10
+    },
+    "challenge": {
+     "independent_smallest": 0.18624504793200933,
+     "frozen_smallest": 0.1862450479320137,
+     "relative_difference_smallest": 2.353672812205332e-14,
+     "worst_relative_difference_all_74": 4.138578368895196e-12
+    }
+   },
+   "criterion": "all 74 values in all three domains within 1e-06 relative",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B3_fresh_states",
+   "claim_tested": "The null is not special to the project's chosen states or time variable",
+   "method": "300 new random spatial states; full spectrum including L^2, in both time variables",
+   "observed": {
+    "regularised_time": {
+     "smallest": 1.026828004424263e-51,
+     "second": 0.09746945404710068
+    },
+    "physical_time": {
+     "smallest": 1.4600892515489197e-52,
+     "second": 0.018909871646834126
+    }
+   },
+   "criterion": "smallest <= 1e-20 (that is L^2, exact to rounding at 50 digits); second >= 0.0001",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B4_threshold_robust",
+   "claim_tested": "The null does not depend on the choice of the 1e-10 threshold",
+   "method": "Gap between the smallest drift found and the project's largest stated numerical uncertainty",
+   "observed": {
+    "smallest_sigma": 0.00817239980712944,
+    "largest_uncertainty": 7.082030308559635e-08,
+    "ratio": 115396.28399008598,
+    "rounding_noise_of_known_L2": 1.1574150862424421e-13,
+    "meaning": "any threshold up to 8.2e-03 gives the same null. The per-domain rule subtracts the uncertainty first, so its effective limit is about 7e-08 on development, not 1e-10 (see C5)"
+   },
+   "criterion": "ratio >= 10000.0",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B5_first_candidate_is_L2",
+   "claim_tested": "The direction flagged by the first v2 search is L^2 in disguise",
+   "method": "Frozen coefficient vector evaluated in 50 digits against |sum x cross p|^2 on the 192 challenge states and on 300 states the project never saw",
+   "observed": {
+    "scale_challenge": -7.49805392143669,
+    "scale_fresh": -7.498053921436129,
+    "relative_misfit_challenge": 2.1281788699710326e-13,
+    "relative_misfit_fresh": 1.2247899802960597e-14,
+    "coefficient_cosine_with_L2": 0.0010519715454380659
+   },
+   "criterion": "both misfits <= 1e-10",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": false
+  },
+  {
+   "id": "B6_coefficients_not_unique",
+   "claim_tested": "Why a replay gives different coefficients, and sometimes the opposite sign, for the same v2 candidate",
+   "method": "249 active columns span 75 functions, so 174 coefficient combinations are identically zero and the coefficients are arbitrary along them. The v2 campaign's own search is run again here on its own matrices, and its fit once more with the columns reordered. Each vector is scaled to L^2 and compared with the frozen one, as coefficients and as a function on 300 fresh states. The fitted scale of the v2 resolution is recomputed for each SVD backend: its sign follows the largest coefficient, which is itself arbitrary",
+   "observed": {
+    "identically_zero_combinations": 174,
+    "search_run_again_here": {
+     "coefficient_change": 1.8304720406191615,
+     "function_change": 1.9040104724760605e-14,
+     "bit_identical_to_frozen": false
+    },
+    "columns_reordered": {
+     "coefficient_change": 1.1357005718605782,
+     "function_change": 2.3631485251715127e-14,
+     "bit_identical_to_frozen": false
+    },
+    "fitted_scale": {
+     "numpy": {
+      "frozen": -7.498053921435762,
+      "here": 7.498053921434717
+     },
+     "gesdd": {
+      "frozen": -7.498053921435756,
+      "here": 7.4980539214350745
+     },
+     "gesvd": {
+      "frozen": -7.498053921435612,
+      "here": 7.49805392143604
+     }
+    },
+    "largest_relative_difference_of_scale_magnitude": 1.3944401189291966e-13
+   },
+   "criterion": "174 zero combinations; coefficients differ by >= 0.01 (unless bit-identical), functions by <= 1e-09 (relative); scale magnitudes agree to 1e-09",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": true
+  },
+  {
+   "id": "B7_superseded_v2_spectrum",
+   "claim_tested": "The second value 2.905e-4 in the superseded v2 result is a rounding artefact; 5.064e-2 is right",
+   "method": "Derivatives of the 174 zero combinations are pure rounding noise. v2 kept them because its tolerance is relative to the noise itself (wp3_exploration_v3/search.py, nuisance_rank); projecting them out deletes that many random directions from 288 rows. Reproduced here with own SVD, with and without that projection. The quotient order is why L^2 itself survived in v2; it is not the cause of the wrong values above rank 1",
+   "observed": {
+    "noise_level_relative_to_signal": 7.466690661983821e-15,
+    "frozen_v2_nuisance_rank": 173,
+    "frozen_v2_second": 0.00029052393610131956,
+    "v2_second_when_run_again_here": 0.0003181780543249458,
+    "own_second_v2_order_noise_projected_out": 0.0002695820755725739,
+    "own_second_v2_order_noise_ignored": 0.05063729510715148,
+    "own_second_no_quotient": 0.05063729510715985,
+    "known_quotient_frozen": 0.050637295107183504
+   },
+   "criterion": "ignoring the noise: within 1e-06 of the known-quotient value, also in v2's order; projecting it out: at least 20x too small, as in v2",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": true
+  },
+  {
+   "id": "C1_baseline_not_flagged",
+   "claim_tested": "With only non-conserved functions left the project's domain functions flag nothing",
+   "method": "Project functions fit_known_quotient_spectrum and _domain_summary, unmodified library, L^2 removed",
+   "observed": {
+    "development": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.050637295107179334,
+     "guard": 7.08203030855993e-08,
+     "backend_relative_spread": 5.659392304126803e-14
+    },
+    "calibration": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.008172399807086193,
+     "guard": 3.931978235985197e-09,
+     "backend_relative_spread": 1.1483596283305948e-13
+    },
+    "challenge": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.18624504793200078,
+     "guard": 2.3167734347655945e-10,
+     "backend_relative_spread": 6.855250609321337e-14
+    }
+   },
+   "criterion": "0 flagged and null certified in all three domains",
+   "passed": true,
+   "kind": "negative_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C2_rediscover_L2",
+   "claim_tested": "If L^2 is not removed, the per-domain functions flag it",
+   "method": "Append energy H and declare H (not L^2) as the known integral; L^2 stays hidden among the 249 columns",
+   "observed": {
+    "development": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.137052841363982e-11,
+     "guard": 7.228727038726934e-08,
+     "backend_relative_spread": 0.9914890005170574,
+     "function_misfit": 5.431297261514812e-13
+    },
+    "calibration": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.626675330131036e-12,
+     "guard": 4.193507865352635e-09,
+     "backend_relative_spread": 0.9878986278805361,
+     "function_misfit": 1.3579025262515977e-12
+    },
+    "challenge": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 1.2820358593677897e-13,
+     "guard": 2.3288899638370636e-10,
+     "backend_relative_spread": 0.773893389669776,
+     "function_misfit": 6.992652648553465e-15
+    }
+   },
+   "criterion": "exactly 1 direction flagged in all three domains, sigma <= 1e-10 in every SVD backend, recovered function equals the planted one (modulo the removed one) to 1e-06. Per-domain result only: the backend_relative_spread shown would fail the campaign's 1e-6 gate, see D1",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C3_find_planted_energy",
+   "claim_tested": "A conserved column outside the library is flagged by the per-domain functions when added",
+   "method": "Append H = T - U with chain-rule derivative; remove L^2 as the project does",
+   "observed": {
+    "development": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.137417601511744e-11,
+     "guard": 7.228727038726936e-08,
+     "backend_relative_spread": 0.9911277695162034,
+     "function_misfit": 4.56941321034877e-13
+    },
+    "calibration": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.4204323235426995e-12,
+     "guard": 4.193507865352632e-09,
+     "backend_relative_spread": 0.993544340956865,
+     "function_misfit": 8.454890861188365e-13
+    },
+    "challenge": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 1.4617771460473207e-13,
+     "guard": 2.3288899638370626e-10,
+     "backend_relative_spread": 0.8493674139931062,
+     "function_misfit": 5.731871281498364e-15
+    }
+   },
+   "criterion": "exactly 1 direction flagged in all three domains, sigma <= 1e-10 in every SVD backend, recovered function equals the planted one (modulo the removed one) to 1e-06. Per-domain result only: the backend_relative_spread shown would fail the campaign's 1e-6 gate, see D1",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C4_find_disguised",
+   "claim_tested": "The per-domain functions flag a conserved quantity even when no single column is conserved",
+   "method": "Append H, or the product H L^2, then replace all 250 columns by a random orthogonal mixture of them",
+   "observed": {
+    "H:development": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.135520026717863e-11,
+     "guard": 7.228727038727939e-08,
+     "backend_relative_spread": 0.9778444721654798,
+     "function_misfit": 2.3808726739002033e-12,
+     "slowest_single_column_drift": 24.736917984771146
+    },
+    "H:calibration": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.4912194108115154e-12,
+     "guard": 4.193507865357754e-09,
+     "backend_relative_spread": 0.9895352932554423,
+     "function_misfit": 5.096985350606987e-13,
+     "slowest_single_column_drift": 13.510306298317353
+    },
+    "H:challenge": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 2.2172803809133767e-13,
+     "guard": 2.3288899638379606e-10,
+     "backend_relative_spread": 0.044830595146582844,
+     "function_misfit": 5.675437802558086e-14,
+     "slowest_single_column_drift": 9.960821386127202
+    },
+    "H_times_L2:development": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.1180993454447206e-11,
+     "guard": 7.190132027106632e-08,
+     "backend_relative_spread": 0.9702464959735351,
+     "function_misfit": 3.9971318035143384e-12,
+     "slowest_single_column_drift": 24.771413782475783
+    },
+    "H_times_L2:calibration": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 3.6265344645501838e-12,
+     "guard": 4.181473673970554e-09,
+     "backend_relative_spread": 0.9814207437340271,
+     "function_misfit": 8.391791886856717e-13,
+     "slowest_single_column_drift": 13.621392391700782
+    },
+    "H_times_L2:challenge": {
+     "flagged_directions": 1,
+     "certified_null": false,
+     "sigma_smallest": 5.378043362920893e-13,
+     "guard": 2.3324747748882637e-10,
+     "backend_relative_spread": 0.10024664925574771,
+     "function_misfit": 3.987203797525935e-13,
+     "slowest_single_column_drift": 4.670631661552929
+    }
+   },
+   "criterion": "exactly 1 direction flagged in all three domains, sigma <= 1e-10 in every SVD backend, recovered function equals the planted one (modulo the removed one) to 1e-06. Per-domain result only: the backend_relative_spread shown would fail the campaign's 1e-6 gate, see D1; every mixed column drifts at >= 0.01 per unit time",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C5_detection_limit",
+   "claim_tested": "How nearly conserved must a function be for the per-domain functions to flag it?",
+   "method": "Append H + eps U (each scaled to unit spread; U = potential, not in the library) for eps = 1 ... 1e-13",
+   "observed": {
+    "development": {
+     "largest_sigma_flagged": 2.5140376963322335e-08,
+     "smallest_sigma_rejected": 2.514046410616786e-07,
+     "scan": [
+      {
+       "contamination": 1.0,
+       "sigma": 0.050609487218867856,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.1,
+       "sigma": 0.02341235443300017,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.01,
+       "sigma": 0.002498542588554927,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.001,
+       "sigma": 0.00025125187841950567,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.0001,
+       "sigma": 2.513895917443308e-05,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-05,
+       "sigma": 2.514033350231039e-06,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-06,
+       "sigma": 2.514046410616786e-07,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-07,
+       "sigma": 2.5140376963322335e-08,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-08,
+       "sigma": 2.513996122696849e-09,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-09,
+       "sigma": 2.513631454977534e-10,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-10,
+       "sigma": 3.13741760152554e-11,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-11,
+       "sigma": 3.1374176015132e-11,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-12,
+       "sigma": 3.1374176015120284e-11,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-13,
+       "sigma": 3.1374176015118365e-11,
+       "flagged": 1
+      }
+     ]
+    },
+    "calibration": {
+     "largest_sigma_flagged": 3.0575740163803093e-09,
+     "smallest_sigma_rejected": 3.0575836061277324e-08,
+     "scan": [
+      {
+       "contamination": 1.0,
+       "sigma": 0.008134429808398038,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.1,
+       "sigma": 0.008169283782262315,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.01,
+       "sigma": 0.0032367557592508835,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.001,
+       "sigma": 0.000307778310312084,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.0001,
+       "sigma": 3.0596198668799426e-05,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-05,
+       "sigma": 3.0577861913694658e-06,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-06,
+       "sigma": 3.057602570859623e-07,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-07,
+       "sigma": 3.0575836061277324e-08,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-08,
+       "sigma": 3.0575740163803093e-09,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-09,
+       "sigma": 3.0575686668913836e-10,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-10,
+       "sigma": 3.057014889008785e-11,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-11,
+       "sigma": 3.4203006158389455e-12,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-12,
+       "sigma": 3.4203006158613868e-12,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-13,
+       "sigma": 3.420300615866892e-12,
+       "flagged": 1
+      }
+     ]
+    },
+    "challenge": {
+     "largest_sigma_flagged": 4.02655547922661e-11,
+     "smallest_sigma_rejected": 4.0266595678351316e-10,
+     "scan": [
+      {
+       "contamination": 1.0,
+       "sigma": 0.18109665228492622,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.1,
+       "sigma": 0.04143336743040984,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.01,
+       "sigma": 0.004046336715846951,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.001,
+       "sigma": 0.0004028700118670295,
+       "flagged": 0
+      },
+      {
+       "contamination": 0.0001,
+       "sigma": 4.026867463878674e-05,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-05,
+       "sigma": 4.026683519787896e-06,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-06,
+       "sigma": 4.026665119540114e-07,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-07,
+       "sigma": 4.0266633514365394e-08,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-08,
+       "sigma": 4.026662559213363e-09,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-09,
+       "sigma": 4.0266595678351316e-10,
+       "flagged": 0
+      },
+      {
+       "contamination": 1e-10,
+       "sigma": 4.02655547922661e-11,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-11,
+       "sigma": 4.0253479065859515e-12,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-12,
+       "sigma": 4.0350892553502874e-13,
+       "flagged": 1
+      },
+      {
+       "contamination": 1e-13,
+       "sigma": 1.4617709213205863e-13,
+       "flagged": 1
+      }
+     ]
+    }
+   },
+   "criterion": "flagged for eps <= 1e-11, not flagged for eps >= 0.0001",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C6_reject_wrong_physics",
+   "claim_tested": "The per-domain functions do not flag functions that are not conserved",
+   "method": "(i) add the potential U; (ii) H with derivatives from an inverse-cube force; (iii) L^2 with derivatives from a force with a sideways part",
+   "observed": {
+    "non-conserved U added:development": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.050635384368934666,
+     "guard": 7.440686733621489e-08,
+     "backend_relative_spread": 1.775992541883606e-13
+    },
+    "H under inverse-cube force:development": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.06167708867529984,
+     "guard": 8.065079387462729e-06,
+     "backend_relative_spread": 2.4060017782322566e-12
+    },
+    "L^2 under sideways force:development": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.044004186921309196,
+     "guard": 8.253133594407984e-08,
+     "backend_relative_spread": 1.622600558417069e-13
+    },
+    "non-conserved U added:calibration": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.008127871623181793,
+     "guard": 4.7620775840676955e-09,
+     "backend_relative_spread": 2.6870710531717647e-13
+    },
+    "H under inverse-cube force:calibration": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.02452639653256933,
+     "guard": 1.0016456066422337e-07,
+     "backend_relative_spread": 1.1667428772797249e-12
+    },
+    "L^2 under sideways force:calibration": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.013851894627279747,
+     "guard": 7.364802778597317e-09,
+     "backend_relative_spread": 8.628599242981246e-14
+    },
+    "non-conserved U added:challenge": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.18261698154158335,
+     "guard": 2.44270704611686e-10,
+     "backend_relative_spread": 9.879214954634811e-14
+    },
+    "H under inverse-cube force:challenge": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.257763284175865,
+     "guard": 8.777389558457186e-10,
+     "backend_relative_spread": 1.1198568769227702e-14
+    },
+    "L^2 under sideways force:challenge": {
+     "flagged_directions": 0,
+     "certified_null": true,
+     "sigma_smallest": 0.5540011867132003,
+     "guard": 2.4304773818126896e-10,
+     "backend_relative_spread": 1.7034071290174325e-13
+    }
+   },
+   "criterion": "0 flagged and null certified in all nine cases",
+   "passed": true,
+   "kind": "negative_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C7_shuffled_derivatives",
+   "claim_tested": "Scrambled derivatives do not produce a detection",
+   "method": "Each derivative column permuted independently over the 288 development states, with L^2 left in the library. Development only; see the note on calibration",
+   "observed": {
+    "flagged_directions": 0,
+    "certified_null": true,
+    "sigma_smallest": 0.047158899092312405,
+    "guard": 6.331525444950352e-07,
+    "backend_relative_spread": 1.1500646447567498e-11
+   },
+   "criterion": "0 flagged and null certified",
+   "passed": true,
+   "kind": "negative_control",
+   "post_hoc": false
+  },
+  {
+   "id": "C8_v1_rediscovers_angular_momentum",
+   "claim_tested": "The earlier 1520-monomial spinor search (v1) flags angular momentum if it is left out of the known list",
+   "method": "The project's own search_quotient_modes on its development data with only the constraint identities removed; its candidate rule decides. Per-mode diagnostics that do not enter that rule are cut short. The status logic of the v1 campaign's main() is not tested",
+   "observed": {
+    "constraints_removed": 40,
+    "angular_momentum_entries_left_in": 12,
+    "value_rank": 1480,
+    "flagged_by_project_rule": 12,
+    "original_criterion": "all 12 raw values <= 1e-10: 8 of 12, NOT met",
+    "largest_found": 2.063055984479227e-10,
+    "next_value": 0.09220532462828249,
+    "guard": 5.116891142985282e-05,
+    "largest_misfit_of_the_12_to_angular_momentum": 2.6440293530458783e-11,
+    "misfit_of_the_13th": 1.0
+   },
+   "criterion": "exactly 12 flagged by the project's rule (value minus guard <= 1e-10); their raw values <= 1e-08; each lies in the span of the 12 angular-momentum entries to 1e-06 and the next function does not; next value >= 0.001 (criterion changed after the first run, see criteria_changes)",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": true
+  },
+  {
+   "id": "D1_campaign_defect",
+   "claim_tested": "DEFECT CONFIRMED: the frozen campaign reports a genuine integral as INVALID, not as a candidate",
+   "method": "The frozen campaign's main() is executed unedited, locks and prerequisites included, writing to a temporary folder. The plant replaces one redundant library column (no function is lost) at the entrance of the fit. Passing means the defect is demonstrated, not that the campaign is right: every domain names the planted function, yet the gate on the relative spread of the three SVD backends compares rounding noise with rounding noise and fails",
+   "observed": {
+    "H planted": {
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "failing_gates": [
+      "development_backend_smallest_generalized_relative_spread",
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread"
+     ],
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "backend_spread": {
+      "calibration": 0.9920736369481552,
+      "challenge": 0.8794137723116086,
+      "development": 0.9834149845603073
+     },
+     "guarded_lower_bounds": {
+      "development": 0.0,
+      "calibration": 0.0,
+      "challenge": 0.0
+     },
+     "function_misfit": {
+      "development": [
+       5.890522957059786e-13
+      ],
+      "calibration": [
+       4.060485297154974e-13
+      ],
+      "challenge": [
+       6.682658762519923e-15
+      ]
+     }
+    },
+    "H hidden inside a drifting column": {
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "failing_gates": [
+      "development_backend_smallest_generalized_relative_spread",
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread"
+     ],
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "backend_spread": {
+      "calibration": 0.9908039906842636,
+      "challenge": 0.829060421497265,
+      "development": 0.9802200297530579
+     },
+     "guarded_lower_bounds": {
+      "development": 0.0,
+      "calibration": 0.0,
+      "challenge": 0.0
+     },
+     "function_misfit": {
+      "development": [
+       5.464315273819144e-13
+      ],
+      "calibration": [
+       4.4184802798821273e-13
+      ],
+      "challenge": [
+       7.495058196577547e-15
+      ]
+     },
+     "drift_of_that_column": {
+      "development": 10.692062871479658,
+      "calibration": 3.0734913104140213,
+      "challenge": 1.054362525722216
+     }
+    },
+    "L^2 not removed": {
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "failing_gates": [
+      "development_backend_smallest_generalized_relative_spread",
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread"
+     ],
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "backend_spread": {
+      "calibration": 0.9857652119472835,
+      "challenge": 0.7982549190938183,
+      "development": 0.9900272897937827
+     },
+     "guarded_lower_bounds": {
+      "development": 0.0,
+      "calibration": 0.0,
+      "challenge": 0.0
+     },
+     "function_misfit": {
+      "development": [
+       8.603866134037752e-13
+      ],
+      "calibration": [
+       8.012875723155168e-13
+      ],
+      "challenge": [
+       7.750511829445001e-15
+      ]
+     }
+    },
+    "runtime_check_skipped": false
+   },
+   "criterion": "for each of three plants: one candidate per domain, equal to the planted function to 1e-06; status INVALID_SEARCH_NOT_READY; the three relative-spread gates are the only ones that fail; the disguised column drifts at >= 0.01",
+   "passed": true,
+   "kind": "defect_demonstration",
+   "post_hoc": true
+  },
+  {
+   "id": "D2_frozen_result_unchanged",
+   "claim_tested": "On the real data the corrected rule gives the frozen conclusion with the same lower bounds",
+   "method": "Corrected rule applied to the frozen result file and to a new run of the campaign's main() without any plant",
+   "observed": {
+    "frozen_file": {
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "failing_gates": [],
+     "gates_waived_by_corrected_rule": [],
+     "backend_spread": {
+      "calibration": 2.0398772695486598e-13,
+      "challenge": 6.795639734457193e-14,
+      "development": 1.0551409380573413e-13
+     },
+     "guarded_lower_bounds": {
+      "development": 0.05063722428688042,
+      "calibration": 0.008172395875105378,
+      "challenge": 0.18624504770032396
+     }
+    },
+    "run_again_here": {
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "failing_gates": [],
+     "gates_waived_by_corrected_rule": [],
+     "backend_spread": {
+      "calibration": 1.1483596283305948e-13,
+      "challenge": 6.855250609321337e-14,
+      "development": 5.659392304126803e-14
+     },
+     "guarded_lower_bounds": {
+      "development": 0.05063722428687338,
+      "calibration": 0.008172395875107019,
+      "challenge": 0.18624504770031067
+     }
+    },
+    "largest_relative_difference_of_bounds": 2.007283228522283e-13,
+    "runtime_check_skipped": false
+   },
+   "criterion": "COMPLETE_BOUNDED_NULL_RESULT under both rules in both cases, no gate waived, no gate failing, bounds within 1e-09 relative",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": true
+  },
+  {
+   "id": "D3_corrected_rule_names_candidate",
+   "claim_tested": "With the corrected rule a planted integral ends as a candidate, end to end",
+   "method": "wp3_corrected_decision.py applied to the files main() wrote for the three plants of D1",
+   "observed": {
+    "H planted": {
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "function_misfit": {
+      "development": [
+       5.890522957059786e-13
+      ],
+      "calibration": [
+       4.060485297154974e-13
+      ],
+      "challenge": [
+       6.682658762519923e-15
+      ]
+     }
+    },
+    "H hidden inside a drifting column": {
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "function_misfit": {
+      "development": [
+       5.464315273819144e-13
+      ],
+      "calibration": [
+       4.4184802798821273e-13
+      ],
+      "challenge": [
+       7.495058196577547e-15
+      ]
+     }
+    },
+    "L^2 not removed": {
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "gates_waived_by_corrected_rule": [
+      "calibration_backend_smallest_generalized_relative_spread",
+      "challenge_backend_smallest_generalized_relative_spread",
+      "development_backend_smallest_generalized_relative_spread"
+     ],
+     "function_misfit": {
+      "development": [
+       8.603866134037752e-13
+      ],
+      "calibration": [
+       8.012875723155168e-13
+      ],
+      "challenge": [
+       7.750511829445001e-15
+      ]
+     }
+    }
+   },
+   "criterion": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION for each plant, waiving only the three relative-spread gates",
+   "passed": true,
+   "kind": "positive_control",
+   "post_hoc": true
+  },
+  {
+   "id": "D4_corrected_rule_rejects_wrong_physics",
+   "claim_tested": "With the corrected rule functions that are not conserved are still not flagged",
+   "method": "The three negative controls of C6 taken through main() and then through the corrected rule",
+   "observed": {
+    "non-conserved U added": {
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "failing_gates": [],
+     "gates_waived_by_corrected_rule": [],
+     "backend_spread": {
+      "calibration": 1.897383769872764e-13,
+      "challenge": 1.566995479727255e-13,
+      "development": 6.824415785941913e-14
+     },
+     "guarded_lower_bounds": {
+      "development": 0.0506353099620618,
+      "calibration": 0.008127866861102288,
+      "challenge": 0.1826169812973079
+     }
+    },
+    "H under inverse-cube force": {
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "failing_gates": [],
+     "gates_waived_by_corrected_rule": [],
+     "backend_spread": {
+      "calibration": 1.3206488242322721e-12,
+      "challenge": 7.257533990825926e-14,
+      "development": 6.1406709553550805e-12
+     },
+     "guarded_lower_bounds": {
+      "development": 0.06166902359940796,
+      "calibration": 0.024526296368011697,
+      "challenge": 0.2577632832981247
+     }
+    },
+    "L^2 under sideways force": {
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "frozen_rule_reproduces_it": true,
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "failing_gates": [],
+     "gates_waived_by_corrected_rule": [],
+     "backend_spread": {
+      "calibration": 2.4445610627424817e-13,
+      "challenge": 1.496994265148309e-13,
+      "development": 2.6806811946648085e-14
+     },
+     "guarded_lower_bounds": {
+      "development": 0.04400410438995499,
+      "calibration": 0.013851887262476619,
+      "challenge": 0.554001186470052
+     }
+    },
+    "runtime_check_skipped": false
+   },
+   "criterion": "0 candidates, no gate waived, and COMPLETE_BOUNDED_NULL_RESULT under both rules in all three cases",
+   "passed": true,
+   "kind": "negative_control",
+   "post_hoc": true
+  },
+  {
+   "id": "D5_defect_cannot_fake_a_null",
+   "claim_tested": "The defect could not have produced a false null",
+   "method": "Reason: a readiness gate can only turn a result into INVALID, and a null separately needs every guarded lower bound above 1e-10. Files altered so that they contradict their own singular values must be refused. Tested by enumeration: the campaign's own _domain_summary is fed every combination of three backend values from a list spanning zero, the guard, the threshold and NaN, with other gates passing or failing, and both rules decide; also on every main() run above",
+   "observed": {
+    "cases": 3456,
+    "null_under_frozen_rule": 10,
+    "null_under_corrected_rule": 10,
+    "rules_disagree_about_null": 0,
+    "null_although_a_value_is_within_guard_plus_threshold": 0,
+    "changed_invalid_to_candidate": 60,
+    "any_other_change": 0,
+    "contradictory_files": {
+     "values within the guard, spread gate failed, null flag left True": {
+      "frozen_rule": "development: the file contradicts its own singular values (guarded lower bound)",
+      "corrected_rule": "development: the file contradicts its own singular values (guarded lower bound)"
+     },
+     "the same with the spread gate passing": {
+      "frozen_rule": "development: the file contradicts its own singular values (guarded lower bound)",
+      "corrected_rule": "development: the file contradicts its own singular values (guarded lower bound)"
+     },
+     "values within the guard, only the null flag wrong": {
+      "frozen_rule": "development: the file contradicts its own singular values (null flag)",
+      "corrected_rule": "development: the file contradicts its own singular values (null flag)"
+     },
+     "only the guarded lower bound wrong": {
+      "frozen_rule": "development: the file contradicts its own singular values (guarded lower bound)",
+      "corrected_rule": "development: the file contradicts its own singular values (guarded lower bound)"
+     },
+     "backends 1% apart, only the spread wrong": {
+      "frozen_rule": "development: the file contradicts its own singular values (backend spread)",
+      "corrected_rule": "development: the file contradicts its own singular values (backend spread)"
+     },
+     "only the candidate threshold changed": {
+      "frozen_rule": "development: the file contradicts its own singular values (candidate threshold)",
+      "corrected_rule": "development: the file contradicts its own singular values (candidate threshold)"
+     },
+     "negative guards, everything else adjusted": {
+      "frozen_rule": "development: the file contradicts its own singular values (negative value or guard)",
+      "corrected_rule": "development: the file contradicts its own singular values (negative value or guard)"
+     },
+     "a tiny value hidden behind the first": {
+      "frozen_rule": "development: the file contradicts its own singular values (order of the singular values)",
+      "corrected_rule": "development: the file contradicts its own singular values (order of the singular values)"
+     },
+     "one SVD backend missing, everything else adjusted": {
+      "frozen_rule": "development: expected one fit from each of the three SVD backends",
+      "corrected_rule": "development: expected one fit from each of the three SVD backends"
+     }
+    },
+    "contradictory_files_refused_by_both_rules": 9,
+    "unaltered_file_refused": false,
+    "main_runs": 21,
+    "main_runs_whose_status_the_frozen_rule_here_reproduces": 21,
+    "main_runs_where_both_rules_agree_about_null": 21
+   },
+   "criterion": "both rules return a null for exactly the same cases, at least one of them; no null when any backend value is within guard + 1e-10; the only change is INVALID to CANDIDATE when all three values are within the guard and no other gate fails; the frozen rule as coded in wp3_corrected_decision.py reproduces the status of every main() run; all nine contradictory files are refused under both rules and the unaltered file is not (extended after review, see criteria_changes)",
+   "passed": true,
+   "kind": "reference",
+   "post_hoc": true
+  }
+ ],
+ "all_passed": true,
+ "checks_expected": 25,
+ "errors": {},
+ "notes": {
+  "frozen_against_replay": {
+   "compare": "statuses, gates, the known-quotient values, and the v2 candidate as a function",
+   "do_not_compare": "v2 coefficients, every v2 singular value above rank 1, and the sign of the v2 resolution scale: they depend on rounding"
+  },
+  "shuffle_on_calibration": {
+   "result": {
+    "flagged_directions": 73,
+    "certified_null": false,
+    "sigma_smallest": 1.8909194046381678e-14,
+    "guard": 4.223391168709637e-10,
+    "backend_relative_spread": 0.6870400455041462
+   },
+   "explanation": "Reported, not scored. Calibration has 144 rows but 174 zero combinations; once shuffling makes their derivatives nonzero they can cancel any derivative, so the fit flags spuriously. With real data they vanish (B7), and the error direction is a false alarm, never a missed integral."
+  },
+  "campaign_detection_limit": {
+   "scan": [
+    {
+     "contamination": 1.0,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 0.1,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 0.01,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 0.001,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 0.0001,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-05,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-06,
+     "campaign_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "corrected_status": "COMPLETE_BOUNDED_NULL_RESULT",
+     "candidate_subspaces": 0,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-07,
+     "campaign_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 1,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-08,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 2,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-09,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-10,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-11,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-12,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "frozen_rule_reproduces_it": true
+    },
+    {
+     "contamination": 1e-13,
+     "campaign_status": "INVALID_SEARCH_NOT_READY",
+     "corrected_status": "CANDIDATE_SUBSPACE_REQUIRES_RESOLUTION",
+     "candidate_subspaces": 3,
+     "frozen_rule_reproduces_it": true
+    }
+   ],
+   "explanation": "Reported, not scored. H + eps U taken through main(), one step per factor 10. The frozen rule can name a candidate only for a nearly conserved function whose value is small enough to be flagged yet large enough for the backends to agree to 1e-6; closer to exact conservation it returns INVALID. The corrected rule closes that gap. A value above the guard on which the backends still disagree would be INVALID under both rules; that means inconclusive, not null."
+  },
+  "defect_and_correction": {
+   "frozen_campaign": "Unchanged: its code, specification, locks and result are only read. Its null result stands.",
+   "defect": "Its gate on the relative spread of the smallest value across three SVD backends fails for every exactly conserved function planted here, because the values compared are rounding noise. A real integral of this kind would end as INVALID_SEARCH_NOT_READY, not as a candidate.",
+   "why_no_false_null": "A failing gate can only turn a result into INVALID. A null also needs every guarded lower bound above 1e-10, and every planted conserved function has a guarded lower bound of 0.",
+   "correction": "wp3_corrected_decision.py: the gate applies only where a value lies above the rounding guard; everything else is unchanged. Written after the result was known; not preregistered and not a qualified campaign."
+  },
+  "v1_fold_not_reproducible": {
+   "smallest_kept": [
+    1.191062391290324e-11,
+    1.0181802756350918e-11,
+    1.0099050832626647e-11
+   ],
+   "largest_dropped": [
+    9.516485509489373e-12,
+    9.012464583319128e-12,
+    8.232565397455508e-12
+   ],
+   "cut_off": 1e-11,
+   "explanation": "Reported, not scored. When the family synthetic_mass_scan is left out, v1's rank cut-off falls inside a run of closely spaced singular values. Rounding decides which side a direction falls on, so the fold projections for that family differ between machines. They are diagnostics and do not enter the v1 result."
+  },
+  "gates_true_by_construction": {
+   "frozen_gauge_and_chart_spread": [
+    0.0,
+    0.0
+   ],
+   "measured_at_projected_states": {
+    "gauge": {
+     "values": 1.1416841117094406e-13,
+     "derivatives": 1.0390976967755705e-10
+    },
+    "chart": {
+     "values": 1.0265491869089191e-13,
+     "derivatives": 1.965518858781934e-10
+    }
+   },
+   "points": 432,
+   "points_above_the_gate_limit_1e-10": 1,
+   "explanation": "Reported, not scored. The campaign evaluates the same physical state for every chart and angle, so its gauge and chart spreads are zero by construction and those two gates cannot fail. Evaluated at the projected states instead, the spreads are at rounding level; the largest exceeds the gate limit slightly."
+  }
+ },
+ "criteria": {
+  "library_rank": 75,
+  "structural_zeros": 36,
+  "conserved_dimension": 1,
+  "conserved_dimension_with_H": 2,
+  "wrong_physics_dimensions": [
+   1,
+   0
+  ],
+  "matrix_agreement": 1e-07,
+  "exact_state_matrix_agreement": 1e-11,
+  "sigma_relative_agreement": 1e-06,
+  "exact_zero_at_50_digits": 1e-20,
+  "fresh_sigma_min": 0.0001,
+  "l2_identity": 1e-10,
+  "gap_over_uncertainty": 10000.0,
+  "zero_combinations": 174,
+  "representative_difference_min": 0.01,
+  "representative_function_agreement": 1e-09,
+  "scale_magnitude_agreement": 1e-09,
+  "artefact_repaired_agreement": 1e-06,
+  "artefact_factor_min": 20,
+  "planted_sigma_max": 1e-10,
+  "planted_function_residual": 1e-06,
+  "disguise_min_drift": 0.01,
+  "limit_must_detect_at": 1e-11,
+  "limit_must_reject_at": 0.0001,
+  "v1_planted_count": 12,
+  "v1_raw_value_max": 1e-08,
+  "v1_gap_min": 0.001,
+  "lower_bound_agreement": 1e-09
+ },
+ "criteria_changes": [
+  "C8, changed after the first run. Original criterion: all 12 planted values <= 1e-10 before any guard. It FAILED: only 8 of 12 were (largest 2.06e-10). The project's actual rule subtracts a rounding guard (5e-5 here) before comparing with 1e-10, and under that rule all 12 are flagged. C8 now tests the project's actual rule; the outcome of the original criterion is still computed and printed in its 'observed' field.",
+  "B7, extended after the first run (made stricter): v2's own order of operations is now also run with only the tolerance corrected, to separate the two possible causes. It had passed in its original form.",
+  "C8, tightened after independent review. Before: 12 values flagged by the guarded rule as restated in this script, and a gap after them (passed). That put almost no limit on the size of the planted values and did not identify the functions. Now the decision is taken by the project's own search_quotient_modes, the 12 raw values must also be <= 1e-8, all 12 functions must lie in the span of the 12 angular-momentum entries, and the 13th must not. The 1e-8 limit was set knowing the largest value is 2.06e-10.",
+  "B6, extended after independent review. Before: the replay-side vector came from an optional external file (passed with and without it). Now it is recomputed here by running the v2 campaign's own search function, and the sign and size of the fitted scale are compared for three SVD backends. If the recomputed vector is bit-identical to the frozen one, as it may be on the original host, there is no coefficient difference to explain and only the function test applies to it.",
+  "A1, extended after independent review (made stricter): the symmetry count, which gives the upper bound 75 that A2 relies on, is now computed and must equal the computed rank. Before, it was only mentioned. A1 and A2 had passed in their original form.",
+  "D1 to D5, added after independent review, which found from the code that the whole campaign would report a planted integral as INVALID. Their expected outcomes were therefore known in advance. The corrected rule was also written then; it is not preregistered. The earlier 20-check version claimed power for 'the search' without testing the campaign status.",
+  "B3, B7, A3, A4 and C8: limits that were written inside the checks (1e-20; 1e-6 and 20; 2; 1 and 0; 1e-10) were moved into the table. Values unchanged.",
+  "All checks, made stricter: any NaN or infinity among the observed values now fails the check. In the earlier version B1 could have ignored a NaN; none occurred.",
+  "D5, extended after a second independent review (made stricter). Before: the enumeration and the main() runs only, all of them consistent files (passed: 2662 cases, 0 disagreements about a null). The review edited a result file so that its smallest values were zero to rounding while its null flag still said True: the frozen rule returned INVALID and the corrected rule returned a null, against its own description. wp3_corrected_decision.py now recomputes the flag, the bound and the spread from the recorded values and refuses a file that contradicts itself. That file and eight other altered ones are now part of D5 and must be refused under both rules. The enumeration also contains the next number above the guard, so that a waiver even slightly wider than the guard is caught (3456 cases). No campaign result was affected.",
+  "Not a change, but disclosed: the B4 limit (ratio >= 1e4) was chosen after the frozen values had been seen."
+ ],
+ "seconds": 68.1,
+ "seconds_per_part": {
+  "numeric": 48.6,
+  "v1": 57.9,
+  "exact": 18.5
+ },
+ "workers": 2
+}

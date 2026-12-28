@@ -1,0 +1,775 @@
+{
+ "python-3.11.15 (project supported environment)": [
+  {
+   "job": "wp1-catalogue-n3bp-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 3.6
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 6.3
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:generate",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 449.0
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 3.3
+  },
+  {
+   "job": "wp1-catalogue-validation:evaluate",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 11.6
+  },
+  {
+   "job": "wp1-catalogue-validation:generate",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 18.1
+  },
+  {
+   "job": "wp1-n3bp-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "job": "wp1-n3bp-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "job": "wp1-n3bp-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp1-residual-map-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 0.3
+  },
+  {
+   "job": "wp1-validation:calibration",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 8.8
+  },
+  {
+   "job": "wp1-validation:development",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 14.3
+  },
+  {
+   "job": "wp1-validation@v0.1.0-wp1:calibration",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 8.9
+  },
+  {
+   "job": "wp1-validation@v0.1.0-wp1:development",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 17.6
+  },
+  {
+   "job": "wp1-validation@v0.1.0-wp1:holdout",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 14.0
+  },
+  {
+   "job": "wp2-ks-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.5
+  },
+  {
+   "job": "wp2-ks-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.5
+  },
+  {
+   "job": "wp2-ks-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "job": "wp2-multi-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.4
+  },
+  {
+   "job": "wp2-multi-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 5.7
+  },
+  {
+   "job": "wp2-multi-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.9
+  },
+  {
+   "job": "wp2-so3-leaf-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "job": "wp2-threebody-flow-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "job": "wp2-threebody-flow-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "job": "wp2-threebody-flow-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "job": "wp2-threebody-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp2-threebody-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "job": "wp2-threebody-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp2-up-validation-v2:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 3.0
+  },
+  {
+   "job": "wp2-up-validation-v2:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.5
+  },
+  {
+   "job": "wp2-up-validation-v2:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 2.1
+  },
+  {
+   "job": "wp2-up-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "job": "wp2-up-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.9
+  },
+  {
+   "job": "wp2-up-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "job": "wp3-multi-candidate-v1:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 398.3
+  },
+  {
+   "job": "wp3-multi-candidate-v2-known-quotient:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 19.7
+  },
+  {
+   "job": "wp3-multi-candidate-v2-resolution-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 27.6
+  },
+  {
+   "job": "wp3-multi-candidate-v2:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 26.1
+  },
+  {
+   "job": "wp3-spatial-validation-v2:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 103.0
+  },
+  {
+   "job": "wp3-spatial-validation-v2:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 194.8
+  },
+  {
+   "job": "wp3-spatial-validation-v2:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 48.4
+  },
+  {
+   "job": "wp4-lift-ni-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 15.1
+  },
+  {
+   "job": "wp4-lift-ni-v3:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 13.4
+  },
+  {
+   "job": "wp4-mr-ni-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "job": "wp4-mr-repl-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 825.0
+  }
+ ],
+ "python-3.13.2 (original decision environment)": [
+  {
+   "job": "wp1-catalogue-n3bp-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 5.4
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 9.2
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:generate",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 494.1
+  },
+  {
+   "job": "wp1-catalogue-n3bp-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.9
+  },
+  {
+   "job": "wp1-catalogue-validation:evaluate",
+   "return_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 12.1
+  },
+  {
+   "job": "wp1-catalogue-validation:generate",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 22.1
+  },
+  {
+   "job": "wp1-n3bp-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "job": "wp1-n3bp-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.5
+  },
+  {
+   "job": "wp1-n3bp-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.5
+  },
+  {
+   "job": "wp1-residual-map-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "job": "wp2-ks-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "job": "wp2-ks-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "job": "wp2-ks-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "job": "wp2-multi-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.7
+  },
+  {
+   "job": "wp2-multi-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 6.6
+  },
+  {
+   "job": "wp2-multi-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 5.4
+  },
+  {
+   "job": "wp2-so3-leaf-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "job": "wp2-threebody-flow-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "job": "wp2-threebody-flow-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "job": "wp2-threebody-flow-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "job": "wp2-threebody-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp2-threebody-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp2-threebody-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.4
+  },
+  {
+   "job": "wp2-up-validation-v2:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 3.2
+  },
+  {
+   "job": "wp2-up-validation-v2:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 4.9
+  },
+  {
+   "job": "wp2-up-validation-v2:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 2.3
+  },
+  {
+   "job": "wp2-up-validation:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "job": "wp2-up-validation:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 2.1
+  },
+  {
+   "job": "wp2-up-validation:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "job": "wp3-multi-candidate-v1:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 409.8
+  },
+  {
+   "job": "wp3-multi-candidate-v2-known-quotient:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 21.3
+  },
+  {
+   "job": "wp3-multi-candidate-v2-resolution-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 28.5
+  },
+  {
+   "job": "wp3-multi-candidate-v2:execute",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 28.3
+  },
+  {
+   "job": "wp3-spatial-validation-v2:calibration",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 164.6
+  },
+  {
+   "job": "wp3-spatial-validation-v2:development",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 269.0
+  },
+  {
+   "job": "wp3-spatial-validation-v2:holdout",
+   "return_codes": [
+    0,
+    0
+   ],
+   "ok": true,
+   "seconds": 91.6
+  },
+  {
+   "job": "wp4-lift-ni-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 16.0
+  },
+  {
+   "job": "wp4-lift-ni-v3:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 13.8
+  },
+  {
+   "job": "wp4-mr-ni-v2:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "job": "wp4-mr-repl-v1:execute",
+   "return_codes": [
+    0
+   ],
+   "ok": true,
+   "seconds": 823.1
+  }
+ ]
+}

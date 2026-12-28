@@ -1,4 +1,11 @@
 # User Guide: Work Package 3
+
+> **Historical document, not evidence.** This guide describes the project as it
+> stood in November 2025. Some statements are superseded and many code examples
+> no longer run against the current modules. For what is actually established,
+> see the [Current Evidence Map](../README.md#current-evidence-map); to test it,
+> see [`demonstrations/wp1-wp4-v1`](../demonstrations/wp1-wp4-v1/README.md).
+
 ## Discovery of Candidate Invariants
 
 **Status**: ✅ Complete (All Phases 1-4 implemented)

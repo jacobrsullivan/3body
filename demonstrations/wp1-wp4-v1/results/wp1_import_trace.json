@@ -1,0 +1,43 @@
+{
+ "drifted_files": [
+  "src/python/analysis/independence_test.py",
+  "src/python/coordinates/jacobi.py",
+  "src/python/reduction/__init__.py",
+  "src/python/reduction/rotation_reduction.py",
+  "src/python/reduction/translation_reduction.py",
+  "src/python/regularization/__init__.py",
+  "src/python/regularization/ks_pairwise.py"
+ ],
+ "repository_modules_loaded": [
+  "src/python/integrators/base.py",
+  "src/python/integrators/heyoka_taylor.py",
+  "src/python/integrators/ias15.py",
+  "src/python/orbits/differential_correction.py",
+  "src/python/utils/coordinates.py",
+  "src/python/utils/dynamics.py",
+  "src/python/validation/__init__.py",
+  "src/python/validation/analytical_vetting.py",
+  "src/python/validation/compatibility_test.py",
+  "src/python/validation/conservation_validator.py",
+  "src/python/validation/cr3bp_variational.py",
+  "src/python/validation/independence_tester.py",
+  "src/python/validation/involution_tester.py",
+  "src/python/validation/kovacic.py",
+  "src/python/validation/long_time_validator.py",
+  "src/python/validation/monte_carlo_validator.py",
+  "src/python/validation/morales_ramis_validator.py",
+  "src/python/validation/periodic_orbits.py",
+  "src/python/validation/poisson_brackets.py",
+  "src/python/validation/statistical_reporter.py",
+  "src/python/validation/stress_tester.py",
+  "src/python/validation/upstairs_variational.py",
+  "src/python/validation/variational_equations.py",
+  "validation-external/wp1-validation/scripts/qualification_common.py",
+  "validation-external/wp1-validation/scripts/run_qualification_float64.py",
+  "validation-external/wp1-validation/scripts/run_qualification_oracle.py",
+  "validation-external/wp1-validation/scripts/run_qualification_reconstruction.py",
+  "validation-external/wp1-validation/scripts/run_qualification_stability.py"
+ ],
+ "drifted_and_loaded": [],
+ "passed": true
+}

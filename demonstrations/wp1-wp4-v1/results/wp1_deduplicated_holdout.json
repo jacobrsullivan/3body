@@ -1,0 +1,343 @@
+{
+ "corpus_rows": 400,
+ "duplicate_pairs": 20,
+ "distinct_orbits": 380,
+ "duplicate_groups": [
+  "saturn-titan halo L1"
+ ],
+ "holdout_rows": 80,
+ "holdout_rows_removed": 8,
+ "deduplicated_holdout": {
+  "status": "PASS",
+  "case_counts": {
+   "float64": 72,
+   "oracle": 34,
+   "reconstruction": 35,
+   "stability": 42
+  },
+  "gates_passed": 39,
+  "gates_total": 39,
+  "gates": [
+   {
+    "comparator": ">=",
+    "name": "float64.minimum_cases",
+    "observed": 72,
+    "passed": true,
+    "threshold": 20,
+    "observed_with_duplicates": 80
+   },
+   {
+    "comparator": ">=",
+    "name": "float64.integration_success_rate",
+    "observed": 1.0,
+    "passed": true,
+    "threshold": 1.0,
+    "observed_with_duplicates": 1.0
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.jacobi_catalog_delta_p95",
+    "observed": 4.884981308350689e-15,
+    "passed": true,
+    "threshold": 5e-12,
+    "observed_with_duplicates": 4.884981308350689e-15
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.jacobi_catalog_delta_max",
+    "observed": 4.884981308350689e-15,
+    "passed": true,
+    "threshold": 5e-11,
+    "observed_with_duplicates": 4.884981308350689e-15
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.jacobi_max_drift_p95",
+    "observed": 1.1002310174035306e-13,
+    "passed": true,
+    "threshold": 1e-12,
+    "observed_with_duplicates": 1.0380585280245209e-13
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.jacobi_max_drift_max",
+    "observed": 7.709388682997087e-13,
+    "passed": true,
+    "threshold": 1e-10,
+    "observed_with_duplicates": 7.709388682997087e-13
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.frame_roundtrip_max",
+    "observed": 3.552713678800501e-15,
+    "passed": true,
+    "threshold": 5e-13,
+    "observed_with_duplicates": 3.552713678800501e-15
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.reversibility_error_p95",
+    "observed": 2.7757682078993952e-15,
+    "passed": true,
+    "threshold": 1e-10,
+    "observed_with_duplicates": 2.2484741674309956e-15
+   },
+   {
+    "comparator": "<=",
+    "name": "float64.reversibility_error_max",
+    "observed": 3.602109700105312e-13,
+    "passed": true,
+    "threshold": 1e-07,
+    "observed_with_duplicates": 3.602109700105312e-13
+   },
+   {
+    "comparator": ">=",
+    "name": "oracle.minimum_cases",
+    "observed": 34,
+    "passed": true,
+    "threshold": 24,
+    "observed_with_duplicates": 36
+   },
+   {
+    "comparator": ">=",
+    "name": "oracle.success_rate",
+    "observed": 1.0,
+    "passed": true,
+    "threshold": 1.0,
+    "observed_with_duplicates": 1.0
+   },
+   {
+    "comparator": "<=",
+    "name": "oracle.high_precision_jacobi_drift_p95",
+    "observed": 1.9196256336610645e-30,
+    "passed": true,
+    "threshold": 1e-25,
+    "observed_with_duplicates": 1.8485450862575634e-30
+   },
+   {
+    "comparator": "<=",
+    "name": "oracle.high_precision_jacobi_drift_max",
+    "observed": 2.079040092574412e-29,
+    "passed": true,
+    "threshold": 1e-23,
+    "observed_with_duplicates": 2.079040092574412e-29
+   },
+   {
+    "comparator": "<=",
+    "name": "oracle.checkpoint_state_error_p95",
+    "observed": 6.950341945145719e-10,
+    "passed": true,
+    "threshold": 1e-09,
+    "observed_with_duplicates": 6.829459892237752e-10
+   },
+   {
+    "comparator": "<=",
+    "name": "oracle.checkpoint_state_error_max",
+    "observed": 3.386373036847084e-09,
+    "passed": true,
+    "threshold": 1e-07,
+    "observed_with_duplicates": 3.386373036847084e-09
+   },
+   {
+    "comparator": ">=",
+    "name": "stability.minimum_cases",
+    "observed": 42,
+    "passed": true,
+    "threshold": 32,
+    "observed_with_duplicates": 48
+   },
+   {
+    "comparator": ">=",
+    "name": "stability.success_rate",
+    "observed": 1.0,
+    "passed": true,
+    "threshold": 1.0,
+    "observed_with_duplicates": 1.0
+   },
+   {
+    "comparator": "<=",
+    "name": "stability.relative_index_error_p95",
+    "observed": 4.6326375944892565e-06,
+    "passed": true,
+    "threshold": 0.0001,
+    "observed_with_duplicates": 3.3317785245509285e-06
+   },
+   {
+    "comparator": "<=",
+    "name": "stability.relative_index_error_max",
+    "observed": 6.608312154182859e-05,
+    "passed": true,
+    "threshold": 0.005,
+    "observed_with_duplicates": 6.608312154182859e-05
+   },
+   {
+    "comparator": ">=",
+    "name": "stability.classification_accuracy",
+    "observed": 1.0,
+    "passed": true,
+    "threshold": 0.98,
+    "observed_with_duplicates": 1.0
+   },
+   {
+    "comparator": "<=",
+    "name": "stability.monodromy_determinant_error_max",
+    "observed": 8.849564913093744e-07,
+    "passed": true,
+    "threshold": 0.0001,
+    "observed_with_duplicates": 8.849564913093744e-07
+   },
+   {
+    "comparator": "<=",
+    "name": "stability.reciprocal_pair_error_max",
+    "observed": 8.377643269108503e-07,
+    "passed": true,
+    "threshold": 0.0001,
+    "observed_with_duplicates": 8.377643269108503e-07
+   },
+   {
+    "comparator": ">=",
+    "name": "reconstruction.minimum_cases",
+    "observed": 35,
+    "passed": true,
+    "threshold": 30,
+    "observed_with_duplicates": 40
+   },
+   {
+    "comparator": ">=",
+    "name": "reconstruction.success_rate",
+    "observed": 1.0,
+    "passed": true,
+    "threshold": 0.9,
+    "observed_with_duplicates": 1.0
+   },
+   {
+    "comparator": "<=",
+    "name": "reconstruction.closure_error_p95",
+    "observed": 1.2163649325414668e-11,
+    "passed": true,
+    "threshold": 1e-08,
+    "observed_with_duplicates": 1.1732040413650624e-11
+   },
+   {
+    "comparator": "<=",
+    "name": "reconstruction.closure_error_max",
+    "observed": 3.6748887672123196e-11,
+    "passed": true,
+    "threshold": 1e-07,
+    "observed_with_duplicates": 3.6748887672123196e-11
+   },
+   {
+    "comparator": "<=",
+    "name": "reconstruction.symmetry_residual_p95",
+    "observed": 5.733831953067496e-13,
+    "passed": true,
+    "threshold": 1e-09,
+    "observed_with_duplicates": 3.4964882276317433e-13
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.float64.declared_systems",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.float64.declared_families",
+    "observed": 2,
+    "passed": true,
+    "threshold": 2,
+    "observed_with_duplicates": 2
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.float64.stability_regimes",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.oracle.declared_systems",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.oracle.declared_families",
+    "observed": 2,
+    "passed": true,
+    "threshold": 2,
+    "observed_with_duplicates": 2
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.oracle.stability_regimes",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.stability.declared_systems",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.stability.declared_families",
+    "observed": 2,
+    "passed": true,
+    "threshold": 2,
+    "observed_with_duplicates": 2
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.stability.stability_regimes",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.reconstruction.declared_systems",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.reconstruction.declared_families",
+    "observed": 2,
+    "passed": true,
+    "threshold": 2,
+    "observed_with_duplicates": 2
+   },
+   {
+    "comparator": "==",
+    "name": "coverage.reconstruction.stability_regimes",
+    "observed": 4,
+    "passed": true,
+    "threshold": 4,
+    "observed_with_duplicates": 4
+   }
+  ]
+ },
+ "southern_orbits": {
+  "count": 20,
+  "criterion": "one-period closure <= 1e-6, mirror difference <= 1e-9",
+  "closure_max": 5.340592100500086e-10,
+  "difference_from_mirrored_north_max": 0.0,
+  "passed": true
+ },
+ "passed": true
+}

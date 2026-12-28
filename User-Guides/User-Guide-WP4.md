@@ -1,9 +1,20 @@
 # User Guide: Work Package 4
+
+> **Historical document, not evidence.** This guide describes the project as it
+> stood in November 2025. Some statements are superseded and many code examples
+> no longer run against the current modules. For what is actually established,
+> see the [Current Evidence Map](../README.md#current-evidence-map); to test it,
+> see [`demonstrations/wp1-wp4-v1`](../demonstrations/wp1-wp4-v1/README.md).
+
 ## Rigorous Validation and Falsification ("The Gauntlet")
 
 **Status**: ✅ 100% Complete (All validation infrastructure implemented)
 **Purpose**: Subject candidate integrals from WP3 to rigorous analytical and numerical tests
 **Role in Project**: The "quality control" that distinguishes genuine discovery from numerical artifact
+
+> **Do not use `kovacic.py` or `MoralesRamisValidator` for conclusions.** The
+> prototype misclassifies the Airy equation. The WP4 results use the separate
+> `wp4_mr_repl_v1` derivation instead.
 
 ---
 

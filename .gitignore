@@ -82,3 +82,7 @@ validation-external/wp1-validation/data/*
 validation-external/wp1-validation/results/*
 !validation-external/wp1-validation/results/qualification/
 !validation-external/wp1-validation/results/qualification/**
+
+# Published results of the WP1-WP4 demonstration are part of the deliverable.
+!demonstrations/**/results/
+!demonstrations/**/results/**

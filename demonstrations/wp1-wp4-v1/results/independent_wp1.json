@@ -1,0 +1,617 @@
+{
+ "work_package": "WP1",
+ "all_passed": false,
+ "checks_total": 48,
+ "checks_passed": 46,
+ "failed": [
+  "A5",
+  "A13"
+ ],
+ "known_failures": {
+  "A5": "Six corpus orbits are labelled weakly_unstable but are linearly stable: the label follows noise in JPL's published index.",
+  "A13": "The 20 Saturn-Titan L1 halo rows labelled S (southern) are northern orbits and repeat the 20 rows labelled N. The pinned JPL file already has the same orbits under both labels."
+ },
+ "unexpected_failures": [],
+ "errors": {},
+ "post_hoc_checks": 25,
+ "checks": [
+  {
+   "id": "S1",
+   "claim_tested": "The reference integrator used below is itself correct",
+   "method": "Lagrange equilateral solution (masses 1:2:3, tilted in 3D) and Kepler e=0.3 in the rotating frame",
+   "observed": "max state error 7.4e-15 (Lagrange), 1.2e-15 (Kepler)",
+   "criterion": "both <= 1e-11",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "S2",
+   "claim_tested": "The reference monodromy (tangent recurrences) is correct",
+   "method": "compare with central finite differences of the flow",
+   "observed": "relative difference 1.8e-08",
+   "criterion": "<= 1e-6",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "S3",
+   "claim_tested": "The reference CR3BP equations are correct for mu > 0",
+   "method": "SciPy DOP853 on separately written equations; 4 mass ratios, spatial start states chosen here, 2 time units",
+   "observed": "max state difference 4.0e-12",
+   "criterion": "<= 1e-10",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "S4",
+   "claim_tested": "A NaN cannot pass",
+   "method": "feed NaN to the integrator, the index, the maximum, the closure test and the report",
+   "observed": "integration: rejected; stability index: rejected; maximum: rejected; closure test: rejected; negative controls: rejected; report: rejected",
+   "criterion": "rejected everywhere",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A1",
+   "claim_tested": "Corpus covers 4 systems; Lyapunov members planar, Halo members spatial, no row repeated",
+   "method": "read the pinned rows; look at z, vz; compare IDs, and mass ratio, state and period of all pairs of rows",
+   "observed": "400 rows, 320 halo, 80 lyapunov; 400 different in (mu, state, period); closest pair with the same labels 4.6e-04 apart; 20 pairs with different labels are the same orbit (see A13)",
+   "criterion": "400 rows, all different in ID and in (mu, state, period); none with the same labels within 1e-06; 4 systems; planar/spatial as labelled",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A2",
+   "claim_tested": "Integrated from JPL's state for JPL's period, each orbit returns to its start under the CR3BP equations",
+   "method": "integrate all 400 for one period with the independent Taylor code",
+   "observed": "400/400 close; max closure 3.8e-07, median 2.7e-13, ||M|| 5.0e+00 to 9.7e+08; 9 orbits needed the floor",
+   "criterion": "every orbit: closure <= max(1e-09, 1e-11*||M||) and <= 1e-06",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A3",
+   "claim_tested": "Jacobi constant agrees with the catalogue and is conserved",
+   "method": "own formula at t=0, at 13%, 37%, 50%, 71% of the period and at its end",
+   "observed": "max |C - C_JPL| 4.9e-15; max drift 4.9e-12",
+   "criterion": "<= 1e-12 and <= 1e-11",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A4",
+   "claim_tested": "Monodromy stability index equals the index published by JPL, within the project's tolerance",
+   "method": "traces of own M and M^2 -> multiplier pairs -> (|l|+1/|l|)/2",
+   "observed": "relative error median 1.6e-11, p95 6.1e-07, max 1.8e-03 (earth-moon-lyapunov-l2-na-0cbf281137edf0c7, JPL 72.72746283, own 72.59481469); 4 orbits above 1e-4; index range 1..1338",
+   "criterion": "median <= 1e-08, p95 <= 0.0001, max <= 0.005, at most 4 orbits above 0.0001",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A5",
+   "claim_tested": "The declared stability-regime labels describe the orbits",
+   "method": "classify the own index with the declared bin edges",
+   "observed": "394/400 labels reproduced; 6 not supported: earth-moon-halo-l2-n-5de6f15f5de704ab labelled weakly_unstable, own marginal (index: JPL 1.00001161, own 1.00000000); earth-moon-halo-l2-s-2e6ac29191999aea labelled weakly_unstable, own marginal (index: JPL 1.00000489, own 1.00000000); jupiter-europa-halo-l2-n-75ea3e63e9ffc387 labelled weakly_unstable, own marginal (index: JPL 1.00000623, own 1.00000000); jupiter-europa-halo-l2-s-442c68ca8ee5873c labelled weakly_unstable, own marginal (index: JPL 1.00000623, own 1.00000000); saturn-titan-halo-l2-n-f5a722325dc794fa labelled weakly_unstable, own marginal (index: JPL 1.00000119, own 1.00000000); saturn-titan-halo-l2-s-15674b6d93df8013 labelled weakly_unstable, own marginal (index: JPL 1.00000119, own 1.00000000)",
+   "criterion": "all 400",
+   "passed": false,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "A5a",
+   "claim_tested": "The declared labels are the declared bins of the index published by JPL",
+   "method": "classify the published index with the same bin edges",
+   "observed": "400/400 labels; marginal 80, moderately_unstable 120, strongly_unstable 120, weakly_unstable 80",
+   "criterion": "all 400",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A5b",
+   "claim_tested": "Most of the largest index differences in A4 is explained by the limited precision of the published start state",
+   "method": "re-correct the 4 worst orbits (all planar Lyapunov) at the opposite phase with JPL's period; index in float64 and 34 digits",
+   "observed": "difference from JPL falls from 1.8e-03 to at most 2.4e-04 (this remainder is not explained); float64 vs 34-digit 5.0e-10. earth-moon-lyapunov-l2-na-0cbf281137edf0c7 (starts 2.1e-03 from the secondary): JPL 72.72746, from catalogue state 72.59481, re-corrected 72.7448 (closure 5e-12); jupiter-europa-lyapunov-l2-na-60111298f03f1b75 (starts 2.8e-04 from the secondary): JPL 217.9763, from catalogue state 217.6734, re-corrected 217.9885 (closure 4e-12); sun-earth-lyapunov-l1-na-f8e26a4480e41b4b (starts 1.1e-04 from the secondary): JPL 310.3566, from catalogue state 310.0934, re-corrected 310.3347 (closure 3e-12); earth-moon-lyapunov-l2-na-7f19324259bf2b1f (starts 3.4e-03 from the secondary): JPL 60.83952, from catalogue state 60.82431, re-corrected 60.84286 (closure 1e-12)",
+   "criterion": "remainder <= 1e-3 and less than half the original difference for each orbit; float64 vs 34-digit <= 1e-6",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A5c",
+   "claim_tested": "The labels not supported in A5 are only noise in the published index at the marginal edge: those orbits are linearly stable",
+   "method": "compare declared and own label, both indices and the own multiplier pair sums (|sum| < 2 means on the unit circle)",
+   "observed": "6 of 6 are neighbouring bins at their shared edge; 6 are linearly stable, largest |pair sum| 1.839",
+   "criterion": "at most 6; all neighbouring bins, both indices within 0.0001 (relative) of the shared edge; all stable",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A5d",
+   "claim_tested": "The label tests can fail",
+   "method": "swap labels: three bulk changes, then every single label to each of the 3 other values",
+   "observed": "bulk changes rejected by both A5a and A5c: 3/3; single changes rejected by A5c: 1194/1200, the other 6 include 6 that turn a disputed label into the own one",
+   "criterion": "all bulk changes rejected; every single change rejected unless it gives the own label",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A6",
+   "claim_tested": "The linearised flow is symplectic",
+   "method": "det - 1, and M^T W M - W scaled by ||M||^2, for both half-period transition matrices",
+   "observed": "max |det-1| 1.4e-08; max scaled defect 8.4e-16 (for information: |det-1| up to 8.9e-07 for the full-period products)",
+   "criterion": "<= 1e-06 and <= 1e-12",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A7",
+   "claim_tested": "Closure is a property of the orbits, not of float64 rounding (sample)",
+   "method": "34-digit order-40 Taylor on 12 orbits incl. the 4 with largest ||M|| and the 3 worst in closure/||M||",
+   "observed": "max extended-precision closure 3.2e-07; max float64-vs-extended 6.6e-08",
+   "criterion": "every orbit: closure <= max(1e-09, 1e-11*||M||) and <= 1e-06",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A8",
+   "claim_tested": "The closure test can fail",
+   "method": "initial vy changed by 1e-6",
+   "observed": "400/400 orbits rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A9",
+   "claim_tested": "The closure test can fail",
+   "method": "mass ratio mu changed by 1%",
+   "observed": "400/400 orbits rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A10",
+   "claim_tested": "The closure test can fail",
+   "method": "Coriolis coefficient 2 replaced by 2.001",
+   "observed": "400/400 orbits rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A11",
+   "claim_tested": "The stability-index test can fail",
+   "method": "mu changed by 1%, orbits with index > 1.01",
+   "observed": "306/308 rejected at 1e-4; for information 287/308 at the A4 maximum 0.005 (170/308 with mu changed by 0.1%); median error 1.0e-01, A4 as a whole rejects the changed set",
+   "criterion": "at least 95% rejected at 1e-4, and A4 as a whole rejects",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A12",
+   "claim_tested": "The L-point label of every orbit is right",
+   "method": "side of the secondary on which the farther of the two crossings of y=0 lies",
+   "observed": "400/400 labels; |y| at the crossings up to 3.8e-06",
+   "criterion": "all 400, |y| <= 1e-5",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A13",
+   "claim_tested": "Halo orbits labelled N are northern and those labelled S are southern",
+   "method": "sign of z at the farther crossing",
+   "observed": "300/320 halo labels; 20 not supported: 20 saturn-titan halo L1 labelled S",
+   "criterion": "all 320; no branch label on Lyapunov orbits",
+   "passed": false,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A13a",
+   "claim_tested": "The branch labels not supported in A13 come from the source: JPL's file has the same orbits under N and S",
+   "method": "look for the same orbit among the correctly labelled rows; compare all N and S records of the pinned files",
+   "observed": "20 of 20 repeat a correctly labelled row, 20 belong to a family whose N and S records agree within 1e-06 (saturn-titan L1); 20 pairs of rows are the same orbit",
+   "criterion": "at most 20; all of them repeat a correctly labelled row and belong to such a family; no other pair is the same orbit",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "A14",
+   "claim_tested": "Every corpus row is the JPL record it cites",
+   "method": "look up the cited record in the pinned JPL files; nine numbers, mass ratio, system, family, L-point, branch",
+   "observed": "400/400 rows equal in all numbers, 400/400 in all labels; 400 different records",
+   "criterion": "all 400, exact equality",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "B1",
+   "claim_tested": "WP1-CAT-v1: every native Lyapunov orbit closes after its period",
+   "method": "all members, own Taylor",
+   "observed": "159/159 close; max 3.5e-11",
+   "criterion": "159 members, all <= 1e-08",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "B2",
+   "claim_tested": "Members lie on the declared section and span the declared amplitude windows; Jacobi constants right",
+   "method": "own L1/L2 root and Jacobi formula",
+   "observed": "max amplitude error 2.8e-15, max Jacobi error 0.0e+00",
+   "criterion": "windows 0.001-0.080 (L1), 0.001-0.040 (L2); errors < 1e-12",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "B3",
+   "claim_tested": "Stored stability index and label are right",
+   "method": "own monodromy; label from the bins of group A",
+   "observed": "max relative index error 1.7e-11; 159/159 labels (values present: strongly_unstable; own index 113.6 to 1337)",
+   "criterion": "<= 0.0001, all labels",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "B4",
+   "claim_tested": "Native members lie on NASA/JPL's published Lyapunov families",
+   "method": "cubic interpolation of the pinned JPL families at the native x",
+   "observed": "max |difference|: vy 4.0e-13, period 2.8e-12, jacobi 4.0e-13",
+   "criterion": "all <= 1e-07",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "B5",
+   "claim_tested": "The JPL-family test can fail",
+   "method": "native x displaced by 1e-4",
+   "observed": "smallest vy mismatch over all members 2.4e-04",
+   "criterion": "> 1e-07",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "B6",
+   "claim_tested": "The closure test can fail",
+   "method": "vy off by 1e-6 relative; mu off by 0.1%",
+   "observed": "159/159 and 159/159 rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C1",
+   "claim_tested": "169 members on the 13x13 mass grid, stored as barycentric 18D states",
+   "method": "decode hex floats; rebuild state from parameters",
+   "observed": "169 members; max state difference 0.0e+00",
+   "criterion": "exact grid, m3=1, difference <= 1e-15",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C2",
+   "claim_tested": "WP1-CAT-N3BP-v1: every member closes after its period (all 18 coordinates, inertial frame)",
+   "method": "one period, own Taylor, float64",
+   "observed": "169/169 close; max 1.7e-09, median 1.1e-09",
+   "criterion": "all <= 2e-08 (project gate)",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C3",
+   "claim_tested": "Energy, angular and linear momentum are conserved along each orbit",
+   "method": "own formulas at t=0, at 13%, 37%, 50%, 71% of the period and at its end",
+   "observed": "relative energy 7.3e-14, angular momentum 3.6e-15, linear momentum 7.5e-15",
+   "criterion": "all <= 1e-11",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "C4",
+   "claim_tested": "Three different integration methods give the same final state",
+   "method": "Taylor vs SciPy DOP853 (all) and REBOUND IAS15 (13 members)",
+   "observed": "max state difference 1.7e-11 (DOP853), 2.3e-12 (IAS15); DOP853 max closure 1.7e-09",
+   "criterion": "<= 1e-08",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C5",
+   "claim_tested": "Planar linear stability labels S/U",
+   "method": "traces of own 12x12 planar monodromy and its square, 8 trivial multipliers removed",
+   "observed": "169/169 equal the catalogue, 169/169 equal the published table; 118 S / 51 U; max trace difference 2.1e-06, closest approach to a stability boundary 1.4e-03",
+   "criterion": "all labels equal; boundary margin > 10 x trace difference",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C6",
+   "claim_tested": "Members agree with the published Li-Li-Liao table at the same masses",
+   "method": "x1 = r1-r3, v1, v2 and period read off the stored states; units G=1, m3=1, |r2-r3|=1 so no rescaling",
+   "observed": "max error x1 2.4e-11, v1 4.2e-11, v2 6.7e-12, period (rel) 2.2e-11",
+   "criterion": "169 rows, all <= 1e-09",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C7",
+   "claim_tested": "The published reference rows themselves close after their period",
+   "method": "integrate the 169 published rows",
+   "observed": "max closure 3.3e-12",
+   "criterion": "<= 2e-08",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C8",
+   "claim_tested": "Closure survives extended precision (sample)",
+   "method": "34-digit Taylor on ['n3bp-m1-1.000-m2-1.000', 'n3bp-m1-0.970-m2-0.970', 'n3bp-m1-1.000-m2-1.005']",
+   "observed": "max closure 1.2e-09; float64-vs-extended 1.2e-12",
+   "criterion": "closure <= 2e-08, difference <= 1e-09",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C9",
+   "claim_tested": "All members belong to the topological family bABabaBAba",
+   "method": "free-group word computed from the sequence of collinear passages (shape sphere minus three collisions)",
+   "observed": "169/169 match with body 1's arc as reference; e.g. BAbaBABabA",
+   "criterion": "all 169 match for one common reference arc",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C10",
+   "claim_tested": "The topology test can fail",
+   "method": "same code on the figure-eight orbit, whose word is the commutator abAB",
+   "observed": "words ['bABa', 'baBA', 'BabA']",
+   "criterion": "is a commutator word and does not match the family",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C11",
+   "claim_tested": "The 169 members form one smooth sheet over the mass grid (sampled evidence, not a proof)",
+   "method": "second differences along all grid lines; rank of the closure Jacobian in (x1,v1,v2,T)",
+   "observed": "max second difference 1.05e-03 at step 0.005, 4.20e-03 at 0.010, ratio 4.00; smallest singular value 0.11",
+   "criterion": "ratio in (3.5, 4.5) and singular value >= 0.001",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "C12",
+   "claim_tested": "The family follows from the single disclosed equal-mass root by continuation in the masses",
+   "method": "own Gauss-Newton corrector and straight-line mass homotopy (22 corrector sweeps); only the masses are taken from the catalogue",
+   "observed": "max parameter difference from the native catalogue 1.7e-10",
+   "criterion": "<= 1e-09",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": true
+  },
+  {
+   "id": "C13",
+   "claim_tested": "The closure test can fail",
+   "method": "v1 changed by one part in 10^6",
+   "observed": "169/169 rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C14",
+   "claim_tested": "The closure test can fail",
+   "method": "m1 changed by one part in 10^4",
+   "observed": "169/169 rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C15",
+   "claim_tested": "The closure test can fail",
+   "method": "force law r^-2.0001 instead of r^-2",
+   "observed": "169/169 rejected",
+   "criterion": "all rejected",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C16",
+   "claim_tested": "The table and label comparisons can fail",
+   "method": "compare with rows whose m1 and m2 are exchanged",
+   "observed": "156/156 parameter rows rejected; 90 labels differ",
+   "criterion": "all off-diagonal rows rejected, at least one label differs",
+   "passed": true,
+   "kind": "negative_control",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "C17",
+   "claim_tested": "WP1-RESIDUAL-MAP-v1 track counts",
+   "method": "own labels; exact rational test of sum(mi mj)/(sum m)^2 in {1/3, 8/27, 2/9}",
+   "observed": "S 118, U 51, exceptional 1",
+   "criterion": "equal the record {'asymptotic_manifold': 51, 'domain_restricted_or_nonmeromorphic_overlay': 169, 'higher_variational_exception_overlay': 1, 'local_stable_normal_form': 118}",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "P1",
+   "claim_tested": "WP1Q-v1: the final state of the production float64 CR3BP propagator is accurate after one period",
+   "method": "project IAS15Integrator (tolerance 1e-14) vs own Taylor on all 400 orbits; final state only (the project's own oracle used 92 orbits and intermediate checkpoints)",
+   "observed": "error p95 1.3e-11, max 5.7e-09 at saturn-titan-lyapunov-l1-na-5fc5d03d9ae2552e (||M|| 1.3e+08); 0 orbits above 1e-07",
+   "criterion": "project oracle gates: p95 <= 1e-09, max <= 1e-07",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  },
+  {
+   "id": "P2",
+   "claim_tested": "WP1Q-N3BP-v1: the final state of the production 18D propagator is accurate",
+   "method": "project propagate_dop853 vs own Taylor on 169 planar members (one period) and 12 random inclined 3D triples (10 time units; these go beyond the project's corpus); final state only",
+   "observed": "max error 8.6e-10 (planar), 5.0e-11 (3D)",
+   "criterion": "<= 2e-08 (project gate)",
+   "passed": true,
+   "kind": "reference",
+   "criterion_post_hoc": false
+  }
+ ],
+ "findings": [
+  {
+   "title": "Some JPL corpus orbits pass below the surface of the secondary body",
+   "evidence": "71 of 400 orbits come closer to the secondary's centre than its physical radius (halo 56, lyapunov 15); 10 start there.",
+   "consequence": "They are solutions for point masses only. The mathematical checks are not affected."
+  },
+  {
+   "title": "Some corpus orbits are labelled weakly_unstable although they are linearly stable",
+   "evidence": "6 orbits, listed in check A5. The label is a bin of JPL's published index, whose noise exceeds the bin edge 1.0000001.",
+   "consequence": "The labels only stratify the corpus, and the project's own classification gate tolerates 1e-4 at a bin edge. No gate result changes."
+  },
+  {
+   "title": "The WP1-CAT-v1 comparison with JPL is a weak test, although its result is right",
+   "evidence": "It compares each JPL row with the nearest native member (holdout state error 4.7e-03, limit 0.012), which mostly measures sample spacing. Interpolated to the same x the two agree to 2.8e-12 (B4).",
+   "consequence": "Cite the interpolated comparison."
+  },
+  {
+   "title": "The corpus holds 380 different orbits, not 400",
+   "evidence": "20 pairs of rows agree within 1e-06 in state and period: 20 saturn-titan halo L1 labelled S. The pinned JPL file has the same orbits as N and S. 10 pairs lie in different splits; 8 of the 80 holdout rows repeat a development or calibration orbit.",
+   "consequence": "Southern Saturn-Titan L1 halo orbits are not covered. Statements about 400 orbits hold for 400 rows. The integrator and closure results are not affected, but the holdout set is slightly less independent than stated."
+  },
+  {
+   "title": "The production CR3BP propagator reports success when its force function fails",
+   "evidence": "With cr3bp_acceleration made to raise an exception, IAS15Integrator.integrate still returned success=True: _cr3bp_forces in src/python/integrators/ias15.py logs a warning and continues without the force.",
+   "consequence": "Robustness defect in the qualified code path. The qualified numbers are not affected: the final states of all 400 orbits agree with an independent reference (P1)."
+  },
+  {
+   "title": "The qualification record of the Newtonian family understates the closure error",
+   "evidence": "It gives a maximum scaled velocity closure of 1.5e-10; the same quantity from the independent integration is 9.7e-10. The likely cause is that the project corrected and evaluated the orbits with the same integrator, so that its error cancels.",
+   "consequence": "The project's gate 2e-08 still holds. Quote the independent value."
+  }
+ ],
+ "criteria": {
+  "exact_solution_error": 1e-11,
+  "own_equations_vs_dop853": 1e-10,
+  "cr3bp_closure_over_M": 1e-11,
+  "cr3bp_closure_floor": 1e-09,
+  "cr3bp_closure_abs": 1e-06,
+  "jacobi_vs_catalogue": 1e-12,
+  "jacobi_drift": 1e-11,
+  "stability_rel_median": 1e-08,
+  "stability_rel_p95": 0.0001,
+  "stability_rel_max": 0.005,
+  "stability_outliers": 4,
+  "native_stability_rel_max": 0.0001,
+  "regime_edge_tolerance": 0.0001,
+  "regime_disagreements": 6,
+  "same_orbit": 1e-06,
+  "branch_disagreements": 20,
+  "det_minus_1": 1e-06,
+  "symplectic_over_M2": 1e-12,
+  "native_closure": 1e-08,
+  "native_vs_jpl_curve": 1e-07,
+  "n3bp_closure": 2e-08,
+  "n3bp_drift": 1e-11,
+  "integrators_agree": 1e-08,
+  "published_parameters": 1e-09,
+  "mp_vs_float": 1e-09,
+  "second_difference_scaling": [
+   3.5,
+   4.5
+  ],
+  "jacobian_sigma_min": 0.001,
+  "regenerated_parameters": 1e-09,
+  "production_p95": 1e-09,
+  "production_max": 1e-07,
+  "production_n3bp": 2e-08
+ },
+ "criteria_changes": [
+  "A2/A7: the first version allowed closure up to 1e-11*||M|| with no floor, and 391/400 orbits passed. The 9 others are halo orbits with a stable start (||M|| about 5 to 30) that pass very close to the secondary half a period later. Their closure errors, 2.6e-11 to 8.2e-10, are the same in 34-digit arithmetic, so they are residual in the published data. A floor of 1e-9 was added; the absolute limit 1e-6 is unchanged. (An intermediate version normalised by half-period transition matrices instead; it was dropped because the negative controls showed it was too lenient: 384/400 in A8, 398/400 in A10.)",
+  "A4: the maximum relative index error was first set to 1e-4 and failed (1.8e-3, 4 orbits above 1e-4). These orbits start 1e-4 to 3.4e-3 length units from the secondary with ||M|| of 1e8 to 1e9, so the published start state does not fix the index to better than about 1e-3. The limit was set to the project's own gate 5e-3. The index is now also computed from two half-period matrices, at the better-conditioned of the two axis crossings, instead of from one full-period matrix.",
+  "A5b was added after the A4 failure. Its first form integrated the catalogue start state in 34-digit arithmetic and expected JPL's index; it failed: for the worst orbit it gave 72.6206, against 72.5948 in float64 and 72.7275 from JPL. The present form re-corrects the 4 worst orbits at the opposite, well-conditioned crossing, keeping JPL's period. Its limits 1e-3 and 1e-6 were set after a trial of that method. The remaining difference from JPL, up to 2.4e-4, would still miss the original 1e-4 and is not explained.",
+  "A6: the first version failed twice. The symplectic form had the wrong sign (this script's own mistake, scaled defect 1.1). Separately, the determinant limit 1e-6 was missed (5.3e-6) on full-period matrices with ||M|| up to 1e9. The check now uses the two half-period transition matrices, which are better conditioned, and passes there; the limits are unchanged.",
+  "A7: the sample was first the 6 orbits with the largest ||M|| plus 6 evenly spread ones, and passed. It became the 4 largest ||M||, the 3 worst in closure/||M|| and 5 evenly spread, so that 3 of the 9 orbits which had failed A2 are included.",
+  "A8: the control first changed vy by a relative 1e-6 and 397/400 were rejected; three orbits have tiny vy, so the change was below the allowed closure. It is now an absolute change of 1e-6.",
+  "C11: the first limit on second differences (1e-3, guessed) was missed at 1.05e-3. It is replaced by a test that does not need a guessed size: for a smooth sheet, doubling the grid step multiplies second differences by about 4.",
+  "C12: three earlier step schedules of this script's own continuation diverged (first mass step too large, or too few corrector sweeps; the first run crashed with 'too many Taylor steps'). It now starts with a small mass step, extrapolates and uses at least 3 sweeps; the pass limit is unchanged.",
+  "A5: first required all 400 regime labels, and 394 matched. A second version excused any mismatch whose published index lay within 1e-4 of a bin edge and passed; the review showed it also passed with all 80 'marginal' labels replaced by 'strongly_unstable'. The first criterion is restored, so A5 fails. A5a, A5c and A5d are new: A5a compares the labels with bins of JPL's published index, A5c bounds the disagreements (at most 6, neighbouring bins, both indices within 1e-4 of the shared edge), A5d swaps labels.",
+  "A4: a limit on the 95th percentile was added, 1e-4 as in the project's own gate; the observed value was already known (6.1e-7).",
+  "A5b: the claim said the differences come from rounding of the start state. It now says 'most of the difference', and a condition was added that re-correction removes more than half of it for each orbit (known to hold).",
+  "A11: judged as at first, against 1e-4 per orbit. That is stricter than the A4 maximum, so the count at 5e-3 is now shown too (287/308 = 93%, which would miss the 95% asked for) and the perturbed set must also fail the A4 criterion as a whole.",
+  "A3/C3: conservation was tested only at the end of the period; four interior times were added, limits unchanged.",
+  "B3: the stored label is now compared with all four bins; before, only 'strongly_unstable' or not. All 159 passed both ways.",
+  "B5: the smaller of the two mismatches (L1, L2) is now tested; before, the larger one was reported as 'smallest'.",
+  "All checks: NaN or infinity now fails a check, and does not count as a rejection in a negative control. Before, Python's max() could hide a NaN, and A5b passed when its 34-digit index was forced to NaN. S4 tests this. S3 (own equations against SciPy DOP853 at mu > 0) is new; its limit was set before its first run.",
+  "A1: claimed 'no duplicates' but compared only the catalogue IDs; the review copied one orbit onto another row and A1 passed. It now also requires that no two rows have the same mass ratio, state and period, and that no two rows with the same labels are the same orbit within 1e-6. The outcome was known: 400 different rows, but only 380 different orbits, because 20 rows labelled S repeat rows labelled N. The claim therefore no longer says 'no duplicates'; see A13.",
+  "A12, A13, A13a, A14 are new. No check had read the L-point and branch labels. The geometric rules of A12 and A13 were written after a look at the data, and their outcomes were known: 400/400 L-point labels are right (A12), 300/320 branch labels are right, so A13 fails. The limit 1e-5 on |y| in A12 was set with 3.8e-6 seen. A13a bounds that failure (at most 20 rows, the number seen). A14 compares every row with the pinned JPL file it was taken from (known to pass).",
+  "A4: at most 4 orbits may now exceed 1e-4, the number seen. Before, up to about 4% of the corpus could be wrong by 2e-4 without a failure; the review showed this with 10 orbits. Smaller changes of the published index in the corpus are now caught by A14, which allows none.",
+  "A9, A10, C12: now flagged as post-hoc. A9 and A10 judge by the closure rule of A2, whose floor 1e-9 was added after the first run. For C12 only the method had changed. Nothing else changed in these three."
+ ],
+ "not_tested": [
+  "Everything here is finite-precision evidence over one period. It is not a proof that periodic orbits exist and says nothing about long-term stability.",
+  "Of the project's code, only IAS15Integrator (CR3BP) and propagate_dop853 (Newtonian) are run, and only their final states are compared (P1, P2). The project's own gate also compares intermediate checkpoints.",
+  "Not run: the project's high-precision heyoka tier, its STM/Floquet code, its reversibility test, its differential corrector, the Lyapunov and Newtonian catalogue generators, and the output-schema and lock machinery. A4 and B3 test the published and the stored index values, not that code; group B tests the catalogue file, not its generation from analytic seeds.",
+  "A14 compares the corpus with the JPL files pinned in the repository, not with JPL itself; fetch_check_wp1.py does that for one family. An error in a published index is found by A4 only above 1e-4 (relative). The L-point and branch labels are tested by geometry (A12, A13), not by following the families from the L-points.",
+  "The project's figure-eight and Lagrange cases (WP1Q-N3BP-v1) and its Linux parity run are not repeated.",
+  "34-digit arithmetic covers 12 of the 400 JPL orbits (plus 4 re-corrected ones) and 3 of the 169 Newtonian members; REBOUND covers 13 members.",
+  "Smoothness and connectedness of the Newtonian family are sampled on the mass grid, not proven between grid points. C12 starts from the same published root as the project, so it is not an independent discovery of the orbit.",
+  "Only planar linear stability of the Newtonian family is tested, as in the project's claim."
+ ],
+ "versions": {
+  "python": "3.13.2",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "gmpy2": "2.3.2"
+ },
+ "processes": 2,
+ "seconds": 66.0,
+ "seconds_by_part": {
+  "extended precision and production CR3BP": 32.0,
+  "regeneration": 34.2,
+  "other integrators": 14.6,
+  "production N3BP": 22.1,
+  "JPL corpus": 3.6,
+  "native Lyapunov orbits": 0.7,
+  "reference integrator": 0.5,
+  "Newtonian family": 17.1
+ }
+}

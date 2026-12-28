@@ -1,5 +1,11 @@
 # User Guides: Three-Body Problem Integrability Research
 
+> **Historical document, not evidence.** This guide describes the project as it
+> stood in November 2025. Some statements are superseded and many code examples
+> no longer run against the current modules. For what is actually established,
+> see the [Current Evidence Map](../README.md#current-evidence-map); to test it,
+> see [`demonstrations/wp1-wp4-v1`](../demonstrations/wp1-wp4-v1/README.md).
+
 **Welcome to the User Guides for the 3-body project!**
 
 This folder contains comprehensive, user-friendly guides for each Work Package (WP) in the project. Each guide explains what the WP does, how it fits into the overall project, what code is available, and how to use it.
@@ -129,7 +135,7 @@ This project investigates **hidden integrability** in the Newtonian three-body p
 **Status**: **Scoped external qualification PASS; native production catalogue unqualified**
 
 **Key Components**:
-- **Integrators**: IAS15 (adaptive Radau), Yoshida8 (symplectic), AdaptiveSymplectic (float64 prototype with guard), HeyokaTaylor (bounded Tier 2 smoke)
+- **Integrators**: IAS15 (adaptive Radau), HeyokaTaylor (arbitrary precision), `yoshida_symplectic.py` (6th-order symplectic). Yoshida8 and AdaptiveSymplectic are defective; do not use them
 - **Chaos Detection**: MEGNO, FLI indicators
 - **Validation**: Shadow Hamiltonian analysis, time reversibility tests
 - **Production Pipeline**: Snakemake workflow for 10⁵+ orbit catalogue

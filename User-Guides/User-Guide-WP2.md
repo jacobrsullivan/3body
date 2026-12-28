@@ -1,4 +1,11 @@
 # User Guide: Work Package 2
+
+> **Historical document, not evidence.** This guide describes the project as it
+> stood in November 2025. Some statements are superseded and many code examples
+> no longer run against the current modules. For what is actually established,
+> see the [Current Evidence Map](../README.md#current-evidence-map); to test it,
+> see [`demonstrations/wp1-wp4-v1`](../demonstrations/wp1-wp4-v1/README.md).
+
 ## Geometric Reduction and Shape Space Analysis
 
 **Status**: ✅ Core Complete (Coordinates, Reduction, Connection, JM Metric, Geometry ✅; S¹ Lift ✅; KS-Spinor ✅ with time regularization)

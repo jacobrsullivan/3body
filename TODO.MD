@@ -47,7 +47,7 @@ open.
 - [ ] Add CI for `./scripts/verify_project.sh` on the pinned Python 3.11 stack.
 - [ ] Classify and reduce the historical `XFAIL` inventory without changing
   qualification records.
-- [ ] Replace tests that return booleans with explicit assertions.
+- [x] Replace tests that return booleans with explicit assertions.
 - [ ] Triage numerical overflow and invalid-matmul warnings in legacy tests.
 - [ ] Decide whether optional exploratory dependencies such as PySR, PySINDy,
   and JAX belong in separate environment extras.

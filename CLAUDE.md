@@ -6,12 +6,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a scientific computing project investigating **lift-integrability** in the Newtonian three-body problem through higher-dimensional symplectic embedding. The central hypothesis: while the three-body problem is non-integrable in standard coordinates (Bruns-Poincaré theorem), new conserved quantities may exist in appropriately constructed "upstairs" spaces.
 
-The project consists of 5 Work Packages (WP1-5):
+The project consists of 6 work packages (WP6, broader nonintegrability boundaries, is described in README.md):
 - **WP1**: High-precision trajectory generation and validation infrastructure
 - **WP2**: Geometric reduction, mechanical connection, and lift constructions (S¹, KS-Spinor)
 - **WP3**: Invariant discovery via symbolic regression, ML, and specialized basis searches
 - **WP4**: Rigorous validation (Poisson brackets, Morales-Ramis test, statistical robustness)
 - **WP5**: Consolidation, manuscript preparation, and reproducibility
+
+## Investigations (paused 28 December 2026)
+
+`investigations/` holds two exploratory campaigns that are outside the qualified WP1–WP5
+record. Read `investigations/README.md` before touching anything there. In short:
+
+- `investigations/rf-influence-v1/` is a **closed, hash-locked record** (four registered
+  rounds; no rule named). Do not edit, move or rebuild anything in it.
+- `investigations/rf-influence-v2/` was stopped in its first phase; its drafts are not results.
+- The result files, raw catalogue files, derived index and sealed copies are **on the NAS, not
+  in this repository** (`investigations/NAS_BACKUP.md`, `investigations/NAS_INDEX.sha256`).
+  Sealed catalogue subsets stay sealed; opening one is the owner's decision.
+- Research is paused. Do not resume a campaign or start a new one unless the owner asks.
 
 ## Development Environment
 
@@ -39,7 +52,7 @@ python verify_setup.py
 
 ### Running Tests
 ```bash
-# Run all tests (Python + C++)
+# WP1 acceptance gate only (for the full suite use ./scripts/verify_project.sh --all)
 ./scripts/run_tests.sh
 
 # Run Python tests only
@@ -254,8 +267,9 @@ Three integrators for different precision/speed trade-offs:
 | Integrator | Precision | Speed | Use Case |
 |------------|-----------|-------|----------|
 | `ias15.py` | Standard (ε ~ 10⁻¹⁴) | Fast | Tier 1 (exploration) |
-| `adaptive_symplectic.py` | High (ε ~ 10⁻²⁵) | Medium | Tier 2 (validation) |
-| `yoshida8.py` | Standard | Fastest | Benchmarks |
+| `heyoka_taylor.py` | Arbitrary precision | Slow | Tier 2 (validation) |
+| `yoshida_symplectic.py` | Standard, 6th order | Fast | Long symplectic runs |
+| `adaptive_symplectic.py`, `yoshida8.py` | **Defective, do not use** | - | Kept only because their files are hash-locked; see `demonstrations/wp1-wp4-v1/legacy/QUARANTINE_REVIEW.md` |
 
 **Double-double arithmetic**: Tier 2 uses QD library (31 decimal digits) for energy conservation < 10⁻²⁵.
 
@@ -419,7 +433,7 @@ Exploration → use Tier 1 (standard double).
 
 ### Numerical Integration
 - **REBOUND**: IAS15 integrator (adaptive 15th order)
-- **Custom**: Adaptive symplectic integrator in `src/python/integrators/adaptive_symplectic.py`
+- **Custom**: sixth-order symplectic CR3BP integrator in `src/python/integrators/yoshida_symplectic.py`
 
 ### Machine Learning
 - **PySR**: Symbolic regression (Julia backend)

@@ -12,6 +12,13 @@ description: >
   preparation.
 ---
 
+> **Integrator warning.** `AdaptiveSymplecticIntegrator` and
+> `Yoshida8Integrator` are defective: the first returns wrong positions while
+> reporting success, the second is neither symplectic nor high-order. Ignore any
+> advice below to use them. Use `ias15.py`, `heyoka_taylor.py` (high precision)
+> or `yoshida_symplectic.py` (symplectic). Evidence:
+> `demonstrations/wp1-wp4-v1/legacy/QUARANTINE_REVIEW.md`.
+
 # WP1 Chaos Analysis
 
 Chaos detection workflows for classifying CR3BP orbits as regular or chaotic, with integration into the project's validation pipeline.

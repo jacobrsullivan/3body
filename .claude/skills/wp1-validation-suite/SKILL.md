@@ -3,6 +3,13 @@ name: wp1-validation-suite
 description: Validation framework for CR3BP trajectory quality including shadow Hamiltonian analysis, time reversibility tests, and conservation checks. Use when validating integration accuracy, checking energy/Jacobi conservation, performing backward error analysis, or testing integrator reliability. Triggers on requests involving trajectory validation, conservation tests, reversibility checks, or precision verification.
 ---
 
+> **Integrator warning.** `AdaptiveSymplecticIntegrator` and
+> `Yoshida8Integrator` are defective: the first returns wrong positions while
+> reporting success, the second is neither symplectic nor high-order. Ignore any
+> advice below to use them. Use `ias15.py`, `heyoka_taylor.py` (high precision)
+> or `yoshida_symplectic.py` (symplectic). Evidence:
+> `demonstrations/wp1-wp4-v1/legacy/QUARANTINE_REVIEW.md`.
+
 # WP1 Validation Suite
 
 Validation workflows for verifying CR3BP trajectory quality and integration accuracy.

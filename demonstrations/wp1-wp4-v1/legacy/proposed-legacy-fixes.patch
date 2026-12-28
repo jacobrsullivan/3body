@@ -1,0 +1,196 @@
+diff --git a/src/python/integrators/yoshida8.py b/src/python/integrators/yoshida8.py
+--- a/src/python/integrators/yoshida8.py
++++ b/src/python/integrators/yoshida8.py
+@@ -18,7 +18,7 @@
+ from dataclasses import dataclass
+ 
+ from src.python.integrators.base import IntegratorBase, IntegrationResult
+-from src.python.utils.dynamics import cr3bp_acceleration
++from src.python.utils.dynamics import distances_to_primaries
+ 
+ 
+ # Yoshida 6th order coefficients (FR method)
+@@ -83,10 +83,11 @@
+ 
+     def _drift_step(self, state: np.ndarray, c: float, h: float) -> np.ndarray:
+         """
+-        Perform drift (kinetic) step: position update.
++        Perform drift step: exact flow of |p|^2/2 - (x p_y - y p_x).
+ 
+-        In the symplectic splitting, the drift step updates positions
+-        using current velocities.
++        With canonical momenta p = (vx - y, vy + x, vz) this is straight-line
++        inertial motion seen from the rotating frame. It carries all Coriolis
++        and centrifugal effects, so the kick can be gravity only.
+ 
+         Args:
+             state: Current state [x, y, z, vx, vy, vz]
+@@ -96,17 +97,25 @@
+         Returns:
+             Updated state after drift
+         """
+-        new_state = state.copy()
+-        # Update position: q = q + c*h*v
+-        new_state[:3] += c * h * state[3:6]
+-        return new_state
++        tau = c * h
++        x, y, z, vx, vy, vz = state
++        px, py = vx - y, vy + x
++        qx, qy = x + tau * px, y + tau * py
++        cos_t, sin_t = np.cos(tau), np.sin(tau)
++        x_new = cos_t * qx + sin_t * qy
++        y_new = cos_t * qy - sin_t * qx
++        px_new = cos_t * px + sin_t * py
++        py_new = cos_t * py - sin_t * px
++        return np.array(
++            [x_new, y_new, z + tau * vz, px_new + y_new, py_new - x_new, vz]
++        )
+ 
+     def _kick_step(self, state: np.ndarray, d: float, h: float) -> np.ndarray:
+         """
+         Perform kick (potential) step: velocity update.
+ 
+-        In the symplectic splitting, the kick step updates velocities
+-        using forces computed from current positions.
++        Only gravity is applied. It depends on position alone, so this is
++        the exact flow of the gravitational potential.
+ 
+         Args:
+             state: Current state [x, y, z, vx, vy, vz]
+@@ -117,8 +126,18 @@
+             Updated state after kick
+         """
+         new_state = state.copy()
+-        # Compute acceleration at current position
+-        accel = cr3bp_acceleration(new_state, self.mu)
++        # Gravitational acceleration only (no Coriolis or centrifugal terms)
++        x, y, z = state[:3]
++        r1, r2 = distances_to_primaries(state, self.mu)
++        g1 = (1.0 - self.mu) / r1**3
++        g2 = self.mu / r2**3
++        accel = -np.array(
++            [
++                g1 * (x + self.mu) + g2 * (x - 1.0 + self.mu),
++                (g1 + g2) * y,
++                (g1 + g2) * z,
++            ]
++        )
+         # Update velocity: v = v + d*h*a
+         new_state[3:6] += d * h * accel
+         return new_state
+diff --git a/src/python/symbolic/elliptic_basis.py b/src/python/symbolic/elliptic_basis.py
+--- a/src/python/symbolic/elliptic_basis.py
++++ b/src/python/symbolic/elliptic_basis.py
+@@ -383,7 +383,7 @@
+ 
+         basis_functions.append((
+             make_rx_sn(i, m_mid),
+-            f"r_{i+1,x} · sn(|r_{i+1}|)"
++            f"r_{i+1},x · sn(|r_{i+1}|)"
+         ))
+ 
+         # v_x · sn(|v|, m)
+@@ -398,7 +398,7 @@
+ 
+         basis_functions.append((
+             make_vx_sn(i, m_mid),
+-            f"v_{i+1,x} · sn(|v_{i+1}|)"
++            f"v_{i+1},x · sn(|v_{i+1}|)"
+         ))
+ 
+     # ========== Category 5: Relative coordinates ==========
+diff --git a/src/python/symbolic/interpretability.py b/src/python/symbolic/interpretability.py
+--- a/src/python/symbolic/interpretability.py
++++ b/src/python/symbolic/interpretability.py
+@@ -122,7 +122,7 @@
+     atoms = expr.atoms(sp.Function, sp.Pow)
+ 
+     # Check for exponential/logarithm
+-    has_exp = any(isinstance(atom, (sp.exp, sp.log, sp.log10)) for atom in atoms)
++    has_exp = any(isinstance(atom, (sp.exp, sp.log)) for atom in atoms)
+     has_exp_str = 'exp' in expr_str or 'log' in expr_str
+     if has_exp or has_exp_str:
+         return FunctionType.EXPONENTIAL
+@@ -193,8 +193,7 @@
+     ) or 'sqrt' in expr_str
+ 
+     contains_transcendentals = any(
+-        'sin' in expr_str or 'cos' in expr_str or
+-        'exp' in expr_str or 'log' in expr_str
++        name in expr_str for name in ('sin', 'cos', 'exp', 'log')
+     )
+ 
+     contains_special_functions = any([
+@@ -210,7 +209,7 @@
+     if free_symbols:
+         try:
+             if expr.is_polynomial(*free_symbols):
+-                max_degree = sp.degree(expr, gen=list(free_symbols)[0])
++                max_degree = int(sp.Poly(expr, *free_symbols).total_degree())
+         except:
+             max_degree = 0
+ 
+diff --git a/src/python/symbolic/multi_stage_pipeline.py b/src/python/symbolic/multi_stage_pipeline.py
+--- a/src/python/symbolic/multi_stage_pipeline.py
++++ b/src/python/symbolic/multi_stage_pipeline.py
+@@ -220,13 +220,14 @@
+ 
+     # Build standard basis
+     standard_basis = construct_hierarchical_basis(
++        state_dim=trajectory.shape[1],
+         masses=masses,
+         max_polynomial_degree=3,
+         include_transcendental=True
+     )
+ 
+     if verbose:
+-        print(f"  Basis size: {len(standard_basis)} functions")
++        print(f"  Basis size: {len(standard_basis.functions)} functions")
+ 
+     # Try SINDy
+     if verbose:
+diff --git a/src/python/symbolic_lifts/ks_symbolic.py b/src/python/symbolic_lifts/ks_symbolic.py
+--- a/src/python/symbolic_lifts/ks_symbolic.py
++++ b/src/python/symbolic_lifts/ks_symbolic.py
+@@ -50,10 +50,13 @@
+     to Euclidean space ℝ³ via the bilinear relation r = L(u)·u.
+ 
+     Definition:
+-        L(u) = [u₀  -u₁  -u₂  -u₃]
+-               [u₁   u₀  -u₃   u₂]
+-               [u₂   u₃   u₀  -u₁]
++        L(u) = [u₀  -u₁  -u₂   u₃]
++               [u₁   u₀   u₃   u₂]
++               [u₂  -u₃   u₀  -u₁]
+ 
++    This is the same matrix as regularization.levi_civita.levi_civita_matrix.
++    It satisfies |L(u)·u|² = |u|⁴ for every u.
++
+     Args:
+         u: Spinor vector (4×1 SymPy Matrix) with components (u₀, u₁, u₂, u₃)
+ 
+@@ -72,9 +75,9 @@
+     u0, u1, u2, u3 = u[0], u[1], u[2], u[3]
+ 
+     L = Matrix([
+-        [u0, -u1, -u2, -u3],
+-        [u1,  u0, -u3,  u2],
+-        [u2,  u3,  u0, -u1]
++        [u0, -u1, -u2,  u3],
++        [u1,  u0,  u3,  u2],
++        [u2, -u3,  u0, -u1]
+     ])
+ 
+     return L
+diff --git a/tests/symbolic_lifts/test_ks_symbolic.py b/tests/symbolic_lifts/test_ks_symbolic.py
+--- a/tests/symbolic_lifts/test_ks_symbolic.py
++++ b/tests/symbolic_lifts/test_ks_symbolic.py
+@@ -52,7 +52,7 @@
+ 
+         # Check off-diagonal elements
+         assert L[0, 1] == -u1
+-        assert L[1, 2] == -u3
++        assert L[1, 2] == u3
+         assert L[2, 3] == -u1
+ 
+     def test_levi_civita_numerical(self):
